@@ -18,7 +18,7 @@ build() {
 	chmod 755 $PKG/usr/share/applications/OnlyKey.desktop
 	install -Dm 644 etc/udev/rules.d/49-onlykey.rules $PKG/etc/udev/rules.d/49-onlykey.rules
 	mkdir -p $PKG/usr/bin
-	ln -s /opt/OnlyKey/nw $PKG/usr/bin/onlykey
+	ln -s /opt/OnlyKey/onlykey-launch $PKG/usr/bin/onlykey
 
 	rm -rf $PKG/{opt/OnlyKey/node_modules/*/README.*,opt/OnlyKey/node_modules/*/*/README.*,opt/OnlyKey/node_modules/*/*/*/README.*,opt/OnlyKey/node_modules/*/*/*/*/README.*,opt/OnlyKey/node_modules/*/AUTHORS,opt/OnlyKey/node_modules/*/*/AUTHORS,opt/OnlyKey/node_modules/*/AUTHORS.md}
 }
