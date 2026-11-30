@@ -4,7 +4,7 @@
 # Depends on: imlib2 xorg-libx11 xorg-libxinerama
 
 name=hsetroot
-version=1.0.5
+version=1.1.0
 release=1
 source=(https://github.com/himdel/hsetroot/archive/$version/$name-$version.tar.gz)
 

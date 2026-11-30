@@ -4,12 +4,12 @@
 # Depends on:  
 
 name=onlykey
-version=5.5.0
-release=5
-source=(https://github.com/trustcrypto/OnlyKey-App/releases/download/v5.5.0/OnlyKey_5.5.0_amd64.deb)
+version=6.0.0
+release=1
+source=(https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.0/OnlyKey_6.0.0_amd64.deb)
 
 build() {
-	bsdtar -xf OnlyKey_5.5.0_amd64.deb
+	bsdtar -xf OnlyKey_6.0.0_amd64.deb
 	bsdtar -xf data.tar.xz
 	find -type d -exec chmod 755 {} +
 	mkdir -p $PKG/opt
