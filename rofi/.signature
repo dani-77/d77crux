@@ -1,5 +1,5 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbgaxKgglcAcB9IHT6r065W4i//8lIFf/W1W/s2o1ABBu3U6bfiMl/qAPlTckN4vCdGsGyZ14CoyEkBRWfwJZ/9lQY=
-SHA256 (Pkgfile) = e0994fd0d8da9deaafdadf0b9bb3fcd7b37c583a5ee95e35b51d97b6f189d4ed
+RWRGO1IdDlbga32Vt3pUneqHCWncb/5ImP9mvdByqZT6RWOINtnpqJnl/WqLx4w+65NWwm1Cbo0PWiO5bJkPOsnyWlOuOwtpkwM=
+SHA256 (Pkgfile) = 4f9b5c7ce97cdb9710f11abb7a2edcd94e5cd30e315c3423ce112a8fafe8a904
 SHA256 (.footprint) = a42279934b98b29505360c404e59f8f10dae498dffd5c4c3a03ebb0002f5af44
-SHA256 (rofi-2.1.1.tar.gz) = 5fe33afce841994eebfc0302ba869e7b9c035b97c26858fb0142a54a1627d3e4
+SHA256 (rofi-2.1.2.tar.gz) = f5321c8babb2c6cbecd133549f33fbeb62aa3051d8c191d62a2fa748f25d75d7
