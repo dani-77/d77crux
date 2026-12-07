@@ -1,7 +1,7 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbga3vB2vVxMkYdLTZaBeX/itTWsEeNf1cMzs++2DiOMwBy4diEZFJSNoxcyBr1hANc1q7tSXIBuq7r15hxQxuVKgg=
-SHA256 (Pkgfile) = bc909fa9e7ce5cf337698f01788a2ac8982df3d191f6b35ceeea028169ae5d62
+RWRGO1IdDlbgawLMARlTWJ1cZpxwC/j2NweM1KTQZbzoUo3TViatOsv08aPZ1GNZoQwDHpLt6+e2VICAq8Z0ZTkOdeW6+5uc4ww=
+SHA256 (Pkgfile) = 0d7887e9e8354111aeeee5fd2030151af227737efb64f678496d29463293b1c3
 SHA256 (.footprint) = a276a2e0f3de5b08b5ea69beaf4fe6396d1e9edec39033bb08ada0573196f0de
-SHA256 (ventoy-1.1.18-linux.tar.gz) = d86ff9de63d94c8b8f1f6b14d23c55af4b88e8207bf2893890892a6a97b1ad54
+SHA256 (ventoy-1.1.19-linux.tar.gz) = 7eaa775fc5ecaef75ee81b5f0e98c976560db8e1d4032190ea8d70144da1e4a9
 SHA256 (ventoy.png) = c69265b0cfc33b58e5beff440331316aeff89b078a84b21d7cc0e17090769ef0
 SHA256 (ventoy.desktop) = 10c0db33eacb52cde81a3231bd0f45376bbc0e62ad623e2a9c308c9569a16e18

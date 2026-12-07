@@ -262,8 +262,8 @@ f:79e532792eb717593b44539c86c46bf2:hsetroot/Pkgfile
 f:c3c4c5469e23d987cf356da0b215d41d:hsetroot/.signature
 f:5bd4d86a33fbc434fa12c67ea3f88565:mocinha/.footprint
 f:2ca3fd04d4be898ac1540c5c30996069:mocinha/.md5sum
-f:0e0622de86ec3449e6b222b4c15705f1:mocinha/Pkgfile
-f:4d3ef6badc3bf1626dc5dd7d9353f65f:mocinha/.signature
+f:ef2458b8307c6a6874397448ba82ceae:mocinha/Pkgfile
+f:92ac6b61fdf50bac20b2e8dfcbb6a9a4:mocinha/.signature
 f:60548db3dd785f8157843d690219010d:jetbrains/.footprint
 f:792af3086f2569913f3bec6cef5a3af1:jetbrains/.md5sum
 f:909e6624995d713ef95e053ce1512e22:jetbrains/Pkgfile
@@ -300,7 +300,7 @@ f:c940d614be03419c109b3a127d66f659:rofi/.footprint
 f:e762d41a492cc1dff088985460cd3e3d:rofi/.md5sum
 f:bc5906030f4ba74b3b7613eb37fe9250:rofi/Pkgfile
 f:2053b28a1aab5f9a292ce0e5c9d07d12:rofi/.signature
-f:07f7bf58a1c3fea85d4f78b3f46581ab:update-summary.md
+f:4af8217d455a8d13d9ddecb4f5ac554c:update-summary.md
 f:5fd80250eac24f61e3b305fceb5f6983:libfm/.footprint
 f:813bb23b35f484298d83dcc6be7f0b28:libfm/.md5sum
 f:9c8f8f4ecc27576980984b63a04f0d37:libfm/Pkgfile
@@ -343,8 +343,8 @@ f:8f763f10123fb72fb8a922457db72b96:ventoy/ventoy.desktop
 f:b56ef782ca187e0a86388f5860fe1642:ventoy/.footprint
 f:1a7a18ea47b7d4801ad656e198deaa65:ventoy/ventoy.png
 f:6fd668c304abde93642f4ad111a69bb0:ventoy/.md5sum
-f:e8f94a4788531ef83023fa9a02b1c128:ventoy/Pkgfile
-f:cc4bd7ad6ebeb517e167126a76fa786a:ventoy/.signature
+f:61a2ada6b10c821f035ecf708d92c640:ventoy/Pkgfile
+f:60a78fd2ab4f8a05c34e1644ceaf06e9:ventoy/.signature
 f:6b0d6180cf988e7ee7779c0dce6ded3b:st/.footprint
 f:2bd6801c2abd29c86e7b5908b043708d:st/st-alpha-20220206-0.8.5.diff
 f:ea72d06fe1abad201a0d7cd9fafdf2d1:st/.md5sum
@@ -483,12 +483,12 @@ f:221c131912c4ff1be6d6900d23ee2b72:pcmanfm/Pkgfile
 f:aa1f12b4430be7a4cad63c816276ed84:pcmanfm/.signature
 f:e8c55c1d07113075f1a72333f167fc01:gh/.footprint
 f:95fc22c34a824c0e5089824905936d52:gh/.md5sum
-f:17cb9b30525af6b459d74dbc082614ce:gh/Pkgfile
-f:3f00df8b11195ee6d5366938bcfdf5f6:gh/.signature
+f:2cedbd1a15d6c63d59e1349e0baa7554:gh/Pkgfile
+f:28d840528156406aeca9d3df64f04a08:gh/.signature
 f:b5fada21846c516734787cb1ac0a974e:lazygit/.footprint
 f:a7c84c8b8d49b5addb27efcb2774ed04:lazygit/.md5sum
-f:d6a8313835a8a8f20ec150e255e1504b:lazygit/Pkgfile
-f:020fd8551b388716fbaf063381d49e62:lazygit/.signature
+f:376ace46ee4a3464cad157e48512e5a2:lazygit/Pkgfile
+f:05fecf317ca12116ae8c7f85e9f7efbf:lazygit/.signature
 f:010213b73610d8a104de1d2bcbb886fa:xscreensaver/.footprint
 f:4f9d6d4a44fbaa3bdbf56f36ab72ca62:xscreensaver/.md5sum
 f:579ec23fcb725f475844da7cdade2ff6:xscreensaver/Pkgfile
