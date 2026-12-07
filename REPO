@@ -261,7 +261,7 @@ f:d1cc0c25e4eb30f447e439e6166f7512:hsetroot/.md5sum
 f:79e532792eb717593b44539c86c46bf2:hsetroot/Pkgfile
 f:c3c4c5469e23d987cf356da0b215d41d:hsetroot/.signature
 f:5bd4d86a33fbc434fa12c67ea3f88565:mocinha/.footprint
-f:2ca3fd04d4be898ac1540c5c30996069:mocinha/.md5sum
+f:38c0a0810b6f1d2e27fe3dfc29e44686:mocinha/.md5sum
 f:ef2458b8307c6a6874397448ba82ceae:mocinha/Pkgfile
 f:92ac6b61fdf50bac20b2e8dfcbb6a9a4:mocinha/.signature
 f:60548db3dd785f8157843d690219010d:jetbrains/.footprint
@@ -342,7 +342,7 @@ f:3e69b539254a1e3631863b101612f098:discord/.signature
 f:8f763f10123fb72fb8a922457db72b96:ventoy/ventoy.desktop
 f:b56ef782ca187e0a86388f5860fe1642:ventoy/.footprint
 f:1a7a18ea47b7d4801ad656e198deaa65:ventoy/ventoy.png
-f:6fd668c304abde93642f4ad111a69bb0:ventoy/.md5sum
+f:6b5f52736ac57dfcbbb68423e8dd870e:ventoy/.md5sum
 f:61a2ada6b10c821f035ecf708d92c640:ventoy/Pkgfile
 f:60a78fd2ab4f8a05c34e1644ceaf06e9:ventoy/.signature
 f:6b0d6180cf988e7ee7779c0dce6ded3b:st/.footprint
@@ -482,11 +482,11 @@ f:fe30463a1c7508e7d38fa3e8a12dc964:pcmanfm/.md5sum
 f:221c131912c4ff1be6d6900d23ee2b72:pcmanfm/Pkgfile
 f:aa1f12b4430be7a4cad63c816276ed84:pcmanfm/.signature
 f:e8c55c1d07113075f1a72333f167fc01:gh/.footprint
-f:95fc22c34a824c0e5089824905936d52:gh/.md5sum
+f:543dd49902244942f454a7936ca4c82f:gh/.md5sum
 f:2cedbd1a15d6c63d59e1349e0baa7554:gh/Pkgfile
 f:28d840528156406aeca9d3df64f04a08:gh/.signature
 f:b5fada21846c516734787cb1ac0a974e:lazygit/.footprint
-f:a7c84c8b8d49b5addb27efcb2774ed04:lazygit/.md5sum
+f:2fa8e547274723c32f7a990b1e96a715:lazygit/.md5sum
 f:376ace46ee4a3464cad157e48512e5a2:lazygit/Pkgfile
 f:05fecf317ca12116ae8c7f85e9f7efbf:lazygit/.signature
 f:010213b73610d8a104de1d2bcbb886fa:xscreensaver/.footprint
