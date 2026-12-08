@@ -170,10 +170,34 @@ jobs:
             } > "$RUNNER_TEMP/notes.md"
             gh release create "$TAG" --draft --latest=false --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
           fi
-          # --clobber: a resumed draft gets the files of this run.
-          find "$dir" -maxdepth 1 -type f -name '*.pkg.tar.*' -print0 |
-            xargs -0 -n 50 gh release upload "$TAG" --clobber
-          gh release upload "$TAG" --clobber "$dir/manifest.txt" "$dir/manifest.txt.sig"
+          # A resumed draft keeps only the assets whose SHA-256 (GitHub's
+          # `digest`) matches this run's file; everything else is uploaded
+          # again with --clobber.
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" -q ".[] | select(.tag_name==\"$TAG\") | .id")
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" \
+            -q '.[] | select(.state=="uploaded" and .digest != null) | "\(.name) \(.digest)"' > "$RUNNER_TEMP/have.txt"
+          todo=()
+          while IFS= read -r -d '' f; do
+            grep -qxF "${f##*/} sha256:$(sha256sum "$f" | cut -d' ' -f1)" "$RUNNER_TEMP/have.txt" || todo+=("$f")
+          done < <(find "$dir" -maxdepth 1 -type f -name '*.pkg.tar.*' -print0 | sort -z)
+          echo "$(grep -c . "$RUNNER_TEMP/have.txt" || true) assets already on the draft, ${#todo[@]} archives to upload"
+          # Small batches, paced, with retries: a burst of uploads trips
+          # GitHub's secondary rate limit (HTTP 403), which once stopped an
+          # import at 315 of 338 assets.
+          upload() {
+            local n
+            for n in 1 2 3 4 5; do
+              gh release upload "$TAG" --clobber "$@" && return 0
+              echo "Upload failed (attempt $n of 5), retrying in $((n * 120)) s"
+              sleep $((n * 120))
+            done
+            return 1
+          }
+          for ((i = 0; i < ${#todo[@]}; i += 10)); do
+            upload "${todo[@]:i:10}"
+            sleep 10
+          done
+          upload "$dir/manifest.txt" "$dir/manifest.txt.sig"
 
       - name: Check the draft against the manifest
         if: env.MODE == 'full'
