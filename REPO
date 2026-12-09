@@ -47,6 +47,7 @@ d:abiword
 d:ttf-font-awesome7
 d:figlet
 d:rofi
+d:rust-bin-i686
 d:libfm
 d:camorama
 d:ttf-font-awesome-compat
@@ -300,6 +301,10 @@ f:c940d614be03419c109b3a127d66f659:rofi/.footprint
 f:e762d41a492cc1dff088985460cd3e3d:rofi/.md5sum
 f:bc5906030f4ba74b3b7613eb37fe9250:rofi/Pkgfile
 f:2053b28a1aab5f9a292ce0e5c9d07d12:rofi/.signature
+f:a72bcb29dbf385d17b1d2d04e5ca0362:rust-bin-i686/.footprint
+f:2954557185a7079de2f7801c11a6b20a:rust-bin-i686/.md5sum
+f:81e2821bf43546611297d8d46ad893fe:rust-bin-i686/Pkgfile
+f:a02bdddf149d61c5a9204378bc87ff4a:rust-bin-i686/.signature
 f:4af8217d455a8d13d9ddecb4f5ac554c:update-summary.md
 f:5fd80250eac24f61e3b305fceb5f6983:libfm/.footprint
 f:813bb23b35f484298d83dcc6be7f0b28:libfm/.md5sum

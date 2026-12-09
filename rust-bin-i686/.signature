@@ -1,0 +1,5 @@
+untrusted comment: verify with /etc/ports/d77crux.pub
+RWRGO1IdDlbga4nq/zXRMak1Tit/eNMH2MEBqzMAg5l6QQtFkjnRGPjzx8MkKdQ+bTBB6t1jia0EfV2zwwy7xOBi4+RrnDpVMwU=
+SHA256 (Pkgfile) = 454ced1f3f399d1182ba15d2c76d2efc886a61c31e3d3538399157a7a08c50ba
+SHA256 (.footprint) = e637219136d0fe479b224f6776039af1e1b3b34f67b2fc2f191f87770807a52a
+SHA256 (rust-std-1.100.1-i686-unknown-linux-gnu.tar.gz) = 16c5a558a790bfe6b2f35f8fc395b3cb482bb80292906d04f1b93ba3ab4b5011
