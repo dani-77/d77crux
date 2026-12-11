@@ -254,9 +254,9 @@ f:385f533cd0ed2253913a1619ad1d04e8:pcsc-tools/.md5sum
 f:b8d74c52c8a468cdea4f22bc01da9e4f:pcsc-tools/Pkgfile
 f:a28e9b8460c7e3b7824caa0cd7d690e9:pcsc-tools/.signature
 f:8115b797da83b6b47f09a2837649b24b:icewm/.footprint
-f:5d413b622afc46093aa7280afdbe2c33:icewm/.md5sum
-f:e715d8a6e05263ec4de65e366a521050:icewm/Pkgfile
-f:2a9e0381e042e5f27e114ef425150727:icewm/.signature
+f:4a24ec02f3ac3f8bc05fd2974ef6fb50:icewm/.md5sum
+f:6cf44be5ed1e761af875816d953b9787:icewm/Pkgfile
+f:c0e3289694aefe0730e1e6bb1a7155fa:icewm/.signature
 f:05b52fafb0ff5410135b79037d695d07:hsetroot/.footprint
 f:d1cc0c25e4eb30f447e439e6166f7512:hsetroot/.md5sum
 f:79e532792eb717593b44539c86c46bf2:hsetroot/Pkgfile
@@ -305,7 +305,7 @@ f:a72bcb29dbf385d17b1d2d04e5ca0362:rust-bin-i686/.footprint
 f:2954557185a7079de2f7801c11a6b20a:rust-bin-i686/.md5sum
 f:81e2821bf43546611297d8d46ad893fe:rust-bin-i686/Pkgfile
 f:a02bdddf149d61c5a9204378bc87ff4a:rust-bin-i686/.signature
-f:4af8217d455a8d13d9ddecb4f5ac554c:update-summary.md
+f:894b0a7d7845a6c9e4e2ffd10eca799c:update-summary.md
 f:5fd80250eac24f61e3b305fceb5f6983:libfm/.footprint
 f:813bb23b35f484298d83dcc6be7f0b28:libfm/.md5sum
 f:9c8f8f4ecc27576980984b63a04f0d37:libfm/Pkgfile
@@ -487,9 +487,9 @@ f:fe30463a1c7508e7d38fa3e8a12dc964:pcmanfm/.md5sum
 f:221c131912c4ff1be6d6900d23ee2b72:pcmanfm/Pkgfile
 f:aa1f12b4430be7a4cad63c816276ed84:pcmanfm/.signature
 f:e8c55c1d07113075f1a72333f167fc01:gh/.footprint
-f:543dd49902244942f454a7936ca4c82f:gh/.md5sum
-f:2cedbd1a15d6c63d59e1349e0baa7554:gh/Pkgfile
-f:28d840528156406aeca9d3df64f04a08:gh/.signature
+f:9fb651586f096cecf6b5e8ba01c6fb2e:gh/.md5sum
+f:1ef2d2854828ff6f4bd11c792894284c:gh/Pkgfile
+f:4bb51de79eaac4dc185af1821e18f7ff:gh/.signature
 f:b5fada21846c516734787cb1ac0a974e:lazygit/.footprint
 f:2fa8e547274723c32f7a990b1e96a715:lazygit/.md5sum
 f:376ace46ee4a3464cad157e48512e5a2:lazygit/Pkgfile
