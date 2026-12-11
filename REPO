@@ -60,6 +60,7 @@ d:discord
 d:ventoy
 d:st
 d:libglade
+d:strata
 d:goffice08
 d:yubico-authenticator-bin
 d:libxml210
@@ -359,6 +360,10 @@ f:0a4e775b7c50cc9de2e5d65e9087cd1d:libglade/.footprint
 f:9c439d3757e520be772e6301b8de9134:libglade/.md5sum
 f:051933f2df9457fb4d85c11b8d04f334:libglade/Pkgfile
 f:6af3a08d4b8dc9a759eaab2a150040e0:libglade/.signature
+f:37fa521f68839f99bfebec91d6be6e65:strata/.footprint
+f:d08fe8caa349249a46405a5e23b5e1c6:strata/.md5sum
+f:96e4ea54df73bccfef5fcf455afb926a:strata/Pkgfile
+f:59fbca1d5aadb6e26e1011fa2921386d:strata/.signature
 f:a0841a9f55284f3fbc1c01a7717a345f:goffice08/go-conf-gsettings.c
 f:1723137f091556de0764e266ac0e7bb4:goffice08/.footprint
 f:be066ad2fdf7513d62e6b4e42604a7d7:goffice08/.md5sum
