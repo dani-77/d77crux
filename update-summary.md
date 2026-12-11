@@ -4,16 +4,14 @@
 
 | Package | Old version | New version | Source |
 |---|---|---|---|
-| `gh` | 2.106.0 | **2.106.1** | github |
-| `lazygit` | 0.66.3 | **0.67.0** | github |
-| `mocinha` | 0.1.9 | **0.1.11** | github |
-| `ventoy` | 1.1.18 | **1.1.19** | sourceforge |
+| `gh` | 2.106.1 | **2.107.0** | github |
+| `icewm` | 4.1.0 | **4.2.0** | github |
 
 ## Excluded from checks (14)
 
 `abiword`, `d77crux-kernel`, `gconf`, `gnumeric-gtk2`, `goffice08`, `granite`, `libgsf`, `libxml210`, `spice-up`, `tint2`, `ttf-font-awesome`, `ttf-font-awesome-compat`, `wv`, `yubico-authenticator-bin`
 
-## Skipped / needs manual check (78)
+## Skipped / needs manual check (81)
 
 | Package | Reason |
 |---|---|
@@ -45,12 +43,12 @@
 | `gvfs` | no confident newer version found (strategy: directory-listing) |
 | `hack-ttf` | no confident newer version found (strategy: github) |
 | `hsetroot` | no confident newer version found (strategy: github) |
-| `icewm` | no confident newer version found (strategy: github) |
 | `inxi` | no confident newer version found (strategy: github) |
 | `jetbrains` | no confident newer version found (strategy: github) |
 | `jgmenu` | no confident newer version found (strategy: github) |
 | `jwm` | no confident newer version found (strategy: github) |
 | `keybinder` | no confident newer version found (strategy: github) |
+| `lazygit` | no confident newer version found (strategy: github) |
 | `lf` | no confident newer version found (strategy: github) |
 | `libcupsfilters` | no confident newer version found (strategy: github) |
 | `liberation-mono` | no confident newer version found (strategy: github) |
@@ -60,6 +58,7 @@
 | `lzip` | no confident newer version found (strategy: directory-listing) |
 | `menu-cache` | no confident newer version found (strategy: github) |
 | `menumaker` | no confident newer version found (strategy: sourceforge) |
+| `mocinha` | no confident newer version found (strategy: github) |
 | `moka-icon-theme` | no confident newer version found (strategy: github) |
 | `mutt-wizard` | no confident newer version found (strategy: github) |
 | `ncspot` | no confident newer version found (strategy: github) |
@@ -77,6 +76,7 @@
 | `ranger` | no confident newer version found (strategy: github) |
 | `redshift` | no confident newer version found (strategy: github) |
 | `rofi` | no confident newer version found (strategy: github) |
+| `rust-bin-i686` | no confident newer version found (strategy: directory-listing) |
 | `scrot` | no confident newer version found (strategy: github) |
 | `sent` | no confident newer version found (strategy: directory-listing) |
 | `slock` | no confident newer version found (strategy: directory-listing) |
@@ -87,6 +87,7 @@
 | `ttf-font-awesome` | no confident newer version found (strategy: github) |
 | `udiskie` | no confident newer version found (strategy: github) |
 | `usbimager` | no confident newer version found (strategy: gitlab) |
+| `ventoy` | no confident newer version found (strategy: sourceforge) |
 | `vifm` | no confident newer version found (strategy: github) |
 | `vis` | no confident newer version found (strategy: github) |
 | `volumeicon` | no confident newer version found (strategy: github) |
