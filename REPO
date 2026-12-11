@@ -486,10 +486,10 @@ f:6e88732c3fa18b7347973e4393da6ab1:pcmanfm/.footprint
 f:fe30463a1c7508e7d38fa3e8a12dc964:pcmanfm/.md5sum
 f:221c131912c4ff1be6d6900d23ee2b72:pcmanfm/Pkgfile
 f:aa1f12b4430be7a4cad63c816276ed84:pcmanfm/.signature
-f:e8c55c1d07113075f1a72333f167fc01:gh/.footprint
+f:44ae448f6cc942e7b759b1f8bcbdf16e:gh/.footprint
 f:9fb651586f096cecf6b5e8ba01c6fb2e:gh/.md5sum
 f:1ef2d2854828ff6f4bd11c792894284c:gh/Pkgfile
-f:4bb51de79eaac4dc185af1821e18f7ff:gh/.signature
+f:53a9112c6b72b06aefc68423b1e2b7ce:gh/.signature
 f:b5fada21846c516734787cb1ac0a974e:lazygit/.footprint
 f:2fa8e547274723c32f7a990b1e96a715:lazygit/.md5sum
 f:376ace46ee4a3464cad157e48512e5a2:lazygit/Pkgfile
