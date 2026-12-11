@@ -1,0 +1,40 @@
+# Description: Fast, keyboard-first file manager for Linux
+# URL: https://github.com/lgse/strata
+# Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
+# Depends on: rust pkgconf glib cairo pango poppler gdk-pixbuf librsvg libxkbcommon wayland wayland-protocols mesa pulseaudio alsa-lib xorg-libx11 xorg-libxcursor xorg-libxi xorg-libxrandr libxcb bubblewrap ffmpeg ffmpegthumbnailer imagemagick libraw squashfs-tools util-linux oniguruma xdg-utils dbus
+
+name=strata
+version=1.3.1
+release=1
+source=(https://github.com/lgse/$name/archive/refs/tags/v$version.tar.gz)
+
+build() {
+	cd $name-$version
+
+	export STRATA_UPDATER=disabled
+	export STRATA_INTEGRATIONS=package
+	export RUSTONIG_SYSTEM_LIBONIG=1
+
+	cargo build --locked --release --no-default-features
+
+	install -Dm755 target/release/$name \
+		$PKG/usr/bin/$name
+
+	install -Dm644 data/io.github.lgse.Strata.desktop \
+		$PKG/usr/share/applications/io.github.lgse.Strata.desktop
+	install -Dm644 data/icons/scalable/apps/io.github.lgse.Strata.svg \
+		$PKG/usr/share/icons/hicolor/scalable/apps/io.github.lgse.Strata.svg
+	install -Dm644 data/io.github.lgse.Strata.FileManager1.service \
+		$PKG/usr/share/$name/io.github.lgse.Strata.FileManager1.service
+	install -Dm644 data/portal/org.freedesktop.impl.portal.desktop.strata.service.in \
+		$PKG/usr/share/$name/org.freedesktop.impl.portal.desktop.strata.service
+	sed -i 's|@STRATA_EXECUTABLE@|/usr/bin/strata|' \
+		$PKG/usr/share/$name/org.freedesktop.impl.portal.desktop.strata.service
+	install -Dm644 data/portal/strata.portal \
+		$PKG/usr/share/$name/strata.portal
+
+	install -Dm644 LICENSE \
+		$PKG/usr/share/licenses/$name/LICENSE
+	install -Dm644 THIRD_PARTY_LICENSES.md \
+		$PKG/usr/share/licenses/$name/THIRD_PARTY_LICENSES.md
+}
