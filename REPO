@@ -139,9 +139,9 @@ f:1210f50c0371ffb7f233f0a7b50930fe:xorriso/.md5sum
 f:ac20a4202f4621fe0fcfc6af768e7b6e:xorriso/Pkgfile
 f:2a74064234eb28f03baa2dc6b09e6ecc:xorriso/.signature
 f:b2b0c3ed3265060cf78582321cc44021:cmus/.footprint
-f:2818f9806134b09d0fe27ea0f2f5ac9a:cmus/.md5sum
-f:a44ba3e790240d97a1135ba4278c3fe6:cmus/Pkgfile
-f:4891a1141369fda7aeb73908f9ddc1e4:cmus/.signature
+f:e074c51796f7b87741cf2378b691b9f5:cmus/.md5sum
+f:04d88fca9eeb422dd143f4007352480b:cmus/Pkgfile
+f:263b72f32465dc92edbbb857dcb877b2:cmus/.signature
 f:c1c2f6ab8e82a88fc25c05d7656f60a5:keybinder/.footprint
 f:f0cbb3883191505666e08b37c1416213:keybinder/.md5sum
 f:beb46a1249ccf7ad4f298ee3c9c48a4b:keybinder/Pkgfile
@@ -306,7 +306,7 @@ f:a72bcb29dbf385d17b1d2d04e5ca0362:rust-bin-i686/.footprint
 f:2954557185a7079de2f7801c11a6b20a:rust-bin-i686/.md5sum
 f:81e2821bf43546611297d8d46ad893fe:rust-bin-i686/Pkgfile
 f:a02bdddf149d61c5a9204378bc87ff4a:rust-bin-i686/.signature
-f:894b0a7d7845a6c9e4e2ffd10eca799c:update-summary.md
+f:aabafb9e33ec8a1715ebc52585527316:update-summary.md
 f:5fd80250eac24f61e3b305fceb5f6983:libfm/.footprint
 f:813bb23b35f484298d83dcc6be7f0b28:libfm/.md5sum
 f:9c8f8f4ecc27576980984b63a04f0d37:libfm/Pkgfile
@@ -496,9 +496,9 @@ f:9fb651586f096cecf6b5e8ba01c6fb2e:gh/.md5sum
 f:1ef2d2854828ff6f4bd11c792894284c:gh/Pkgfile
 f:53a9112c6b72b06aefc68423b1e2b7ce:gh/.signature
 f:b5fada21846c516734787cb1ac0a974e:lazygit/.footprint
-f:2fa8e547274723c32f7a990b1e96a715:lazygit/.md5sum
-f:376ace46ee4a3464cad157e48512e5a2:lazygit/Pkgfile
-f:05fecf317ca12116ae8c7f85e9f7efbf:lazygit/.signature
+f:83b4e24e511bad4a607d7653adc9d4db:lazygit/.md5sum
+f:a31e8f29b9b0e0b11bbf62fde8d81560:lazygit/Pkgfile
+f:4ec4963dd65a4deeb8f5b3d34d45f740:lazygit/.signature
 f:010213b73610d8a104de1d2bcbb886fa:xscreensaver/.footprint
 f:4f9d6d4a44fbaa3bdbf56f36ab72ca62:xscreensaver/.md5sum
 f:579ec23fcb725f475844da7cdade2ff6:xscreensaver/Pkgfile
