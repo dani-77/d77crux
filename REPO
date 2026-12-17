@@ -28,6 +28,7 @@ d:volumeicon
 d:opensc
 d:gdk-pixbuf
 d:oranchelo-icon-theme
+d:musl-cross
 d:abook
 d:paper-icon-theme
 d:lzip
@@ -221,6 +222,13 @@ f:d446180353885b4782008553953fb257:oranchelo-icon-theme/.footprint
 f:1c0a9198464a6e8a7e0a4638c8f5808e:oranchelo-icon-theme/.md5sum
 f:5ffde712397eb78a9e4521ee94a299cf:oranchelo-icon-theme/Pkgfile
 f:bc5d16ab58cbd239ce8476efe22db9f0:oranchelo-icon-theme/.signature
+f:1f9778dea4e4dbfa2e4449febd89c7fe:musl-cross/.footprint
+f:41fef5e663f037827800a86d84566db4:musl-cross/musl-1.2.6-CVE-2026-6042-iconv.patch
+f:3d00405d491e5c7b6597ff383ea9d20b:musl-cross/musl-1.2.6-CVE-2026-107891-regcomp.patch
+f:133017ad1191205a7b0a476866adf428:musl-cross/musl-1.2.6-CVE-2026-40200-qsort.patch
+f:abf8e36e29a9726dbf863941f4e4c322:musl-cross/.md5sum
+f:acda4b48ed593c6773dc2270459f4b5c:musl-cross/Pkgfile
+f:957aba598f51f0e824e0648b10f87d43:musl-cross/.signature
 f:28dc48506c44f18fd7c4c249cd7da1c2:abook/.footprint
 f:53cd1c59e2545dbe12fbb127763d7193:abook/.md5sum
 f:764a915b802cd6d286400e4da6895239:abook/Pkgfile

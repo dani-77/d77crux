@@ -1,0 +1,120 @@
+# Description: GCC cross toolchain (binutils, musl, kernel headers) for x86_64-linux-musl
+# URL: https://musl.libc.org/
+# Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
+# Depends on: gcc libmpc rsync zlib zstd
+
+name=musl-cross
+version=14.4.0
+release=1
+_binutils=2.43.1
+_musl=1.2.6
+_linux=6.12.112
+source=(https://sourceware.org/pub/gcc/releases/gcc-$version/gcc-$version.tar.xz
+	https://ftpmirror.gnu.org/gnu/binutils/binutils-$_binutils.tar.xz
+	https://musl.libc.org/releases/musl-$_musl.tar.gz
+	https://www.kernel.org/pub/linux/kernel/v6.x/linux-$_linux.tar.xz
+	musl-$_musl-CVE-2026-6042-iconv.patch
+	musl-$_musl-CVE-2026-40200-qsort.patch
+	musl-$_musl-CVE-2026-107891-regcomp.patch)
+
+build() {
+	local target=x86_64-linux-musl
+	local sysroot=/usr/$target
+	local p
+
+	# the target libraries must run on any x86_64, not only on this CPU
+	export CFLAGS_FOR_TARGET="-O2" CXXFLAGS_FOR_TARGET="-O2"
+	# later stages need the cross binutils installed by the first one
+	export PATH="$PKG/usr/bin:$PATH"
+
+	for p in $SRC/musl-$_musl-*.patch; do
+		patch -d musl-$_musl -p1 -i $p
+	done
+
+	# x86_64 libraries go to lib, not lib64
+	sed -i '/m64=/s/lib64/lib/' gcc-$version/gcc/config/i386/t-linux64
+
+	# 1. kernel headers
+	make -C linux-$_linux ARCH=x86 INSTALL_HDR_PATH=$PKG$sysroot/usr headers_install
+
+	# 2. binutils
+	mkdir build-binutils
+	cd build-binutils
+	../binutils-$_binutils/configure \
+		--prefix=/usr \
+		--target=$target \
+		--with-sysroot=$sysroot \
+		--with-system-zlib \
+		--enable-default-execstack=no \
+		--enable-plugins \
+		--disable-gdb \
+		--disable-gprofng \
+		--disable-multilib \
+		--disable-nls \
+		--disable-werror
+	make MAKEINFO=true
+	make MAKEINFO=true DESTDIR=$PKG install
+	cd ..
+
+	# 3. musl headers
+	make -C musl-$_musl ARCH=x86_64 prefix=/usr DESTDIR=$PKG$sysroot install-headers
+
+	# 4. C compiler and a static libgcc, enough to compile musl
+	mkdir build-gcc
+	cd build-gcc
+	../gcc-$version/configure \
+		--prefix=/usr \
+		--libexecdir=/usr/lib \
+		--target=$target \
+		--with-sysroot=$sysroot \
+		--with-build-sysroot=$PKG$sysroot \
+		--with-pkgversion="CRUX-musl-cross" \
+		--with-system-zlib \
+		--enable-languages=c,c++ \
+		--enable-__cxa_atexit \
+		--enable-threads=posix \
+		--enable-tls \
+		--enable-initfini-array \
+		--enable-libstdcxx-time=rt \
+		--disable-bootstrap \
+		--disable-fixincludes \
+		--disable-gnu-indirect-function \
+		--disable-libcc1 \
+		--disable-libsanitizer \
+		--disable-libssp \
+		--disable-multilib \
+		--disable-nls \
+		--disable-werror
+	make MAKEINFO=true all-gcc
+	make MAKEINFO=true MAKE="make enable_shared=no" all-target-libgcc
+	cd ..
+
+	# 5. musl itself
+	mkdir build-musl
+	cd build-musl
+	../musl-$_musl/configure \
+		--prefix=/usr \
+		--syslibdir=/lib \
+		--target=$target \
+		CC="$SRC/build-gcc/gcc/xgcc -B$SRC/build-gcc/gcc/ --sysroot=$PKG$sysroot" \
+		LIBCC="$SRC/build-gcc/$target/libgcc/libgcc.a" \
+		CROSS_COMPILE=$target- \
+		CFLAGS="-O2" CXXFLAGS= LDFLAGS=
+	make
+	make DESTDIR=$PKG$sysroot install
+	ln -sf ../usr/lib/libc.so $PKG$sysroot/lib/ld-musl-x86_64.so.1
+	cd ..
+
+	# 6. the rest: shared libgcc, libstdc++, ...
+	cd build-gcc
+	make -C $target/libgcc distclean
+	make MAKEINFO=true
+	make -j1 MAKEINFO=true DESTDIR=$PKG install
+
+	ln -s $target-gcc $PKG/usr/bin/$target-cc
+
+	# files owned by the native gcc and binutils ports
+	rm -rf $PKG/usr/share/{info,man/man7} $PKG/usr/lib/bfd-plugins
+	rm -rf $PKG/usr/share/gcc-$version $PKG/usr/include
+	rm -rf $PKG/usr/lib/gcc/$target/$version/{install-tools,include-fixed}
+}
