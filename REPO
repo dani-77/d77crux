@@ -228,7 +228,7 @@ f:3d00405d491e5c7b6597ff383ea9d20b:musl-cross/musl-1.2.6-CVE-2026-107891-regcomp
 f:133017ad1191205a7b0a476866adf428:musl-cross/musl-1.2.6-CVE-2026-40200-qsort.patch
 f:abf8e36e29a9726dbf863941f4e4c322:musl-cross/.md5sum
 f:acda4b48ed593c6773dc2270459f4b5c:musl-cross/Pkgfile
-f:fff18167041e151faa8c91b7c6ff414d:musl-cross/.signature
+f:075806216da043b40f0fbef5f8093476:musl-cross/.signature
 f:28dc48506c44f18fd7c4c249cd7da1c2:abook/.footprint
 f:53cd1c59e2545dbe12fbb127763d7193:abook/.md5sum
 f:764a915b802cd6d286400e4da6895239:abook/Pkgfile

@@ -1,7 +1,7 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbgaxF4DCR5riMcG2jl41cuK1SL4aYFPDIBOJnxFVqq2S9bOZTJyOvUpijou9NnSQ5yitJ2pVC3onutMDZA3s/9rg4=
+RWRGO1IdDlbgazfw+GcLzdIRro71nNkUmjgvLliaYi/8D0Jlc4tP2u3nwv0fJ8Mnh0u/Rnz2aUysm7kCq3F2wmZRwYsIjNSFSgE=
 SHA256 (Pkgfile) = af32a81da2404355b3b23f55bd80750dcb49583f75be42677321abd885bc095c
-SHA256 (.footprint) = bd6016b696b3cf531bc9c54d50912ae0bd5b40aa3db1b0711e76fb292205c960
+SHA256 (.footprint) = 566322e14b95ecaae65a24372bf1271044751eaa1dd02ec2eb28929eaeafaf09
 SHA256 (gcc-14.4.0.tar.xz) = 752b6f567beac83159c77a7680b1316bdd784738bff9a9d070112c09da90f6d9
 SHA256 (binutils-2.43.1.tar.xz) = 13f74202a3c4c51118b797a39ea4200d3f6cfbe224da6d1d95bb938480132dfd
 SHA256 (musl-1.2.6.tar.gz) = d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a
