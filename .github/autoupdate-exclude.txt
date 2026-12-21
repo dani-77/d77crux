@@ -27,3 +27,4 @@ ttf-font-awesome  # locked to Font Awesome 6.x for icon-name compat; must not tr
 d77crux-kernel  # pinned to 6.12 LTS; a version bump needs a reviewed olddefconfig diff (build via .github/workflows/build-kernel.yml)
 tint2  # 17.1.3 carries a glib patch + config.c sed + gcc14 CFLAGS that must be re-verified before any bump
 
+onlykey         # 6.0.1 has no linux .deb (404)
