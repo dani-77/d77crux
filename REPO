@@ -181,7 +181,7 @@ f:e3d7381e97ee2e8ed521ec21e77f63e0:calcurse/Pkgfile
 f:06f843ad47320082f26e6064e7637313:calcurse/.signature
 f:8aab96288aabe443baee793664e9c663:onlykey/.footprint
 f:07203c18d53a6f137a4ac8aa504c007a:onlykey/.md5sum
-f:7ff96d38a8d06616b5f4ff9c90fd981a:onlykey/Pkgfile
+f:c2f0ddaf63ad28d50e1368eee920b575:onlykey/Pkgfile
 f:cad026972d1aee1b1a290aa16b718749:onlykey/.signature
 f:6ac7cc406ab9046d49bf3826ff37509e:dosbox/.footprint
 f:9aa7f4ddb684aef444829b71eafa6688:dosbox/.md5sum
@@ -248,7 +248,7 @@ f:389184179c5a87d37dd129a85374393f:usbimager/.md5sum
 f:b00f7ae4ea0ead6f7bfd2a118d07984e:usbimager/Pkgfile
 f:9b00e560a5547a160afb41d821140170:usbimager/README
 f:0a8c105902b748057266a578a9432732:usbimager/.signature
-f:7e5c2b84bd37ea97e5f272355f1099d0:telegram-desktop-bin/.footprint
+f:0db8a6f3a626d655b7f5a1e80d6dc4fd:telegram-desktop-bin/.footprint
 f:127662cbecbd8cc2908efdb421623eb6:telegram-desktop-bin/.md5sum
 f:787a2393556f11784792dfe1aba19d11:telegram-desktop-bin/Pkgfile
 f:f9df6254aa6926c19d435be55c599b6f:telegram-desktop-bin/telegram.desktop
@@ -368,10 +368,10 @@ f:0a4e775b7c50cc9de2e5d65e9087cd1d:libglade/.footprint
 f:9c439d3757e520be772e6301b8de9134:libglade/.md5sum
 f:051933f2df9457fb4d85c11b8d04f334:libglade/Pkgfile
 f:6af3a08d4b8dc9a759eaab2a150040e0:libglade/.signature
-f:37fa521f68839f99bfebec91d6be6e65:strata/.footprint
+f:54466d25d51569e8929ae9a478c1539b:strata/.footprint
 f:64b8e7c8d55abc283297502a8432c10d:strata/.md5sum
 f:a5411f4e79de26d627d135f99ef7a507:strata/Pkgfile
-f:fac5d6d5fc72b4751e47cba6c1ee583d:strata/.signature
+f:001360b92bed48f028bd953029062601:strata/.signature
 f:a0841a9f55284f3fbc1c01a7717a345f:goffice08/go-conf-gsettings.c
 f:1723137f091556de0764e266ac0e7bb4:goffice08/.footprint
 f:be066ad2fdf7513d62e6b4e42604a7d7:goffice08/.md5sum
@@ -499,10 +499,10 @@ f:6e88732c3fa18b7347973e4393da6ab1:pcmanfm/.footprint
 f:fe30463a1c7508e7d38fa3e8a12dc964:pcmanfm/.md5sum
 f:221c131912c4ff1be6d6900d23ee2b72:pcmanfm/Pkgfile
 f:aa1f12b4430be7a4cad63c816276ed84:pcmanfm/.signature
-f:bfb2de794f948ebee409ada234878e9e:gh/.footprint
+f:44ae448f6cc942e7b759b1f8bcbdf16e:gh/.footprint
 f:916d000bfa30054d4d085d18bc0dd149:gh/.md5sum
 f:04731f11b8d8be0e229c05e251f3950c:gh/Pkgfile
-f:5ec2cc0b85994bd6c044970eb38c89c4:gh/.signature
+f:b0a3624d28524f91ad00a5902e7e1902:gh/.signature
 f:b5fada21846c516734787cb1ac0a974e:lazygit/.footprint
 f:83b4e24e511bad4a607d7653adc9d4db:lazygit/.md5sum
 f:a31e8f29b9b0e0b11bbf62fde8d81560:lazygit/Pkgfile
