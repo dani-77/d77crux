@@ -10,6 +10,9 @@ source=(https://github.com/Maato/$name/archive/refs/tags/$version.tar.gz)
 
 build() {
   cd $name-$version
+  # glib is built without nls and ships no gettext files for glib-gettextize;
+  # intltoolize provides po/Makefile.in.in
+  sed -i "/glib-gettextize/d" autogen.sh
   ./autogen.sh
   ./configure --prefix=/usr
   make
