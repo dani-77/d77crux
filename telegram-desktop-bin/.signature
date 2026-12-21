@@ -1,6 +1,6 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbga2Qaqy4ZQDWudro/nHm7wWz6Csl703VVxuzWzDpRJihcfJw2judLg4rFiLcz6wbX+cuJsuPumBU8dmalj5bRiAg=
-SHA256 (Pkgfile) = 3a37e4ac0c53dd70f65d959ca428e8b31c38176f52d867cc04db9ef6a21c1f96
+RWRGO1IdDlbga7n0OpzMkRPFZkP87tN6kA1ZBpisaKohGeh5gsVIX5uPwVrKSVUCw41NZfUPbfrnfAyQ9705RV5HN3QCKkpEdwc=
+SHA256 (Pkgfile) = 23a5fb8e0decaaf37cda5c801d858df2d9f91609151779d11574cfbb8a65a281
 SHA256 (.footprint) = dd8e016a7985f2e44d177557f08846397ab433f309584cfd66510cdf3ea4e907
-SHA256 (td-setup-linux-x64-7.2.8.tar.xz) = 60313dfd5441d7013b2af351574bdf0a3688110d5bce00b837d54d14608cebd8
+SHA256 (td-setup-linux-x64-7.5.3.tar.xz) = 41e235af345d56fc4196c83710d7dc1fc1b3297a56731c04c26ff5599bc916a5
 SHA256 (telegram.desktop) = 9e6b625383e55c6e75f8e2a9b23beda56a2ca4a4fbe51d609a6888c55df57307

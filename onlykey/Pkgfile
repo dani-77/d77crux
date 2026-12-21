@@ -4,7 +4,7 @@
 # Depends on:  
 
 name=onlykey
-version=6.0.1
+version=6.0.0
 release=1
 source=(https://github.com/trustcrypto/OnlyKey-App/releases/download/v6.0.1/OnlyKey_6.0.1_amd64.deb)
 

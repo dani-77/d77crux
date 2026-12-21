@@ -5,9 +5,9 @@
 
 
 name=telegram-desktop-bin
-version=7.2.8
+version=7.5.3
 release=1
-source=(https://td.telegram.org/linux-x64/td-setup-linux-x64-$version.tar.xz telegram.desktop)
+source=(https://github.com/telegramdesktop/tdesktop/releases/download/v$version/td-setup-linux-x64-$version.tar.xz telegram.desktop)
 
 build() {
   cd Telegram
