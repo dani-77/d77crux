@@ -4,15 +4,15 @@
 
 | Package | Old version | New version | Source |
 |---|---|---|---|
-| `cmus` | 2.13.0 | **2.13.1** | github |
-| `lazygit` | 0.67.0 | **0.68.0** | github |
+| `gh` | 2.107.0 | **2.108.0** | github |
 | `onlykey` | 6.0.0 | **6.0.1** | github |
+| `strata` | 1.3.1 | **1.5.0** | github |
 
 ## Excluded from checks (14)
 
 `abiword`, `d77crux-kernel`, `gconf`, `gnumeric-gtk2`, `goffice08`, `granite`, `libgsf`, `libxml210`, `spice-up`, `tint2`, `ttf-font-awesome`, `ttf-font-awesome-compat`, `wv`, `yubico-authenticator-bin`
 
-## Skipped / needs manual check (81)
+## Skipped / needs manual check (82)
 
 | Package | Reason |
 |---|---|
@@ -26,6 +26,7 @@
 | `ccid` | no confident newer version found (strategy: directory-listing) |
 | `cloud-utils` | no confident newer version found (strategy: github) |
 | `cmatrix` | no confident newer version found (strategy: github) |
+| `cmus` | no confident newer version found (strategy: github) |
 | `d77crux-cache` | no confident newer version found (strategy: unsupported) |
 | `discord` | no confident newer version found (strategy: directory-listing) |
 | `dmenu` | no confident newer version found (strategy: directory-listing) |
@@ -37,7 +38,6 @@
 | `flashrom` | no confident newer version found (strategy: directory-listing) |
 | `fluxbox` | no confident newer version found (strategy: sourceforge) |
 | `gdk-pixbuf` | no confident newer version found (strategy: directory-listing) |
-| `gh` | no confident newer version found (strategy: github) |
 | `gmrun` | no confident newer version found (strategy: github) |
 | `goodvibes` | no confident newer version found (strategy: gitlab) |
 | `gtrash` | no confident newer version found (strategy: github) |
@@ -50,6 +50,7 @@
 | `jgmenu` | no confident newer version found (strategy: github) |
 | `jwm` | no confident newer version found (strategy: github) |
 | `keybinder` | no confident newer version found (strategy: github) |
+| `lazygit` | no confident newer version found (strategy: github) |
 | `lf` | no confident newer version found (strategy: github) |
 | `libcupsfilters` | no confident newer version found (strategy: github) |
 | `liberation-mono` | no confident newer version found (strategy: github) |
@@ -61,6 +62,7 @@
 | `menumaker` | no confident newer version found (strategy: sourceforge) |
 | `mocinha` | no confident newer version found (strategy: github) |
 | `moka-icon-theme` | no confident newer version found (strategy: github) |
+| `musl-cross` | no confident newer version found (strategy: directory-listing) |
 | `mutt-wizard` | no confident newer version found (strategy: github) |
 | `ncspot` | no confident newer version found (strategy: github) |
 | `nerd-fonts` | no confident newer version found (strategy: github) |
@@ -81,7 +83,6 @@
 | `sent` | no confident newer version found (strategy: directory-listing) |
 | `slock` | no confident newer version found (strategy: directory-listing) |
 | `st` | no confident newer version found (strategy: directory-listing) |
-| `strata` | no confident newer version found (strategy: github) |
 | `sxhkd` | no confident newer version found (strategy: github) |
 | `telegram-desktop-bin` | no confident newer version found (strategy: directory-listing) |
 | `transset-df` | no confident newer version found (strategy: directory-listing) |
