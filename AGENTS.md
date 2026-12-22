@@ -59,10 +59,15 @@ Before changing binpkg, run:
     bash binpkg/tests/test-d77crux-cache.sh
     shellcheck -S warning d77crux-cache/d77crux-cache
 
-Changes to what reaches installed systems are tested in a VM first, with
-sysv-d77's harness (`~/Remaster/sysv-d77`: `scripts/install-vm-mocinha.sh`,
-`tests/vm-update-trial.py` with `tests/vm-sysup-guest.sh`), against an
-install made by the sysvd77 ISO's own Mocinha.
+Changes to what reaches installed systems are tested on bare metal first,
+on Daniel's CRUX machine, with the real pkgmk/prt-get. Set up a fallback
+before the test install and say what it is: keep what gets replaced, and
+for the kernel make sure the previous one stays as a second GRUB entry.
+Check what the change touched (e.g. /boot, /lib/modules, grub.cfg) before
+he reboots. sysv-d77's VM harness (`~/Remaster/sysv-d77`:
+`scripts/install-vm-mocinha.sh`, `tests/vm-update-trial.py` with
+`tests/vm-sysup-guest.sh`) remains available when a test cannot be made
+safe on bare metal.
 
 ## Working with Daniel
 
