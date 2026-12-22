@@ -1,0 +1,66 @@
+#!/bin/sh
+#
+# Put the kernel kept by pre-install back in place (now unowned) as a
+# fallback, keep only one such kernel, and regenerate grub.cfg so both show
+# up: GRUB's 10_linux boots the newest version by default and lists the
+# others under "Advanced options".
+#
+# ROOT is only for testing against a scratch tree; prt-get leaves it unset.
+
+R=${ROOT:-}
+KEEP=$R/var/lib/d77crux-kernel
+DB=$R/var/lib/pkg/db
+
+version=$(sed -n "s/^version=//p" "$(dirname "$0")/Pkgfile")   # the version just installed
+
+owned() { grep -Fqx "$1" "$DB" 2>/dev/null; }
+
+# Remove a kept kernel and the unowned copy of it in /boot and /lib/modules.
+drop() {
+	for f in vmlinuz System.map config; do
+		owned "boot/$f-$1" || rm -f "$R/boot/$f-$1"
+	done
+	owned "lib/modules/$1/" || rm -rf "$R/lib/modules/$1"
+	rm -rf "${KEEP:?}/$1"
+}
+
+[ -d "$KEEP" ] || exit 0
+
+kept=
+for d in "$KEEP"/*/; do
+	[ -d "$d" ] || continue
+	v=$(basename "$d")
+	if [ "$v" = "$version" ]; then
+		rm -rf "${KEEP:?}/$v"
+	else
+		kept="$kept $v"
+	fi
+done
+
+# Keep the newest one; the running kernel is never removed under its feet.
+newest=$(printf '%s\n' $kept | sort -V | tail -n 1)
+running=$(uname -r)
+for v in $kept; do
+	[ "$v" = "$newest" ] && continue
+	[ -z "$R" ] && [ "$v" = "$running" ] && continue
+	drop "$v"
+done
+
+for v in $kept; do
+	[ -d "$KEEP/$v" ] || continue
+	for f in "$KEEP/$v"/boot/*; do
+		[ -e "$f" ] || continue
+		[ -e "$R/boot/${f##*/}" ] || cp -a "$f" "$R/boot/"
+	done
+	[ -e "$R/lib/modules/$v" ] && [ ! -d "$R/lib/modules/$v/kernel" ] &&
+		rm -rf "$R/lib/modules/$v"      # depmod leftovers only
+	[ -e "$R/lib/modules/$v" ] ||
+		cp -a "$KEEP/$v/lib/modules/$v" "$R/lib/modules/"
+done
+
+if [ -z "$R" ] && [ -f /boot/grub/grub.cfg ] && command -v grub-mkconfig >/dev/null; then
+	grub-mkconfig -o /boot/grub/grub.cfg ||
+		echo "d77crux-kernel: grub-mkconfig failed; run it by hand" >&2
+fi
+
+exit 0

@@ -1,0 +1,50 @@
+#!/bin/sh
+#
+# pkgadd -u deletes the kernel being replaced. Copy it aside first, so that
+# post-install can put it back as a fallback boot entry.
+#
+# Layout: /var/lib/d77crux-kernel/<version>/{boot,lib/modules/<version>}
+# ROOT is only for testing against a scratch tree; prt-get leaves it unset.
+
+R=${ROOT:-}
+KEEP=$R/var/lib/d77crux-kernel
+DB=$R/var/lib/pkg/db
+
+version=$(sed -n "s/^version=//p" "$(dirname "$0")/Pkgfile")   # the version about to be installed
+
+# Installed version: the line after "d77crux-kernel" in the package db,
+# without its -release.
+old=$(awk 'p { print; exit } $0 == "d77crux-kernel" { p = 1 }' "$DB" 2>/dev/null)
+old=${old%-*}
+
+if [ -n "$old" ] && [ "$old" != "$version" ] &&
+   [ -f "$R/boot/vmlinuz-$old" ] && [ -d "$R/lib/modules/$old/kernel" ]; then
+	tmp=$KEEP/.$old.tmp
+	rm -rf "$tmp"
+	mkdir -p "$tmp/boot" "$tmp/lib/modules" || exit 1
+	for f in vmlinuz System.map config; do
+		[ -f "$R/boot/$f-$old" ] && cp -a "$R/boot/$f-$old" "$tmp/boot/"
+	done
+	if cp -a "$R/lib/modules/$old" "$tmp/lib/modules/"; then
+		rm -rf "$KEEP/$old"
+		mv "$tmp" "$KEEP/$old"
+	else
+		rm -rf "$tmp"
+		echo "d77crux-kernel: could not keep kernel $old as a fallback" >&2
+	fi
+fi
+
+# A kept copy of the version being installed (a rebuild or a downgrade) is
+# unowned and would make pkgadd report conflicts: drop it, the package
+# brings the same files.
+if [ -d "$KEEP/$version" ] && [ "$old" != "$version" ]; then
+	for f in vmlinuz System.map config; do
+		grep -Fqx "boot/$f-$version" "$DB" 2>/dev/null ||
+			rm -f "$R/boot/$f-$version"
+	done
+	grep -Fqx "lib/modules/$version/" "$DB" 2>/dev/null ||
+		rm -rf "$R/lib/modules/$version"
+	rm -rf "$KEEP/$version"
+fi
+
+exit 0
