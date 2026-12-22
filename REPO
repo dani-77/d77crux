@@ -223,9 +223,10 @@ f:63342ea78f24054d409e5af71286bb4e:volumeicon/Pkgfile
 f:908fa5db3e5381bbd28afca2ceccea88:volumeicon/.signature
 f:ee3c185e149c5ac9106464c807db76d0:atg/.footprint
 f:f00354dac493070c30f2c0be5de76178:atg/session-backend.patch
-f:e4e86e890c99e8815aea08d11f9c0ca2:atg/.md5sum
-f:aeb4bdfe6d55e9a08ac315b1e24f7431:atg/Pkgfile
-f:eb0d282ee39b46ae378f7f8a30bd1e1e:atg/.signature
+f:49915959c37e1d8709886fbca570a886:atg/.md5sum
+f:8d0159cf721cb6c7e6ff036fbcd8b3db:atg/Pkgfile
+f:15c35c94ec4ee3839087073dd945f49c:atg/backdrop.patch
+f:817a2ec6e1262c0f6a72b5cb0de6219c:atg/.signature
 f:e3c43bf87eba8dca0302a9aedbbea089:opensc/.footprint
 f:57909ebf4911193f99e256f1841d86b8:opensc/.md5sum
 f:29de8052b8ac41679a483cb8a486832f:opensc/Pkgfile

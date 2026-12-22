@@ -1,0 +1,12 @@
+diff -Nur a/wallpaper-backend.sh b/wallpaper-backend.sh
+--- a/wallpaper-backend.sh	2026-11-28 16:51:30.000000000 +0000
++++ b/wallpaper-backend.sh	2026-12-22 17:43:55.743172060 +0000
+@@ -65,7 +65,7 @@
+     work_dir=$(mktemp -d -- "$state_dir/.backdrop.XXXXXX")
+     if ! {
+         LC_ALL=C python3 "$script_dir/backdrop/render.py" "$work_dir/backdrop.svg" &&
+-        magick "RSVG:$work_dir/backdrop.svg" -alpha off "$work_dir/backdrop.png" &&
++        rsvg-convert -o "$work_dir/backdrop.png" "$work_dir/backdrop.svg" &&
+         feh --no-fehbg --no-xinerama --bg-center -- "$work_dir/backdrop.png"
+     }; then
+         echo "Could not render the backdrop. Using a solid background." >&2
