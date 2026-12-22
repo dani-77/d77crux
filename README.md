@@ -8,11 +8,13 @@
 
 ---
 
-Download the httpup file and drop it in `/etc/ports/`:
+Download the httpup file and the public key that verifies the ports, and drop them
+in `/etc/ports/`:
 
 ```
 wget https://raw.githubusercontent.com/dani-77/d77crux/master/d77crux.httpup
-sudo mv d77crux.httpup /etc/ports/
+wget https://raw.githubusercontent.com/dani-77/d77crux/master/d77crux.pub
+sudo mv d77crux.httpup d77crux.pub /etc/ports/
 ```
 
 Add the collection to `prt-get`:
