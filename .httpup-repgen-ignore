@@ -29,3 +29,5 @@ LICENSE
 .gitignore
 ^binpkg
 AGENTS.md
+^kernel$
+^kernel/

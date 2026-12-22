@@ -1,0 +1,5 @@
+# What .github/workflows/build-kernel.yml builds and publishes as the
+# release d77crux-kernel-<version>-<release>. A published release is never
+# replaced: to rebuild the same version, bump release.
+version=6.12.123
+release=1

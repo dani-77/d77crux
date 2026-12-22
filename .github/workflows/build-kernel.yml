@@ -1,17 +1,22 @@
 name: Build d77crux-kernel
 
-# Builds the d77crux-kernel package and publishes it as a GitHub Release asset.
-# d77crux-live pins that asset by SHA256 instead of compiling the kernel
-# locally. Also the harness for trying newer kernels: dispatch with a
-# `version` override, read the olddefconfig diff in the run summary, and (if
-# happy) copy the uploaded config-<version> back into
-# d77crux-kernel/d77crux-kernel.config.
+# Builds the kernel described by kernel/VERSION and kernel/d77crux-kernel.config
+# and publishes it as the release d77crux-kernel-<version>-<release>.
+# Two consumers pin that asset by SHA256: the d77crux-kernel port (its
+# .signature, so installed systems get this binary through prt-get) and
+# sysv-d77's fetch-kernel.sh. A published release is therefore never
+# replaced: if the tag exists, a push does nothing and a dispatch fails.
+# To rebuild the same kernel version, bump release in kernel/VERSION.
+#
+# Also the harness for trying newer kernels: dispatch with a `version`
+# override, read the olddefconfig diff in the run summary, and (if happy)
+# copy the uploaded config-<version> back into kernel/d77crux-kernel.config.
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Kernel version to build (default: version= in d77crux-kernel/Pkgfile)"
+        description: "Kernel version to build (default: version= in kernel/VERSION)"
         required: false
         default: ""
       release_tag:
@@ -19,12 +24,8 @@ on:
         required: false
         default: ""
   push:
-    # Only what changes the built package. Publishing replaces the release
-    # of the same tag, so rebuilding for install scripts or a re-signature
-    # would swap the asset (and its SHA256) under the same version.
     paths:
-      - "d77crux-kernel/Pkgfile"
-      - "d77crux-kernel/d77crux-kernel.config"
+      - "kernel/**"
       - ".github/workflows/build-kernel.yml"
 
 permissions:
@@ -35,8 +36,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  meta:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      release: ${{ steps.meta.outputs.release }}
+      tag: ${{ steps.meta.outputs.tag }}
+      asset: ${{ steps.meta.outputs.asset }}
+      build: ${{ steps.meta.outputs.build }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Resolve version, release and whether to build
+        id: meta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IN_VERSION: ${{ inputs.version }}
+          IN_TAG: ${{ inputs.release_tag }}
+        run: |
+          pkgver=$(sed -n 's/^version=//p' kernel/VERSION)
+          pkgrel=$(sed -n 's/^release=//p' kernel/VERSION)
+          [ -n "$pkgver" ] && [ -n "$pkgrel" ] || { echo "::error::kernel/VERSION lacks version= or release="; exit 1; }
+          ver=${IN_VERSION:-$pkgver}
+          tag=${IN_TAG:-d77crux-kernel-${ver}-${pkgrel}}
+          echo "version=$ver"   >> "$GITHUB_OUTPUT"
+          echo "release=$pkgrel" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag"        >> "$GITHUB_OUTPUT"
+          # CRUX package name has a '#', which `gh release` reads as file#label.
+          # Upload with a dash; consumers do not depend on the filename.
+          echo "asset=d77crux-kernel-${ver}-${pkgrel}.pkg.tar.xz" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              echo "::error::Release $tag exists and is never replaced; bump release in kernel/VERSION or pass another release_tag."
+              exit 1
+            fi
+            echo "Release $tag already exists: nothing to build." >> "$GITHUB_STEP_SUMMARY"
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: meta
+    if: needs.meta.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    env:
+      VER: ${{ needs.meta.outputs.version }}
+      REL: ${{ needs.meta.outputs.release }}
+      TAG: ${{ needs.meta.outputs.tag }}
+      ASSET: ${{ needs.meta.outputs.asset }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -48,47 +97,29 @@ jobs:
             build-essential bc bison flex libelf-dev libssl-dev \
             libncurses-dev cpio kmod rsync xz-utils zstd
 
-      - name: Resolve version and release
-        id: meta
-        run: |
-          pkgver=$(sed -n 's/^version=//p' d77crux-kernel/Pkgfile)
-          pkgrel=$(sed -n 's/^release=//p' d77crux-kernel/Pkgfile)
-          ver="${{ inputs.version }}"
-          [ -n "$ver" ] || ver="$pkgver"
-          tag="${{ inputs.release_tag }}"
-          [ -n "$tag" ] || tag="d77crux-kernel-${ver}-${pkgrel}"
-          echo "version=$ver"   >> "$GITHUB_OUTPUT"
-          echo "release=$pkgrel" >> "$GITHUB_OUTPUT"
-          echo "tag=$tag"        >> "$GITHUB_OUTPUT"
-          # CRUX package name has a '#', which `gh release` reads as file#label.
-          # Upload with a dash; the consumer (d77crux-live remaster) does not
-          # care about the filename -- pkgadd reads the tarball directly.
-          echo "asset=d77crux-kernel-${ver}-${pkgrel}.pkg.tar.xz" >> "$GITHUB_OUTPUT"
-
       - name: Fetch kernel source
         run: |
-          v="${{ steps.meta.outputs.version }}"
-          curl -fsSL -o "linux-${v}.tar.xz" \
-            "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${v}.tar.xz"
-          curl -fsSL -o "linux-${v}.tar.sign" \
-            "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${v}.tar.sign" || true
-          tar xf "linux-${v}.tar.xz"
+          curl -fsSL -o "linux-${VER}.tar.xz" \
+            "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${VER}.tar.xz"
+          tar xf "linux-${VER}.tar.xz"
 
       - name: Configure (forward-port the shipped config)
-        working-directory: linux-${{ steps.meta.outputs.version }}
+        working-directory: linux-${{ needs.meta.outputs.version }}
         run: |
-          cp ../d77crux-kernel/d77crux-kernel.config .config
+          cp ../kernel/d77crux-kernel.config .config
+          # KERNELRELEASE must be exactly $VER: /boot/vmlinuz-$VER and
+          # /lib/modules/$VER are keyed off it with no suffix.
           ./scripts/config --file .config \
             --set-str LOCALVERSION "" --disable LOCALVERSION_AUTO
           cp .config ../config.before
           make olddefconfig
-          cp .config "../config-${{ steps.meta.outputs.version }}"
+          cp .config "../config-${VER}"
 
       - name: Report olddefconfig diff
-        working-directory: linux-${{ steps.meta.outputs.version }}
+        working-directory: linux-${{ needs.meta.outputs.version }}
         run: |
           {
-            echo "### olddefconfig changes for ${{ steps.meta.outputs.version }}"
+            echo "### olddefconfig changes for ${VER}"
             echo
             echo '```diff'
             diff -u ../config.before .config || true
@@ -96,37 +127,35 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build
-        working-directory: linux-${{ steps.meta.outputs.version }}
+        working-directory: linux-${{ needs.meta.outputs.version }}
         run: make -j"$(nproc)" bzImage modules
 
       - name: Assemble CRUX package
-        working-directory: linux-${{ steps.meta.outputs.version }}
+        working-directory: linux-${{ needs.meta.outputs.version }}
         run: |
-          v="${{ steps.meta.outputs.version }}"
           pkg="$GITHUB_WORKSPACE/pkgroot"
-          install -Dm644 arch/x86/boot/bzImage "$pkg/boot/vmlinuz-$v"
-          install -Dm644 System.map            "$pkg/boot/System.map-$v"
-          install -Dm644 .config               "$pkg/boot/config-$v"
+          install -Dm644 arch/x86/boot/bzImage "$pkg/boot/vmlinuz-$VER"
+          install -Dm644 System.map            "$pkg/boot/System.map-$VER"
+          install -Dm644 .config               "$pkg/boot/config-$VER"
           make INSTALL_MOD_PATH="$pkg" modules_install
-          rm -f "$pkg/lib/modules/$v/build" "$pkg/lib/modules/$v/source"
+          # These point into the throwaway build tree.
+          rm -f "$pkg/lib/modules/$VER/build" "$pkg/lib/modules/$VER/source"
           cd "$pkg"
-          # CRUX package: a plain tar of the file tree. pkgadd reads it
-          # directly regardless of filename.
           tar --numeric-owner --owner=0 --group=0 -cJf \
-            "$GITHUB_WORKSPACE/${{ steps.meta.outputs.asset }}" .
+            "$GITHUB_WORKSPACE/$ASSET" .
           cd "$GITHUB_WORKSPACE"
-          sha256sum "${{ steps.meta.outputs.asset }}" > "${{ steps.meta.outputs.asset }}.sha256"
+          sha256sum "$ASSET" > "$ASSET.sha256"
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          tag="${{ steps.meta.outputs.tag }}"
-          gh release view "$tag" >/dev/null 2>&1 \
-            && gh release delete "$tag" --yes --cleanup-tag
-          gh release create "$tag" \
-            --title "$tag" \
-            --notes "d77crux-kernel ${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.release }} — see the run summary for the olddefconfig diff." \
-            "${{ steps.meta.outputs.asset }}" \
-            "${{ steps.meta.outputs.asset }}.sha256" \
-            "config-${{ steps.meta.outputs.version }}"
+          # Checked again here: never replace a published release.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::Release $TAG appeared while building; not replacing it."
+            exit 1
+          fi
+          gh release create "$TAG" \
+            --title "$TAG" \
+            --notes "d77crux-kernel ${VER}-${REL} — see the run summary for the olddefconfig diff." \
+            "$ASSET" "$ASSET.sha256" "config-${VER}"
