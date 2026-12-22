@@ -39,6 +39,7 @@ d:telegram-desktop-bin
 d:liberation-mono
 d:pcsc-tools
 d:icewm
+d:hypocrisy
 d:hsetroot
 d:mocinha
 d:jetbrains
@@ -280,6 +281,10 @@ f:8115b797da83b6b47f09a2837649b24b:icewm/.footprint
 f:4a24ec02f3ac3f8bc05fd2974ef6fb50:icewm/.md5sum
 f:6cf44be5ed1e761af875816d953b9787:icewm/Pkgfile
 f:c0e3289694aefe0730e1e6bb1a7155fa:icewm/.signature
+f:c3b717236eb5346292ecd0a357958565:hypocrisy/.footprint
+f:6fe0b3bc4892d1352933d9ae89ecf5cc:hypocrisy/.md5sum
+f:41a7fa4004d1e8e58d382f741b242fef:hypocrisy/Pkgfile
+f:87715032226ff9bc5abff9f54381b424:hypocrisy/.signature
 f:05b52fafb0ff5410135b79037d695d07:hsetroot/.footprint
 f:d1cc0c25e4eb30f447e439e6166f7512:hsetroot/.md5sum
 f:79e532792eb717593b44539c86c46bf2:hsetroot/Pkgfile
