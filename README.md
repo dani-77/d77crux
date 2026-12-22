@@ -27,4 +27,18 @@ Fetch it, then use any of the ports:
 sudo ports -u d77crux
 ```
 
+### Ports that need another collection
+
+`atg` and `qsd77` depend on `quickshell`, which is in the
+[portastrophe](https://crux.nu/portdb/?a=repo&q=portastrophe) collection, as are
+`matugen` and `dux-gop`, both optional for `atg`. Add it before installing them:
+
+```
+wget https://codeberg.org/jlngn/portastrophe/raw/branch/3.8/portastrophe.httpup
+wget https://codeberg.org/jlngn/portastrophe/raw/branch/3.8/portastrophe.pub
+sudo mv portastrophe.httpup portastrophe.pub /etc/ports/
+echo 'prtdir /usr/ports/portastrophe' | sudo tee -a /etc/prt-get.conf
+sudo ports -u portastrophe
+```
+
 ## Not affiliated with the CRUX project.
