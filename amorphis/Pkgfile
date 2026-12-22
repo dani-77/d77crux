@@ -1,0 +1,21 @@
+# Description: Small, fail-closed screen locker for X11 and Wayland
+# URL: https://github.com/dani-77/amorphis
+# Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
+# Depends on: rust libxkbcommon linux-pam wayland xorg-libxcb
+
+name=amorphis
+version=0.3.0
+release=1
+source=(https://github.com/dani-77/$name/archive/refs/tags/v$version.tar.gz
+	amorphis.pam)
+renames=($name-$version.tar.gz SKIP)
+
+build() {
+	cd $name-$version
+
+	make PREFIX=/usr DESTDIR=$PKG install
+
+	# amorphis refuses to lock without its own PAM policy
+	install -Dm644 $SRC/amorphis.pam $PKG/etc/pam.d/amorphis
+	install -Dm644 LICENSE $PKG/usr/share/licenses/$name/LICENSE
+}

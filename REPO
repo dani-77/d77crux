@@ -2,6 +2,7 @@ d:hack-ttf
 d:mutt-wizard
 d:nerd-fonts
 d:menu-cache
+d:qsd77
 d:vifm
 d:obconf
 d:btop
@@ -25,6 +26,7 @@ d:goodvibes
 d:octocrux
 d:tint2
 d:volumeicon
+d:atg
 d:opensc
 d:gdk-pixbuf
 d:oranchelo-icon-theme
@@ -67,6 +69,7 @@ d:yubico-authenticator-bin
 d:libxml210
 d:cbatticon
 d:menumaker
+d:eww
 d:d77crux-cache
 d:gtrash
 d:xarchiver
@@ -91,11 +94,13 @@ d:ttf-font-awesome
 d:transset-df
 d:pcmanfm
 d:gh
+d:amorphis
 d:lazygit
 d:xscreensaver
 d:d77crux-kernel
 d:fluxbox
 d:gvfs
+d:wmd77
 d:bitwarden-bin
 f:427e8f85692b3a815b0f9dc6a93fb02a:hack-ttf/.footprint
 f:676dabcd0fb74262340ef90f98b0e055:hack-ttf/.md5sum
@@ -115,6 +120,10 @@ f:0c4d498640047401128ffbdc8293d07f:menu-cache/.md5sum
 f:b7cd35e3c45c7ccdaec2a686346b6e62:menu-cache/Pkgfile
 f:e38a1fb3e7788980fa25652a616615cf:menu-cache/pre-install
 f:16c280427b84e889d42e278a289909ba:menu-cache/.signature
+f:6854b3a1cf9470a0cbe7bc4f5c3b1b56:qsd77/.footprint
+f:3c6d5f6c67ec8e2c9e0fff9b08119aa3:qsd77/.md5sum
+f:205b37cd8d5e6fd5b4c3bbfe2439f313:qsd77/Pkgfile
+f:888b1432ecf9756ad64ac25bec0fe291:qsd77/.signature
 f:2fd6b7b62f11c766ef1556f3b4468ef3:vifm/.footprint
 f:4c1aaba3f8884e2915baa87808d14aad:vifm/.md5sum
 f:3a5eea62d2fb6f2e858d576818f1e465:vifm/Pkgfile
@@ -212,6 +221,11 @@ f:2f101ee8161fdf7b2a631496943a5300:volumeicon/.footprint
 f:2322339afffd11aad9435014a3d9f869:volumeicon/.md5sum
 f:63342ea78f24054d409e5af71286bb4e:volumeicon/Pkgfile
 f:908fa5db3e5381bbd28afca2ceccea88:volumeicon/.signature
+f:ee3c185e149c5ac9106464c807db76d0:atg/.footprint
+f:f00354dac493070c30f2c0be5de76178:atg/session-backend.patch
+f:e4e86e890c99e8815aea08d11f9c0ca2:atg/.md5sum
+f:aeb4bdfe6d55e9a08ac315b1e24f7431:atg/Pkgfile
+f:eb0d282ee39b46ae378f7f8a30bd1e1e:atg/.signature
 f:e3c43bf87eba8dca0302a9aedbbea089:opensc/.footprint
 f:57909ebf4911193f99e256f1841d86b8:opensc/.md5sum
 f:29de8052b8ac41679a483cb8a486832f:opensc/Pkgfile
@@ -275,7 +289,7 @@ f:38c0a0810b6f1d2e27fe3dfc29e44686:mocinha/.md5sum
 f:ef2458b8307c6a6874397448ba82ceae:mocinha/Pkgfile
 f:92ac6b61fdf50bac20b2e8dfcbb6a9a4:mocinha/.signature
 f:60548db3dd785f8157843d690219010d:jetbrains/.footprint
-f:792af3086f2569913f3bec6cef5a3af1:jetbrains/.md5sum
+f:d89bd2cc9b73adcc6ceb3acbf3301a00:jetbrains/.md5sum
 f:909e6624995d713ef95e053ce1512e22:jetbrains/Pkgfile
 f:f8a5f0ace156f58d14c80083d76cf826:jetbrains/.signature
 f:22c2563a9a3aa9b52c0816e7cfa4164d:aria2/.footprint
@@ -394,6 +408,10 @@ f:bac06d4b7d957185a5f58a045301e857:menumaker/.footprint
 f:112340846bc21c8467d97b80eb5ebbfd:menumaker/.md5sum
 f:4c81b7cca58c988ac7660c1c5a61c61c:menumaker/Pkgfile
 f:778c2f6c75bf8da07fcff405585c5248:menumaker/.signature
+f:c5d25e6354f5066cddc52e66f627f95d:eww/.footprint
+f:116845d4f5cac7e59c316c653121cbf1:eww/.md5sum
+f:3333b944e1a0e95d969735dcbbef3c46:eww/Pkgfile
+f:f96055262d6549481a18bd7aea7f64c0:eww/.signature
 f:e2478dc118dbc1a43acc446c032e519d:d77crux-cache/.footprint
 f:2a264669f991cfa4807d024b44a79b64:d77crux-cache/d77crux-cache
 f:8655c13e5e4c0d2ad6ca21a9c19020e3:d77crux-cache/.md5sum
@@ -503,6 +521,11 @@ f:44ae448f6cc942e7b759b1f8bcbdf16e:gh/.footprint
 f:916d000bfa30054d4d085d18bc0dd149:gh/.md5sum
 f:04731f11b8d8be0e229c05e251f3950c:gh/Pkgfile
 f:b0a3624d28524f91ad00a5902e7e1902:gh/.signature
+f:0c36b468a3a877e28dc0d50fa6141002:amorphis/.footprint
+f:691fd0a8b5476a9c762f491271756d8e:amorphis/.md5sum
+f:d0f1615ec3ebb1e1b6c4e5aa944f3dc6:amorphis/Pkgfile
+f:981851ee2a7747d1cff8c86e7ee68a08:amorphis/amorphis.pam
+f:d01fdf6c88ab0ddc9c054e5f51757cd1:amorphis/.signature
 f:b5fada21846c516734787cb1ac0a974e:lazygit/.footprint
 f:83b4e24e511bad4a607d7653adc9d4db:lazygit/.md5sum
 f:a31e8f29b9b0e0b11bbf62fde8d81560:lazygit/Pkgfile
@@ -524,6 +547,10 @@ f:a69d8aa1a87d83aab24134d190ec13c9:gvfs/.footprint
 f:73770d75bf833143598593abb7c27fb0:gvfs/.md5sum
 f:2e01cc1132b7d5a277394d8cccb01dba:gvfs/Pkgfile
 f:c94220d93e5b285434e984cde3975d27:gvfs/.signature
+f:440c6a8d98fa9bf4f0a57faed97763cf:wmd77/.footprint
+f:41e0c331dc6b4294c2621338cbf8bf12:wmd77/.md5sum
+f:b4a9713bf7f9bc00622c6d9cf3fafc5b:wmd77/Pkgfile
+f:f76923758b39d82b56497241ebc58ca2:wmd77/.signature
 f:71ad7ce744a1794babc60607238bfc17:bitwarden-bin/.footprint
 f:b7c1b0e12b674842f503af87b454199e:bitwarden-bin/.md5sum
 f:f59c6b900aa1a593b4ecbc824df78d13:bitwarden-bin/Pkgfile

@@ -1,0 +1,16 @@
+drwxr-xr-x	root/root	etc/
+drwxr-xr-x	root/root	etc/pam.d/
+-rw-r--r--	root/root	etc/pam.d/amorphis
+drwxr-xr-x	root/root	usr/
+drwxr-xr-x	root/root	usr/bin/
+-rwxr-xr-x	root/root	usr/bin/amorphis
+-rwxr-xr-x	root/root	usr/bin/amorphis-idle
+drwxr-xr-x	root/root	usr/share/
+drwxr-xr-x	root/root	usr/share/amorphis/
+drwxr-xr-x	root/root	usr/share/amorphis/examples/
+-rw-r--r--	root/root	usr/share/amorphis/examples/idle.toml
+-rw-r--r--	root/root	usr/share/amorphis/examples/wayland.toml
+-rw-r--r--	root/root	usr/share/amorphis/examples/x11.toml
+drwxr-xr-x	root/root	usr/share/licenses/
+drwxr-xr-x	root/root	usr/share/licenses/amorphis/
+-rw-r--r--	root/root	usr/share/licenses/amorphis/LICENSE

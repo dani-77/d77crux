@@ -1,0 +1,20 @@
+# Description: Command line bridge for ATG, Utumno and other Quickshell configs
+# URL: https://github.com/dani-77/qsd77
+# Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
+# Depends on: go quickshell
+
+name=qsd77
+version=1.4.0
+release=1
+source=(https://github.com/dani-77/$name/archive/refs/tags/$version.tar.gz)
+renames=($name-$version.tar.gz)
+
+build() {
+	cd $name-$version
+
+	export GOPATH="$SRC/go"
+	go build -trimpath -modcacherw -ldflags "-s -w" -o $name .
+
+	install -Dm755 $name $PKG/usr/bin/$name
+	install -Dm644 LICENSE $PKG/usr/share/licenses/$name/LICENSE
+}
