@@ -512,10 +512,10 @@ f:4f9d6d4a44fbaa3bdbf56f36ab72ca62:xscreensaver/.md5sum
 f:579ec23fcb725f475844da7cdade2ff6:xscreensaver/Pkgfile
 f:56985df4002a0cdae3ed14e36329540d:xscreensaver/.signature
 f:d0c784a76da58e53c59c37c9bf99ede9:d77crux-kernel/post-install
-f:df4b1ab947b7e94e46e74953a0660c2d:d77crux-kernel/Pkgfile
-f:4cdd49a23e11f0b8eb6d4b3079cd491d:d77crux-kernel/d77crux-kernel.config
+f:153ebdab79a4a35911397a1f9c9357fe:d77crux-kernel/.md5sum
+f:53b758189448d5f06b4cab8141c48f74:d77crux-kernel/Pkgfile
 f:e75b9453b59056eb380591be8cab4940:d77crux-kernel/pre-install
-f:17006adbe2e65995a83010ecbabaaf94:d77crux-kernel/.signature
+f:5d34e632bfaf7da1bce1a9123716d8ec:d77crux-kernel/.signature
 f:3e58f96277bfa2e25c11a314e738f482:fluxbox/.footprint
 f:5be68ec050b4e42a4f5254294cd93c63:fluxbox/.md5sum
 f:3e8fa89a49d188a6c2d9f6d80c6a2676:fluxbox/Pkgfile

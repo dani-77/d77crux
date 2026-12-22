@@ -1,5 +1,4 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbga+hiqUYfuZoi+9R5RWbMk9tDcvm5IMsiGgdW2X2Kq8FefzUwPXW3JYpeel5EYjZ5obdgWjph/dAlR2IhEjuB1gE=
-SHA256 (Pkgfile) = 2eb91e249a0cbf5fb12f99f39c4f91a6164ac2dcb0196b7e6f43d47a1e2a7d0c
-SHA256 (linux-6.12.123.tar.xz) = 392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5
-SHA256 (d77crux-kernel.config) = 576c37f110e85d7b8b778f91e6cc8fd1cfb6978555e9388926526f0163c38e25
+RWRGO1IdDlbgayZqNj65/vF4i6DB1BmwIrB3fjABrZ5z83CGS8xUansRa6HpGssb9BV/Q0729VmrC7mDfgBsI9gh83GGH3XswAA=
+SHA256 (Pkgfile) = e0bd300ea8014324541d7b4dca8c2f6ac48ee11330d2baa1965b60df9d2806d2
+SHA256 (d77crux-kernel-6.12.123-1.pkg.tar.xz) = 4a02825613c1de4f44b605ef1751c03b48a0a7aa38af7eb2e8dad3f604811d49
