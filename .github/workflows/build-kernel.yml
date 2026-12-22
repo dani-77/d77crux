@@ -19,8 +19,12 @@ on:
         required: false
         default: ""
   push:
+    # Only what changes the built package. Publishing replaces the release
+    # of the same tag, so rebuilding for install scripts or a re-signature
+    # would swap the asset (and its SHA256) under the same version.
     paths:
-      - "d77crux-kernel/**"
+      - "d77crux-kernel/Pkgfile"
+      - "d77crux-kernel/d77crux-kernel.config"
       - ".github/workflows/build-kernel.yml"
 
 permissions:
