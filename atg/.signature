@@ -1,7 +1,5 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbga6UHiLTjd9z8yklmW+5kAgWHae6pt9CDFq0AaLQYCy8JMIoEmJeV9oMe4Rj1X8IgCXaWuZsJnNA12qHWZcwLBQ8=
-SHA256 (Pkgfile) = 6bf3c7021591c63ac7a8d848ab55efe4f53b454f0757f0f1b6e46990574d0d72
-SHA256 (.footprint) = a99a6afd02501032eaee1f5598a83c37f5e5f02b68601f2f53d84fe5b5b327ac
-SHA256 (atg-0.1.5.tar.gz) = 4a557663eb644689327bab92bf72dcaab21e0cc494790aab45f3b2102525c725
-SHA256 (session-backend.patch) = 2c4fdd927915ddbf34af804fb91eace89a678e92bbe36e2ccd18979ef202a33d
-SHA256 (backdrop.patch) = bf0f9e9c86afcfbca5ac4d7f1de7f3449975f72e0f793c3e200dfde2f7a82d57
+RWRGO1IdDlbga6UveIYBVkDIvbwuLLRMxvasDZj2bU0dRmeHUYkc8NiPuWWrbtXPCC7HayuP6aLeVkhdVQLlQhQhYqFfn9Tu0wg=
+SHA256 (Pkgfile) = daaee82afe718764587887029b926c638c8d927a08807947d31f8a3a33306d8f
+SHA256 (.footprint) = 1a0b1141ee7c6ec4c225fa50615352bab7693a24ca7e023dfff8de881668b6d0
+SHA256 (atg-0.1.6.tar.gz) = a51a2fccc5e189b8770a7c9f2895f54fdd8a3f1f9a3dc41f7e016b31de97e9d4

@@ -5,19 +5,13 @@
 # Optional: brightnessctl cmus dux-gop eww jetbrains matugen networkmanager power-profiles-daemon qsd77 tmux wmd77
 
 name=atg
-version=0.1.5
-release=2
-source=(https://github.com/d77void/ATG/archive/refs/tags/$version.tar.gz
-	session-backend.patch backdrop.patch)
-renames=($name-$version.tar.gz SKIP SKIP)
+version=0.1.6
+release=1
+source=(https://github.com/d77void/ATG/archive/refs/tags/$version.tar.gz)
+renames=($name-$version.tar.gz)
 
 build() {
 	cd ATG-$version
-
-	# session menu without loginctl
-	patch -Np1 -i $SRC/session-backend.patch
-	# imagemagick is built without rsvg and drops the rotated shapes
-	patch -Np1 -i $SRC/backdrop.patch
 
 	make
 	make PREFIX=/usr DESTDIR=$PKG install

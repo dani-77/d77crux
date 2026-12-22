@@ -1,0 +1,5 @@
+untrusted comment: verify with /etc/ports/d77crux.pub
+RWRGO1IdDlbgazKJKYDQsNTQkyKhwrw/K2XHfvIitaB8NLprU92a1AnNEDeGdy2qSdlHAIFFt6+/chY08SBhUwEPgznM0gfCHAk=
+SHA256 (Pkgfile) = c0639f84235319eb12d491268af50a05a53ab53f9f6b829b0313bde3d42685f4
+SHA256 (.footprint) = 41a70eaf3101ed9ac1eb9f1904ad90c3083b00f38dd100856e6964f98e5ad983
+SHA256 (kantele-0.6.4.tar.gz) = b391be1828c36113b68d84cb352ea8d2f1b8e9b2db4583df7986b47b57dbcf0b

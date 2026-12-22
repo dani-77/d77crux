@@ -1,0 +1,18 @@
+# Description: Settings GUI for the d77 window managers and compositors
+# URL: https://github.com/dani-77/kantele
+# Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
+# Depends on: python3-pyqt6 python3-tomlkit
+# Optional: atg libnotify lua qsd77 wmd77
+
+name=kantele
+version=0.6.4
+release=1
+source=(https://github.com/dani-77/$name/archive/refs/tags/v$version.tar.gz)
+renames=($name-$version.tar.gz)
+
+build() {
+	cd $name-$version
+
+	make PREFIX=/usr DESTDIR=$PKG install
+	python3 -m compileall -q -d /usr/lib/kantele $PKG/usr/lib/kantele
+}

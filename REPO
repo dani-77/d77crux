@@ -78,6 +78,7 @@ d:gconf
 d:libgsf
 d:ncspot
 d:pidgin
+d:kantele
 d:wv
 d:gnumeric-gtk2
 d:udiskie
@@ -221,12 +222,10 @@ f:2f101ee8161fdf7b2a631496943a5300:volumeicon/.footprint
 f:2322339afffd11aad9435014a3d9f869:volumeicon/.md5sum
 f:63342ea78f24054d409e5af71286bb4e:volumeicon/Pkgfile
 f:908fa5db3e5381bbd28afca2ceccea88:volumeicon/.signature
-f:ee3c185e149c5ac9106464c807db76d0:atg/.footprint
-f:f00354dac493070c30f2c0be5de76178:atg/session-backend.patch
-f:49915959c37e1d8709886fbca570a886:atg/.md5sum
-f:8d0159cf721cb6c7e6ff036fbcd8b3db:atg/Pkgfile
-f:15c35c94ec4ee3839087073dd945f49c:atg/backdrop.patch
-f:817a2ec6e1262c0f6a72b5cb0de6219c:atg/.signature
+f:cfd1b9f2a3d5f95a94cf5a034d2c485d:atg/.footprint
+f:1caafc2ea822b542696e654d0f8f81df:atg/.md5sum
+f:fb9e9fbd75a69fcb884ebf7ac1b23a9a:atg/Pkgfile
+f:1870eaf4828c40a22a3af4aef67e5670:atg/.signature
 f:e3c43bf87eba8dca0302a9aedbbea089:opensc/.footprint
 f:57909ebf4911193f99e256f1841d86b8:opensc/.md5sum
 f:29de8052b8ac41679a483cb8a486832f:opensc/Pkgfile
@@ -449,6 +448,10 @@ f:d31794193bb7c9f58fc90e4f18f09c4c:pidgin/.footprint
 f:ec6200fe7fec44c7e67f264240f64d99:pidgin/.md5sum
 f:26f3919ec9eb233c0d5e15e4ea7c4004:pidgin/Pkgfile
 f:33c028fc596811c0b029658cf8b3361d:pidgin/.signature
+f:e86ff5f84d943f4070ffdc8ee3ea2b4d:kantele/.footprint
+f:e0299da36fe8f670c34a97a1e4929f29:kantele/.md5sum
+f:4767c75953177d510d0ed68f39d977a9:kantele/Pkgfile
+f:96f7f8eac02d07bbd1a3187f5d859ea8:kantele/.signature
 f:94fb063f57d676c23fa7f98ef13d1591:wv/.footprint
 f:cafd7878f2397e56fa9f3cceb2752dd8:wv/Pkgfile
 f:c472a50bce0e92a4d27b50fdc69569cc:wv/.signature
