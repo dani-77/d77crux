@@ -1,5 +1,5 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbga8x1VknkOM5KR6JWA7+71q09y1W7R200PWzs3FQk05ab0FOjZcTUvrdWmSMnOgQNwcsPGdFaFV2AltomyHimlgc=
-SHA256 (Pkgfile) = fc423712cd3c5720f6317a98307d96566370f18c78cf596763580be5c910a117
+RWRGO1IdDlbga6BeB+5MoikW0UTL18XhWt1vFld8ahCXlJnWtTf95NeQ3xJzgY5EKV9U3M9zzubCxultF2Qoc/va1e9/GpCOjw0=
+SHA256 (Pkgfile) = a499e05147c8d6817a8b72fd9bdc95f24aa6c3f21d6e0ce52086dadaffe6f91a
 SHA256 (.footprint) = 81d1c2a3d0a3d0dc7cb748d2a5c024cd8bbcf44eff5db1bb8fb65ec81b067ba1
-SHA256 (octocrux-0.1.4.tar.gz) = eac63047fe320d250592280efa3823c082919d55d5d5b89154a986b514f0dfd6
+SHA256 (octocrux-0.1.5.tar.gz) = d6aa22a543bf657cfa08815af4887646337ed7983267db2f044fdada8bb37c15

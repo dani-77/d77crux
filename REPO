@@ -217,9 +217,9 @@ f:dca431ffe54a910684ae28a6a5c480de:goodvibes/.footprint
 f:e52a8a18641bcad69850fe889c92584b:goodvibes/Pkgfile
 f:434ad4f3ec53d1d6d55bf94777a928ee:goodvibes/.signature
 f:54fe47634b8a5d0751757585c8c3b856:octocrux/.footprint
-f:72fd0717521ba7cde5790a1fad5d7aa3:octocrux/.md5sum
-f:9a71ae274d0ce04290c8157f7b70a2c7:octocrux/Pkgfile
-f:165c8c4239808d69a59de33ec71e08bf:octocrux/.signature
+f:ba2c7192d1dd6a7bd0258f17973f52d6:octocrux/.md5sum
+f:9ab25c5e1c8e64cf1c0f0c35a6ffc701:octocrux/Pkgfile
+f:1be666e031198642c56fab04fb3efe84:octocrux/.signature
 f:1a0b78173064e14bbefec26668fdb0b3:tint2/.footprint
 f:e9488013a5344a4631a9999d634ae12e:tint2/tint2-glib.patch
 f:cf11df8abb58793256fb462903fe71cc:tint2/.md5sum
