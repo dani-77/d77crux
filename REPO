@@ -422,8 +422,8 @@ f:6069ae9a462780b6d6f929e8ae903f48:cbatticon/Pkgfile
 f:00d6dd47772175a089efa86c014a0305:cbatticon/.signature
 f:bac06d4b7d957185a5f58a045301e857:menumaker/.footprint
 f:112340846bc21c8467d97b80eb5ebbfd:menumaker/.md5sum
-f:4c81b7cca58c988ac7660c1c5a61c61c:menumaker/Pkgfile
-f:778c2f6c75bf8da07fcff405585c5248:menumaker/.signature
+f:b45922c59ee46febef24f5e660d5b6f0:menumaker/Pkgfile
+f:5cb2ac35bb1e649e23730341b02692d3:menumaker/.signature
 f:c5d25e6354f5066cddc52e66f627f95d:eww/.footprint
 f:116845d4f5cac7e59c316c653121cbf1:eww/.md5sum
 f:3333b944e1a0e95d969735dcbbef3c46:eww/Pkgfile
@@ -573,8 +573,8 @@ f:2e01cc1132b7d5a277394d8cccb01dba:gvfs/Pkgfile
 f:c94220d93e5b285434e984cde3975d27:gvfs/.signature
 f:440c6a8d98fa9bf4f0a57faed97763cf:wmd77/.footprint
 f:41e0c331dc6b4294c2621338cbf8bf12:wmd77/.md5sum
-f:b4a9713bf7f9bc00622c6d9cf3fafc5b:wmd77/Pkgfile
-f:f76923758b39d82b56497241ebc58ca2:wmd77/.signature
+f:3b0eadc3aa247732ab05526f5a1f4f07:wmd77/Pkgfile
+f:84c3b19ee71180676c0817ba6eeead46:wmd77/.signature
 f:71ad7ce744a1794babc60607238bfc17:bitwarden-bin/.footprint
 f:b7c1b0e12b674842f503af87b454199e:bitwarden-bin/.md5sum
 f:f59c6b900aa1a593b4ecbc824df78d13:bitwarden-bin/Pkgfile
