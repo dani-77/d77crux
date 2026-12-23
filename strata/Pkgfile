@@ -1,7 +1,8 @@
 # Description: Fast, keyboard-first file manager for Linux
 # URL: https://github.com/lgse/strata
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: rust pkgconf glib cairo pango poppler gdk-pixbuf librsvg libxkbcommon wayland wayland-protocols mesa pulseaudio alsa-lib xorg-libx11 xorg-libxcursor xorg-libxi xorg-libxrandr libxcb bubblewrap ffmpeg ffmpegthumbnailer imagemagick libraw squashfs-tools util-linux oniguruma xdg-utils dbus
+# Depends on: rust pkgconf glib cairo pango poppler gdk-pixbuf librsvg libxkbcommon wayland wayland-protocols mesa pulseaudio alsa-lib xorg-libx11 xorg-libxcursor xorg-libxi xorg-libxrandr xorg-libxcb bubblewrap util-linux oniguruma xdg-utils dbus
+# Optional: ffmpeg gvfs imagemagick squashfs-tools
 
 name=strata
 version=1.5.0
