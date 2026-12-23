@@ -63,6 +63,11 @@ rofi
 transset-df
 mocinha
 
+# Command-line client only (nextcloudcmd): the port leaves the GUI out unless
+# kdbusaddons and kguiaddons are installed. Last, so that the Qt modules it
+# brings do not change the builds above.
+nextcloud-client
+
 # strata only runs these as external programs, when present
 -ffmpeg
 -ffmpegthumbnailer
