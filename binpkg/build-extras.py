@@ -37,6 +37,9 @@ COLLECTIONS = ("d77crux", "core", "opt", "xorg", "contrib", "portastrophe")
 SERIAL = {"menumaker"}
 # pkgmk's exit status when a source does not match the signature.
 BAD_SIGNATURE = 10
+# A source that GitLab generates from a tag, as pkgmk logs its download.
+GITLAB_ARCHIVE = re.compile(
+    r"Downloading '(https://[\w./-]+?)/-/archive/([\w.+-]+)/([\w.+-]+)\.tar\.(bz2|gz)'")
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+-]*")
 # Generic x86-64, as CRUX's own binaries: never the build machine's CPU.
 PKGMK_CONF = """\
@@ -182,18 +185,22 @@ def footprint_missing(directory, package):
     return sorted(promised - set(listed.splitlines()))
 
 
-def recompress(distfiles):
-    """GitLab sometimes answers a .tar.bz2 address with a gzip file. Turn those
-    into the bzip2 they should be; pkgmk's signature check still decides."""
+def rebuild_archives(log, distfiles):
+    """GitLab keeps one archive per tag and may serve it under any extension:
+    a .tar.bz2 address can answer with a gzip file. Make the archive from the
+    tag instead, as GitLab does; pkgmk's signature check still decides."""
     changed = False
-    for path in distfiles.glob("*.tar.bz2"):
-        with open(path, "rb") as f:
-            if f.read(2) != b"\x1f\x8b":
-                continue
-        fixed = path.with_name(path.name + ".new")
-        sh("bash", "-o", "pipefail", "-c", 'gzip -dc "$1" | bzip2 -9 > "$2"', "sh", path, fixed)
-        fixed.replace(path)
-        changed = True
+    for repo, ref, name, ext in set(GITLAB_ARCHIVE.findall(log.read_text(errors="replace"))):
+        clone, file = distfiles / f"{name}.git", distfiles / f"{name}.tar.{ext}"
+        pack = {"bz2": "bzip2 -9", "gz": "gzip -n"}[ext]
+        r = subprocess.run(
+            ["timeout", "600", "bash", "-e", "-o", "pipefail", "-c",
+             'git clone -q --bare --depth 1 --branch "$2" "$1.git" "$3"\n'
+             'git -C "$3" archive --format=tar --prefix="$4/" "$2" | ' + pack + ' > "$5.new"\n'
+             'mv "$5.new" "$5"',
+             "sh", repo, ref, str(clone), name, str(file)],
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, stdin=subprocess.DEVNULL)
+        changed |= r.returncode == 0
     return changed
 
 
@@ -354,12 +361,13 @@ def main():
                        "/bin/bash", "-c",
                        'cd "$1" && exec pkgmk -d -if -im -pk "$2" -cf /etc/pkgmk-d77.conf',
                        "sh", where, f"/etc/ports/{port['collection']}.pub"]
-            with open(logs / f"{name}.log", "w") as log:
-                result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=log,
-                                        stderr=subprocess.STDOUT)
-                if result.returncode == BAD_SIGNATURE and recompress(distfiles):
+            for attempt in ("w", "a"):
+                with open(logs / f"{name}.log", attempt) as log:
                     result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=log,
                                             stderr=subprocess.STDOUT)
+                if (attempt == "a" or result.returncode != BAD_SIGNATURE
+                        or not rebuild_archives(logs / f"{name}.log", distfiles)):
+                    break
             if result.returncode == 124:
                 problem = f"stopped after {opt.port_minutes:g} minutes"
             elif result.returncode or not (packages / file).is_file():
