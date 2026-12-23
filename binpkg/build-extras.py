@@ -35,6 +35,8 @@ OFFICIAL = ("core", "opt", "xorg", "contrib")
 COLLECTIONS = ("d77crux", "core", "opt", "xorg", "contrib", "portastrophe")
 # Install targets that race under parallel make.
 SERIAL = {"menumaker"}
+# pkgmk's exit status when a source does not match the signature.
+BAD_SIGNATURE = 10
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+-]*")
 # Generic x86-64, as CRUX's own binaries: never the build machine's CPU.
 PKGMK_CONF = """\
@@ -178,6 +180,21 @@ def footprint_missing(directory, package):
     listed = sh("bsdtar", "-tf", package, capture_output=True, text=True,
                 env={**os.environ, "LC_ALL": "C.UTF-8"}).stdout
     return sorted(promised - set(listed.splitlines()))
+
+
+def recompress(distfiles):
+    """GitLab sometimes answers a .tar.bz2 address with a gzip file. Turn those
+    into the bzip2 they should be; pkgmk's signature check still decides."""
+    changed = False
+    for path in distfiles.glob("*.tar.bz2"):
+        with open(path, "rb") as f:
+            if f.read(2) != b"\x1f\x8b":
+                continue
+        fixed = path.with_name(path.name + ".new")
+        sh("bash", "-o", "pipefail", "-c", 'gzip -dc "$1" | bzip2 -9 > "$2"', "sh", path, fixed)
+        fixed.replace(path)
+        changed = True
+    return changed
 
 
 def main():
@@ -328,18 +345,21 @@ def main():
         clock = time.monotonic()
         problem = ""
         if name not in keep:
+            # -if: a clean chroot does not link the same optional libraries as the
+            #   machine the footprint was made on. Checked below.
+            # -im: some ports still carry an old .md5sum; the signature, already
+            #   required above, covers the sources with SHA256.
+            command = ["timeout", "-k", "30", f"{opt.port_minutes * 60:.0f}", "chroot", str(root),
+                       *CHROOT_ENV, f"D77_JOBS={1 if name in SERIAL else os.cpu_count()}",
+                       "/bin/bash", "-c",
+                       'cd "$1" && exec pkgmk -d -if -im -pk "$2" -cf /etc/pkgmk-d77.conf',
+                       "sh", where, f"/etc/ports/{port['collection']}.pub"]
             with open(logs / f"{name}.log", "w") as log:
-                # -if: a clean chroot does not link the same optional libraries
-                #   as the machine the footprint was made on. Checked below.
-                # -im: some ports still carry an old .md5sum; the signature,
-                #   already required above, covers the sources with SHA256.
-                result = subprocess.run(
-                    ["timeout", "-k", "30", f"{opt.port_minutes * 60:.0f}", "chroot", str(root),
-                     *CHROOT_ENV, f"D77_JOBS={1 if name in SERIAL else os.cpu_count()}",
-                     "/bin/bash", "-c",
-                     'cd "$1" && exec pkgmk -d -if -im -pk "$2" -cf /etc/pkgmk-d77.conf',
-                     "sh", where, f"/etc/ports/{port['collection']}.pub"],
-                    stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+                result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=log,
+                                        stderr=subprocess.STDOUT)
+                if result.returncode == BAD_SIGNATURE and recompress(distfiles):
+                    result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=log,
+                                            stderr=subprocess.STDOUT)
             if result.returncode == 124:
                 problem = f"stopped after {opt.port_minutes:g} minutes"
             elif result.returncode or not (packages / file).is_file():
