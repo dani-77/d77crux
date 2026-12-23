@@ -1,7 +1,7 @@
 # Description: Tiling window manager for X11 written with the Penrose library
 # URL: https://github.com/dani-77/wmd77
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: rust xorg-libx11 xorg-libxft
+# Depends on: rust xorg-libx11 xorg-libxft xorg-xmodmap
 # Optional: dmenu st slock jetbrains feh dunst sxhkd
 
 name=wmd77
