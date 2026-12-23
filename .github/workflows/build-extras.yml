@@ -1,0 +1,121 @@
+name: Build extras (trial)
+
+# Builds the ports of binpkg/extras-packages.txt (d77crux, contrib and
+# portastrophe, plus the dependencies the base ISO lacks) in a CRUX chroot made
+# from Jaeger's updated ISO. It stops at a workflow artifact: it creates no
+# release, moves no channel and uses no key.
+#
+# This job runs other people's build code as root, so it must never get a
+# secret, a write token or the binpkg-release environment. Signing belongs to a
+# separate job that runs no port code.
+#
+# A full build takes hours. The run stops by itself before GitHub's 6 h limit,
+# keeps what it finished in the cache, and the next run continues from there.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Build just these ports, space separated (default: the whole list)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-extras-3.8-x86_64
+  cancel-in-progress: false
+
+env:
+  ISO_URL: https://crux.ninja/updated-iso/crux-3.8-updated.iso
+  SHA_URL: https://crux.ninja/updated-iso/crux-3.8-updated.sha256
+  WORK: /d77
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install tools and free disk space
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libarchive-tools rsync
+          sudo mkdir -p "$WORK"
+          sudo chown "$USER" "$WORK"
+          nproc; free -h; df -h / "$WORK"
+
+      - name: Download and verify the ISO
+        run: |
+          set -euo pipefail
+          sha=$(curl -fsSL --retry 3 "$SHA_URL" | awk '{print $1}')
+          [[ $sha =~ ^[0-9a-f]{64}$ ]] || { echo "::error::No valid digest at $SHA_URL"; exit 1; }
+          curl -fsSL --retry 3 -o "$WORK/crux.iso" "$ISO_URL"
+          printf '%s  %s\n' "$sha" "$WORK/crux.iso" | sha256sum -c -
+
+      - name: Fetch the ports trees
+        run: |
+          set -euo pipefail
+          mkdir -p "$WORK/ports"
+          # rsync is not encrypted: build-extras.py checks every port's signature.
+          for c in core opt xorg contrib; do
+            for try in 1 2 3; do
+              rsync -rlptz --timeout=120 "rsync://crux.nu/ports/crux-3.8/$c/" "$WORK/ports/$c/" && break
+              [[ $try != 3 ]] || { echo "::error::Could not fetch $c"; exit 1; }
+              sleep 30
+            done
+          done
+          git clone -q --depth 1 --branch 3.8 https://codeberg.org/jlngn/portastrophe "$WORK/ports/portastrophe"
+
+      - name: Restore what earlier runs built
+        uses: actions/cache/restore@v6
+        with:
+          path: /d77/out
+          key: extras-3.8-x86_64-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: extras-3.8-x86_64-
+
+      - name: Build
+        id: build
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          set -uo pipefail
+          read -ra only <<<"$ONLY"
+          args=(--iso "$WORK/crux.iso" --ports "$WORK/ports" --chroot "$WORK/chroot"
+                --out "$WORK/out" --minutes 240 --port-minutes 90)
+          (( ${#only[@]} == 0 )) || args+=(--only "${only[@]}")
+          code=0
+          sudo python3 binpkg/build-extras.py "${args[@]}" || code=$?
+          sudo chown -R "$USER" "$WORK/out"
+          df -h "$WORK"
+          case $code in
+            0) ;;
+            3) echo "::warning::Stopped by the time limit. Run the workflow again to continue." ;;
+            *) exit "$code" ;;
+          esac
+
+      # A partial list installs other optional libraries, so its packages may
+      # differ from the full build: never let them into the cache.
+      - name: Keep the packages for the next run
+        if: always() && steps.build.outcome != 'skipped' && inputs.only == ''
+        uses: actions/cache/save@v6
+        with:
+          path: /d77/out
+          key: extras-3.8-x86_64-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Upload the packages and logs
+        if: always() && steps.build.outcome != 'skipped'
+        uses: actions/upload-artifact@v7
+        with:
+          name: extras-3.8-x86_64
+          path: /d77/out
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: warn
