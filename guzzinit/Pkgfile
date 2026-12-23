@@ -1,0 +1,25 @@
+# Description: GTK 4 service manager for CRUX rc, Dinit, runit, 66 and OpenRC
+# URL: https://github.com/dani-77/guzzinit
+# Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
+# Depends on: gtk4 python3-gobject
+# Optional: polkit
+
+name=guzzinit
+version=0.1.0
+release=1
+source=(https://github.com/dani-77/$name/archive/refs/tags/$version.tar.gz)
+renames=($name-$version.tar.gz)
+
+build() {
+	cd $name-$version
+
+	/usr/bin/python3 -m build --wheel --skip-dependency-check --no-isolation
+	/usr/bin/python3 -m installer --destdir=$PKG dist/*.whl
+
+	install -Dm644 $name.desktop $PKG/usr/share/applications/$name.desktop
+	install -Dm644 assets/$name.svg $PKG/usr/share/icons/hicolor/scalable/apps/$name.svg
+	for size in 16 24 32 48 64 128 256 512; do
+		install -Dm644 assets/icons/${size}x$size.png \
+			$PKG/usr/share/icons/hicolor/${size}x$size/apps/$name.png
+	done
+}
