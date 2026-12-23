@@ -1,0 +1,22 @@
+# Description: Qt component for the Wayland wlr-layer-shell protocol
+# URL: https://invent.kde.org/plasma/layer-shell-qt
+# Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
+# Depends on: extra-cmake-modules qt6-wayland
+
+name=layer-shell-qt
+version=6.8.4
+release=1
+source=(https://download.kde.org/stable/plasma/$version/$name-$version.tar.xz)
+
+build() {
+	cmake -S $name-$version -B build -G Ninja \
+		-D CMAKE_INSTALL_PREFIX=/usr \
+		-D CMAKE_INSTALL_LIBDIR=lib \
+		-D CMAKE_BUILD_TYPE=Release \
+		-D CMAKE_CXX_FLAGS_RELEASE="$CXXFLAGS" \
+		-D CMAKE_C_FLAGS_RELEASE="$CFLAGS" \
+		-D BUILD_TESTING=OFF \
+		-Wno-dev
+	cmake --build build
+	DESTDIR=$PKG cmake --install build
+}

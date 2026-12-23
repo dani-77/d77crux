@@ -31,7 +31,7 @@ sudo ports -u d77crux
 
 ### Ports that need another collection
 
-`atg` and `qsd77` depend on `quickshell`, which is in the
+`atg` depends on `quickshell`, which `qsd77` also needs for Quickshell shells. It is in the
 [portastrophe](https://crux.nu/portdb/?a=repo&q=portastrophe) collection, as are
 `matugen` and `dux-gop`, both optional for `atg`. Add it before installing them:
 

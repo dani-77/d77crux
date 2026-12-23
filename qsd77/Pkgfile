@@ -1,10 +1,11 @@
-# Description: Command line bridge for ATG, Utumno and other Quickshell configs
+# Description: Command line bridge for Utumno, ATG, Hypocrisy and other Quickshell configs
 # URL: https://github.com/dani-77/qsd77
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: go quickshell
+# Depends on: go
+# Optional: atg hypocrisy quickshell
 
 name=qsd77
-version=1.4.0
+version=1.5.1
 release=1
 source=(https://github.com/dani-77/$name/archive/refs/tags/$version.tar.gz)
 renames=($name-$version.tar.gz)
