@@ -46,7 +46,7 @@ further down are kept as history: they are superseded.
 - **Tests:** `binpkg/tests/test-d77crux-cache.sh` (host, 14 cases including
   the channel), the VM tests in sysv-d77, and `shellcheck`.
 
-## Extras: d77crux, contrib and portastrophe (trial, nothing published)
+## Extras: d77crux, contrib and portastrophe
 
 `build-extras.py` builds the ports of `extras-packages.txt`, and the
 dependencies the base ISO lacks, in a chroot made from Jaeger's updated ISO.
@@ -87,13 +87,26 @@ format `d77crux-binpkg-extras-channel 1`). Differences from the snapshot:
 - If the extras are missing, the snapshot is still used. If they are there but
   do not verify, the snapshot is still used and the exit status is 1.
 
-Publishing is a separate workflow, `publish-extras.yml`, run by hand on a
-finished build. It is the only extras job with the signing key, and it only
-checks and copies packages. By default it stops at a signed draft
-(`extras-3.8-x86_64-<date>-<run>`) whose every asset was compared by SHA-256;
-with `publish` it makes the release public and moves `extras-channel-…` to it.
-Running it again for the same build resumes the draft. It never modifies a
-public release and never deletes one.
+`build-extras.yml` runs when a signed port of this repository changes on
+`main` (its `.signature` is the trigger), once a day for the other collections
+and for a new ISO, and by hand. Up to 10 ports may fail without failing the run.
+
+Publishing is a separate workflow, `publish-extras.yml`. It is the only extras
+job with the signing key, and it only checks and copies packages:
+
+- After a build from a push or the schedule it runs by itself and publishes. A
+  build started by hand is published by hand; by default that stops at a signed
+  draft (`extras-3.8-x86_64-<date>-<run>`).
+- Every asset is compared by SHA-256 before the release becomes public and
+  `extras-channel-…` moves to it.
+- If the channel already offers the same packages, there is no new release.
+- Up to 10 ports that failed, or that lack files of their footprint, are left
+  out: machines compile those. The run then ends in failure after publishing
+  the rest, so that it gets noticed. More than 10 is refused.
+- A build of only some ports, or one stopped by its time limit, is never
+  published.
+- Running it again for the same build resumes the draft. It never modifies a
+  public release and never deletes one.
 
 ## Direction change (2026-11-10): a binary cache for prt-get
 

@@ -16,7 +16,8 @@ only while its fingerprint stands: same ISO, same signed port, same build
 configuration, same dependencies. A run that reaches --minutes stops cleanly
 and the next one continues. Nothing here signs or publishes anything.
 
-Exit status: 0 all built, 1 something failed, 3 stopped by --minutes.
+Exit status: 0 all built, or no more than --tolerate ports were not; 1 too many
+were not; 3 stopped by --minutes.
 """
 import argparse
 import hashlib
@@ -77,6 +78,8 @@ def options():
                    help="stop starting builds after this long (0: no limit)")
     p.add_argument("--port-minutes", type=float, default=120,
                    help="a single port that takes longer than this fails")
+    p.add_argument("--tolerate", type=int, default=0,
+                   help="succeed with up to this many ports failed, refused or skipped")
     p.add_argument("--only", nargs="*", default=[],
                    help="build just these ports and what they need")
     p.add_argument("--plan", action="store_true", help="list what would be built")
@@ -384,7 +387,7 @@ def main():
 
     def save():
         index.write_text(json.dumps(
-            {"format": "d77crux-extras 1", "iso_sha256": iso,
+            {"format": "d77crux-extras 1", "iso_sha256": iso, "partial": bool(opt.only),
              "packages": dict(sorted(status.items()))}, indent=1) + "\n")
 
     failed = {"failed", "refused", "skipped"}
@@ -489,7 +492,7 @@ def main():
         if state in by:
             print(f"{state}: {' '.join(sorted(by[state]))}")
     print(f"{len(by.get('built', []))} packages ready in {packages}")
-    if failed & by.keys():
+    if sum(len(by.get(state, ())) for state in failed) > opt.tolerate:
         return 1
     return 3 if "pending" in by else 0
 

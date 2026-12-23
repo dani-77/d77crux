@@ -1,9 +1,13 @@
-name: Build extras (trial)
+name: Build extras
 
 # Builds the ports of binpkg/extras-packages.txt (d77crux, contrib and
 # portastrophe, plus the dependencies the base ISO lacks) in a CRUX chroot made
 # from Jaeger's updated ISO. It stops at a workflow artifact: it creates no
-# release, moves no channel and uses no key.
+# release, moves no channel and uses no key. publish-extras.yml takes it from
+# there when the run came from a push or the schedule.
+#
+# It runs when a signed port of this repository changes, and once a day for the
+# other collections and for a new ISO. Only what changed is built again.
 #
 # This job runs other people's build code as root, so it must never get a
 # secret, a write token or the binpkg-release environment. Signing belongs to a
@@ -13,6 +17,18 @@ name: Build extras (trial)
 # keeps what it finished in the cache, and the next run continues from there.
 
 on:
+  push:
+    branches: [main]
+    # A port counts from the moment it is signed, so its .signature is the
+    # trigger. The kernel has its own workflow.
+    paths:
+      - '*/.signature'
+      - '!d77crux-kernel/.signature'
+      - 'binpkg/extras-packages.txt'
+      - 'binpkg/build-extras.py'
+      - 'binpkg/keys/**'
+  schedule:
+    - cron: '47 14 * * *'
   workflow_dispatch:
     inputs:
       only:
@@ -33,6 +49,17 @@ env:
   WORK: /d77
 
 jobs:
+  keepalive:
+    # GitHub disables scheduled workflows after 60 days without repository
+    # activity. This re-enables the workflow through the API on every
+    # scheduled run, without creating commits.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - uses: liskin/gh-workflow-keepalive@v1
+
   # crux.nu does not answer some runners, however often they try. Ask from four
   # at once: one that gets through is enough, and the others may fail.
   ports:
@@ -157,32 +184,36 @@ jobs:
           set -uo pipefail
           read -ra only <<<"$ONLY"
           args=(--iso "$WORK/crux.iso" --ports "$WORK/ports" --chroot "$WORK/chroot"
-                --out "$WORK/out" --minutes 240 --port-minutes 90)
+                --out "$WORK/out" --minutes 240 --port-minutes 90 --tolerate 10)
+          index() { sha256sum "$WORK/out/packages.json" 2>/dev/null || echo none; }
+          before=$(index)
           (( ${#only[@]} == 0 )) || args+=(--only "${only[@]}")
           code=0
           sudo python3 binpkg/build-extras.py "${args[@]}" || code=$?
           sudo chown -R "$USER" "$WORK/out"
           df -h "$WORK"
+          [[ $(index) == "$before" ]] || echo "changed=true" >> "$GITHUB_OUTPUT"
           case $code in
-            0) ;;
-            3) echo "::warning::Stopped by the time limit. Run the workflow again to continue." ;;
+            0) (( ${#only[@]} > 0 )) || echo "complete=true" >> "$GITHUB_OUTPUT" ;;
+            3) echo "::warning::Stopped by the time limit. The next run continues." ;;
             *) exit "$code" ;;
           esac
 
       # A partial list installs other optional libraries, so its packages may
       # differ from the full build: never let them into the cache.
       - name: Keep the packages for the next run
-        if: always() && steps.build.outcome != 'skipped' && inputs.only == ''
+        if: always() && steps.build.outputs.changed == 'true' && !inputs.only
         uses: actions/cache/save@v6
         with:
           path: /d77/out
           key: extras-3.8-x86_64-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # publish-extras.yml only looks for the name of a complete build.
       - name: Upload the packages and logs
         if: always() && steps.build.outcome != 'skipped'
         uses: actions/upload-artifact@v7
         with:
-          name: extras-3.8-x86_64
+          name: extras-3.8-x86_64${{ steps.build.outputs.complete != 'true' && '-partial' || '' }}
           path: /d77/out
           retention-days: 7
           compression-level: 0

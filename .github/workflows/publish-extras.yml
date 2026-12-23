@@ -4,6 +4,13 @@ name: Publish extras
 # puts them in a draft release. With `publish` it also makes the release public
 # and points the extras channel at it: from then on d77crux-cache uses them.
 #
+# After a build that came from a push or the schedule it runs by itself, and
+# publishes. A build started by hand is published by hand.
+#
+# A build whose packages are the ones the channel already offers makes no
+# release. Up to WITHHOLD ports without a good package are left out; the run
+# then ends in failure, after publishing the rest, so that it gets noticed.
+#
 # This is the only extras job that sees the signing key, and it runs no port
 # code: the packages are checked and copied, never unpacked or executed.
 #
@@ -13,6 +20,10 @@ name: Publish extras
 # release is created with --latest=false: "Latest" belongs to the kernel.
 
 on:
+  workflow_run:
+    workflows: [Build extras]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       run:
@@ -36,15 +47,20 @@ env:
   SERIES: "3.8"
   ARCH: x86_64
   CHANNEL_TAG: extras-channel-3.8-x86_64
+  WITHHOLD: 10
   GH_TOKEN: ${{ github.token }}
 
 jobs:
   publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'schedule'))
     runs-on: ubuntu-24.04
     environment: binpkg-release
     timeout-minutes: 90
     env:
-      PUBLISH: ${{ inputs.publish }}
+      PUBLISH: ${{ github.event_name == 'workflow_run' || inputs.publish }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -60,7 +76,7 @@ jobs:
       - name: Choose the build
         id: build
         env:
-          RUN: ${{ inputs.run }}
+          RUN: ${{ github.event.workflow_run.id || inputs.run }}
         run: |
           set -euo pipefail
           api=repos/$GITHUB_REPOSITORY/actions
@@ -78,12 +94,22 @@ jobs:
           # Drafts are only visible in the list, not by tag.
           state=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
             -q ".[] | select(.tag_name==\"$tag\") | if .draft then \"draft\" else \"public\" end")
-          { echo "run=$RUN"; echo "tag=$tag"; echo "state=${state:-new}"; } >> "$GITHUB_OUTPUT"
+          state=${state:-new}
+          # A build stopped by its time limit, or of a few ports, has another name.
+          if [[ $state != public ]]; then
+            found=$(gh api "$api/runs/$RUN/artifacts?name=extras-$SERIES-$ARCH" -q '[.artifacts[] | select(.expired | not)] | length')
+            if (( found == 0 )); then
+              echo "Run $RUN has no complete set of packages: nothing to publish" | tee -a "$GITHUB_STEP_SUMMARY"
+              [[ $GITHUB_EVENT_NAME == workflow_run ]] || exit 1
+              state=none
+            fi
+          fi
+          { echo "run=$RUN"; echo "tag=$tag"; echo "state=$state"; } >> "$GITHUB_OUTPUT"
           echo "TAG=$tag" >> "$GITHUB_ENV"
-          echo "Build $RUN -> $tag (${state:-new})" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Build $RUN -> $tag ($state)" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Download the packages
-        if: steps.build.outputs.state != 'public'
+        if: steps.build.outputs.state == 'new' || steps.build.outputs.state == 'draft'
         uses: actions/download-artifact@v8
         with:
           name: extras-3.8-x86_64
@@ -93,16 +119,42 @@ jobs:
 
       # Refuses a partial build and any package that is not the one recorded.
       - name: Make the release directory
-        if: steps.build.outputs.state != 'public'
+        id: release
+        if: steps.build.outputs.state == 'new' || steps.build.outputs.state == 'draft'
         run: |
           set -euo pipefail
           python3 -I binpkg/make-extras-release.py --in "$RUNNER_TEMP/build" --out "$RUNNER_TEMP/out" \
-            --tag "$TAG" --series "$SERIES" --arch "$ARCH"
+            --tag "$TAG" --series "$SERIES" --arch "$ARCH" --withhold "$WITHHOLD"
+          if [[ -s $RUNNER_TEMP/out/withheld.txt ]]; then
+            { echo "Left out:"; sed 's/^/- /' "$RUNNER_TEMP/out/withheld.txt"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
           n=$(find "$RUNNER_TEMP/out/$TAG" -type f | wc -l)
           (( n + 1 <= 1000 )) || { echo "::error::Over GitHub's 1000 assets per release"; exit 1; }
 
+      - name: Compare with what the channel offers
+        id: compare
+        if: steps.release.outcome == 'success'
+        run: |
+          set -euo pipefail
+          c=$RUNNER_TEMP/current; mkdir -p "$c"
+          get() { curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o "$c/$2" "https://github.com/$GITHUB_REPOSITORY/releases/download/$1/$2"; }
+          current=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" -q ".[] | select(.tag_name==\"$CHANNEL_TAG\") | .tag_name")
+          if [[ -z $current ]]; then echo "new=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          get "$CHANNEL_TAG" channel.txt
+          get "$CHANNEL_TAG" channel.txt.sig
+          signify -V -p d77crux-cache/pubkey.signify -m "$c/channel.txt" -x "$c/channel.txt.sig"
+          current=$(awk -F'\t' '$1=="tag"{print $2}' "$c/channel.txt")
+          get "$current" manifest.txt
+          printf '%s  %s\n' "$(awk -F'\t' '$1=="manifest_sha256"{print $2}' "$c/channel.txt")" "$c/manifest.txt" | sha256sum -c -
+          body() { awk -F'\t' '$1!="tag"' "$1"; }
+          if cmp -s <(body "$c/manifest.txt") <(body "$RUNNER_TEMP/out/$TAG/manifest.txt"); then
+            echo "$current already has these packages: no new release" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Sign the manifest
-        if: steps.build.outputs.state != 'public'
+        if: steps.compare.outputs.new == 'true'
         env:
           KEY: ${{ secrets.BINPKG_SIGNIFY_KEY }}
           PASS: ${{ secrets.BINPKG_SIGNIFY_PASS }}
@@ -117,7 +169,7 @@ jobs:
           signify -V -p d77crux-cache/pubkey.signify -m "$m" -x "$m.sig"
 
       - name: Upload to a draft release
-        if: steps.build.outputs.state != 'public'
+        if: steps.compare.outputs.new == 'true'
         run: |
           set -euo pipefail
           dir=$RUNNER_TEMP/out/$TAG
@@ -173,7 +225,7 @@ jobs:
           python3 -I binpkg/check-release.py "$dir/manifest.txt" "$RUNNER_TEMP/assets.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Publish the release
-        if: env.PUBLISH == 'true' && steps.build.outputs.state != 'public'
+        if: env.PUBLISH == 'true' && steps.compare.outputs.new == 'true'
         run: |
           set -euo pipefail
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest=false
@@ -181,7 +233,7 @@ jobs:
           [[ $latest == d77crux-kernel-* ]] || { echo "::error::Latest is now $latest, not the kernel"; exit 1; }
 
       - name: Check the public downloads
-        if: env.PUBLISH == 'true'
+        if: env.PUBLISH == 'true' && (steps.compare.outputs.new == 'true' || steps.build.outputs.state == 'public')
         run: |
           set -euo pipefail
           base=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG
@@ -196,7 +248,7 @@ jobs:
           printf '%s  %s\n' "$sha" "$d/$asset" | sha256sum -c -
 
       - name: Move the channel to this release
-        if: env.PUBLISH == 'true'
+        if: env.PUBLISH == 'true' && (steps.compare.outputs.new == 'true' || steps.build.outputs.state == 'public')
         env:
           KEY: ${{ secrets.BINPKG_SIGNIFY_KEY }}
           PASS: ${{ secrets.BINPKG_SIGNIFY_PASS }}
@@ -219,3 +271,13 @@ jobs:
           fi
           gh release upload "$CHANNEL_TAG" --repo "$GITHUB_REPOSITORY" --clobber "$c/channel.txt" "$c/channel.txt.sig"
           cat "$c/channel.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      # Everything else is published by now. Daily runs that change nothing stay
+      # quiet, so a port that stays broken is reported once, not every day.
+      - name: Report the ports left out
+        if: steps.compare.outputs.new == 'true' || github.event.workflow_run.event == 'push'
+        run: |
+          f=$RUNNER_TEMP/out/withheld.txt
+          [[ -s $f ]] || exit 0
+          while IFS=$'\t' read -r name why; do echo "::error::No binary for $name ($why)"; done < "$f"
+          exit 1
