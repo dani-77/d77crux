@@ -1,0 +1,5 @@
+untrusted comment: verify with /etc/ports/d77crux.pub
+RWRGO1IdDlbga1h1v/7rOCFlY439yHx5+HQV8yEO+sYYHpAV1jJlIcChUGYzGPkY0jdMFMxhjcU5C16S9adFJVZYopoiJoaMpAk=
+SHA256 (Pkgfile) = 484a342affd7878ce56d9488c1d40ca5287bd32e58cfb9811b74a88dbc72b5fc
+SHA256 (.footprint) = 0653edfbce0b26f85d6e62543b71d9059c2dd589a7d6dbea38f89c5d8b23c1aa
+SHA256 (layer-shell-qt-6.8.4.tar.xz) = 56a82dfa65ac139561bc27c68768746ba4ad521eb85112b3c41308bf301c9130

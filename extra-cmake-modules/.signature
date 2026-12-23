@@ -1,0 +1,5 @@
+untrusted comment: verify with /etc/ports/d77crux.pub
+RWRGO1IdDlbga+FtgsiOzYKbvkPHR0Yfeqa1lmSgKNB54H3EGdFFFtu5kR4t9/WIl9miCyUrIO9LUwVCC9AJEG3VYKRQS7kDVgM=
+SHA256 (Pkgfile) = 091a0efe504ddf090fc09dbe59ca5b2d5ffb28ae707b4580126c7ac02376d1f5
+SHA256 (.footprint) = e18774773f31b09663583e803ad56d6dd3b5e5ac079668d70cc53baca564f64c
+SHA256 (extra-cmake-modules-6.33.0.tar.xz) = fac715dbed88a9faa8ca0c43d7c2fc83d748707a5038178c472ed469cef6fd12
