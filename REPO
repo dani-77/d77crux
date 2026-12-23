@@ -390,10 +390,10 @@ f:6b5f52736ac57dfcbbb68423e8dd870e:ventoy/.md5sum
 f:61a2ada6b10c821f035ecf708d92c640:ventoy/Pkgfile
 f:60a78fd2ab4f8a05c34e1644ceaf06e9:ventoy/.signature
 f:6b0d6180cf988e7ee7779c0dce6ded3b:st/.footprint
-f:2bd6801c2abd29c86e7b5908b043708d:st/st-alpha-20220206-0.8.5.diff
-f:ea72d06fe1abad201a0d7cd9fafdf2d1:st/.md5sum
-f:ab5c6f0ee28d0799185869b65141b205:st/Pkgfile
-f:2ff88bc155834181cdfb82105f76b5d8:st/.signature
+f:dfdee484eb4fe75b092968347a86399a:st/st-alpha-0.9.3.diff
+f:e77ca847fd0ea8a80e68b73d056a3630:st/.md5sum
+f:18d16bdeac71d7e1f57bf982d7cde6b4:st/Pkgfile
+f:86c4f39264a17c8f25ccef5a2e6bf41a:st/.signature
 f:0a4e775b7c50cc9de2e5d65e9087cd1d:libglade/.footprint
 f:9c439d3757e520be772e6301b8de9134:libglade/.md5sum
 f:051933f2df9457fb4d85c11b8d04f334:libglade/Pkgfile
