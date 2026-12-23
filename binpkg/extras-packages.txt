@@ -1,0 +1,70 @@
+# Ports that CI builds as binaries (binpkg/build-extras.py), in build order.
+# Dependencies that the base ISO lacks are built too.
+#
+#   name             collection picked in prt-get order, d77crux first
+#   collection/name  take it from that collection
+#   ~name            needed to build others, not offered as a binary
+#   -name            dependency that is not needed: do not build or require it
+#
+# Not here: proprietary programs, whose licence may forbid redistribution, and
+# ports that compile nothing (-bin, fonts, icon themes, scripts).
+
+# qt6-base silently drops its Wayland client (needed by layer-shell-qt) unless
+# these are already installed.
+wayland
+wayland-protocols
+qt6-base
+
+# session. Kantele comes before anything that needs qt6-tools: with qt6-tools
+# present PyQt6 also builds its Designer/Help modules, which pull in clang.
+slim
+wmd77
+hypocrisy
+amorphis
+kantele
+guzzinit
+qsd77
+matugen
+dmenu
+dunst
+libnotify
+xautolock
+
+# system
+networkmanager
+network-manager-applet
+polkit
+power-profiles-daemon
+upower
+alsa-utils
+# bluez only builds obexd (file transfer, used by blueman) with libical.
+libical
+sbc
+bluez
+blueman
+brightnessctl
+volumeicon
+
+# applications
+strata
+# Before gvfs, which only sees USB drives when it finds it.
+udisks2
+gvfs
+feh
+scrot
+~qt6-tools
+qt-sudo
+octocrux
+
+# Openbox session and installer
+tint2
+hsetroot
+rofi
+transset-df
+mocinha
+
+# strata only runs these as external programs, when present
+-ffmpeg
+-ffmpegthumbnailer
+-imagemagick
+-libraw

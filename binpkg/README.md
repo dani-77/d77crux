@@ -46,6 +46,25 @@ further down are kept as history: they are superseded.
 - **Tests:** `binpkg/tests/test-d77crux-cache.sh` (host, 14 cases including
   the channel), the VM tests in sysv-d77, and `shellcheck`.
 
+## Extras: d77crux, contrib and portastrophe (trial, nothing published)
+
+`build-extras.py` builds the ports of `extras-packages.txt`, and the
+dependencies the base ISO lacks, in a chroot made from Jaeger's updated ISO.
+It needs no key and publishes nothing. Its rules:
+
+- A port without a signature, or one that does not verify, is refused before
+  its Pkgfile is read. (`pkgmk` alone accepts a port with no `.signature`.)
+  CRUX does not sign `pre-install`/`post-install`; they run in the chroot.
+- Each run starts from the ISO's packages: builds go to a throwaway layer.
+- A finished package is reused while the ISO, the signed port, the build
+  configuration and its built dependencies stay the same.
+- `--minutes` stops a long run cleanly; the next run continues from there.
+- `packages.json` records each package's SHA-256 and the files its footprint
+  promises but the build did not produce.
+
+Building runs other people's code as root, so it must never share a job with
+the signing key.
+
 ## Direction change (2026-11-10): a binary cache for prt-get
 
 The parallel channel described further down, with its own client, planner,
