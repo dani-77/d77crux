@@ -1,0 +1,221 @@
+name: Publish extras
+
+# Takes the packages of a finished "Build extras" run, signs their manifest and
+# puts them in a draft release. With `publish` it also makes the release public
+# and points the extras channel at it: from then on d77crux-cache uses them.
+#
+# This is the only extras job that sees the signing key, and it runs no port
+# code: the packages are checked and copied, never unpacked or executed.
+#
+# The tag comes from the build run, so running this again for the same build
+# resumes its draft. A release that is already public is never modified; only
+# the channel can still move to it. Nothing here deletes a release, and every
+# release is created with --latest=false: "Latest" belongs to the kernel.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "ID of the Build extras run (empty: the last one that succeeded)"
+        required: false
+        default: ""
+      publish:
+        description: "Make it public and move the channel (false: stop at a checked, signed draft)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: publish-extras-3.8-x86_64
+  cancel-in-progress: false
+
+env:
+  SERIES: "3.8"
+  ARCH: x86_64
+  CHANNEL_TAG: extras-channel-3.8-x86_64
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: binpkg-release
+    timeout-minutes: 90
+    env:
+      PUBLISH: ${{ inputs.publish }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends signify-openbsd
+          sudo ln -sf "$(command -v signify-openbsd)" /usr/local/bin/signify
+
+      - name: Choose the build
+        id: build
+        env:
+          RUN: ${{ inputs.run }}
+        run: |
+          set -euo pipefail
+          api=repos/$GITHUB_REPOSITORY/actions
+          if [[ -z $RUN ]]; then
+            RUN=$(gh api "$api/workflows/build-extras.yml/runs?branch=main&status=success&per_page=1" -q '.workflow_runs[0].id')
+          fi
+          [[ $RUN =~ ^[0-9]+$ ]] || { echo "::error::Not a run ID: $RUN"; exit 1; }
+          # Only a successful run of that workflow, on main, of this repository.
+          IFS=$'\t' read -r path branch conclusion repo created < <(gh api "$api/runs/$RUN" \
+            -q '[.path, .head_branch, .conclusion, .head_repository.full_name, .created_at] | @tsv')
+          [[ $path == .github/workflows/build-extras.yml && $branch == main && $conclusion == success &&
+             $repo == "$GITHUB_REPOSITORY" ]] || { echo "::error::Run $RUN is not a finished extras build of main"; exit 1; }
+          day=${created%%T*}
+          tag=extras-$SERIES-$ARCH-${day//-/}-$RUN
+          # Drafts are only visible in the list, not by tag.
+          state=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            -q ".[] | select(.tag_name==\"$tag\") | if .draft then \"draft\" else \"public\" end")
+          { echo "run=$RUN"; echo "tag=$tag"; echo "state=${state:-new}"; } >> "$GITHUB_OUTPUT"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "Build $RUN -> $tag (${state:-new})" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Download the packages
+        if: steps.build.outputs.state != 'public'
+        uses: actions/download-artifact@v8
+        with:
+          name: extras-3.8-x86_64
+          path: ${{ runner.temp }}/build
+          run-id: ${{ steps.build.outputs.run }}
+          github-token: ${{ github.token }}
+
+      # Refuses a partial build and any package that is not the one recorded.
+      - name: Make the release directory
+        if: steps.build.outputs.state != 'public'
+        run: |
+          set -euo pipefail
+          python3 -I binpkg/make-extras-release.py --in "$RUNNER_TEMP/build" --out "$RUNNER_TEMP/out" \
+            --tag "$TAG" --series "$SERIES" --arch "$ARCH"
+          n=$(find "$RUNNER_TEMP/out/$TAG" -type f | wc -l)
+          (( n + 1 <= 1000 )) || { echo "::error::Over GitHub's 1000 assets per release"; exit 1; }
+
+      - name: Sign the manifest
+        if: steps.build.outputs.state != 'public'
+        env:
+          KEY: ${{ secrets.BINPKG_SIGNIFY_KEY }}
+          PASS: ${{ secrets.BINPKG_SIGNIFY_PASS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key=$RUNNER_TEMP/binpkg.sec
+          trap 'shred -u "$key" 2>/dev/null || rm -f "$key"' EXIT
+          printf '%s\n' "$KEY" > "$key"
+          m=$RUNNER_TEMP/out/$TAG/manifest.txt
+          printf '%s\n' "$PASS" | setsid signify -S -s "$key" -m "$m" -x "$m.sig"
+          signify -V -p d77crux-cache/pubkey.signify -m "$m" -x "$m.sig"
+
+      - name: Upload to a draft release
+        if: steps.build.outputs.state != 'public'
+        run: |
+          set -euo pipefail
+          dir=$RUNNER_TEMP/out/$TAG
+          releases="repos/$GITHUB_REPOSITORY/releases"
+          find_id() { gh api --paginate "$releases?per_page=100" -q ".[] | select(.tag_name==\"$TAG\" and .draft) | .id"; }
+          id=$(find_id)
+          if [[ -z $id ]]; then
+            {
+              echo "Binary packages of d77crux, contrib and portastrophe ports for CRUX $SERIES $ARCH,"
+              echo "and of the official ports they need. Built from signed ports on Jaeger's updated ISO"
+              echo "(SHA-256 \`$(awk -F'\t' '$1=="iso_sha256"{print $2}' "$dir/manifest.txt")\`)"
+              echo "in https://github.com/$GITHUB_REPOSITORY/actions/runs/${{ steps.build.outputs.run }}."
+              echo
+              echo "Signed manifest: \`manifest.txt\` / \`manifest.txt.sig\` (key \`d77crux-cache/pubkey.signify\`)."
+              echo "Used by \`d77crux-cache\` 0.2; see binpkg/README.md."
+            } > "$RUNNER_TEMP/notes.md"
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --latest=false \
+              --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+            for n in 1 2 3 4 5; do id=$(find_id); [[ -z $id ]] || break; sleep $((n * 3)); done
+          fi
+          [[ $id =~ ^[0-9]+$ ]] || { echo "::error::No single draft for $TAG"; exit 1; }
+          echo "RELEASE_ID=$id" >> "$GITHUB_ENV"
+          have() {
+            gh api --paginate "$releases/$id/assets?per_page=100" \
+              -q '.[] | select(.state=="uploaded" and .digest != null) | "\(.name) \(.digest)"'
+          }
+          have > "$RUNNER_TEMP/have.txt"
+          todo=()
+          while IFS= read -r -d '' f; do
+            grep -qxF "${f##*/} sha256:$(sha256sum "$f" | cut -d' ' -f1)" "$RUNNER_TEMP/have.txt" || todo+=("$f")
+          done < <(find "$dir" -maxdepth 1 -type f -print0 | sort -z)
+          echo "$(grep -c . "$RUNNER_TEMP/have.txt" || true) assets already there, ${#todo[@]} to upload"
+          # Small paced batches with retries: a burst trips GitHub's secondary
+          # rate limit (see import-crux-iso.yml).
+          upload() {
+            local n
+            for n in 1 2 3 4 5; do
+              gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber "$@" && return 0
+              echo "Upload failed (attempt $n of 5), retrying in $((n * 120)) s"
+              sleep $((n * 120))
+            done
+            return 1
+          }
+          for ((i = 0; i < ${#todo[@]}; i += 10)); do
+            upload "${todo[@]:i:10}"
+            sleep 10
+          done
+          # Every byte GitHub holds is the byte that was signed.
+          have | sort > "$RUNNER_TEMP/have.txt"
+          (cd "$dir" && sha256sum -- * | sed -E 's/^([0-9a-f]{64})  (.*)$/\2 sha256:\1/' | sort) > "$RUNNER_TEMP/expected.txt"
+          diff "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/have.txt"
+          gh api --paginate "$releases/$id/assets?per_page=100" > "$RUNNER_TEMP/assets.json"
+          python3 -I binpkg/check-release.py "$dir/manifest.txt" "$RUNNER_TEMP/assets.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish the release
+        if: env.PUBLISH == 'true' && steps.build.outputs.state != 'public'
+        run: |
+          set -euo pipefail
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest=false
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" -q .tag_name)
+          [[ $latest == d77crux-kernel-* ]] || { echo "::error::Latest is now $latest, not the kernel"; exit 1; }
+
+      - name: Check the public downloads
+        if: env.PUBLISH == 'true'
+        run: |
+          set -euo pipefail
+          base=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG
+          d=$RUNNER_TEMP/public; mkdir -p "$d"
+          for f in manifest.txt manifest.txt.sig; do
+            curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o "$d/$f" "$base/$f"
+          done
+          signify -V -p d77crux-cache/pubkey.signify -m "$d/manifest.txt" -x "$d/manifest.txt.sig"
+          grep -qxF "$(printf 'tag\t%s' "$TAG")" "$d/manifest.txt"
+          read -r asset sha < <(awk -F'\t' '$1=="pkg"{print $9, $7, $10}' "$d/manifest.txt" | sort -n | awk 'NR==1{print $2, $3}')
+          curl -fsSL --retry 5 -o "$d/$asset" "$base/$asset"
+          printf '%s  %s\n' "$sha" "$d/$asset" | sha256sum -c -
+
+      - name: Move the channel to this release
+        if: env.PUBLISH == 'true'
+        env:
+          KEY: ${{ secrets.BINPKG_SIGNIFY_KEY }}
+          PASS: ${{ secrets.BINPKG_SIGNIFY_PASS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key=$RUNNER_TEMP/binpkg.sec
+          trap 'shred -u "$key" 2>/dev/null || rm -f "$key"' EXIT
+          printf '%s\n' "$KEY" > "$key"
+          c=$RUNNER_TEMP/channel; mkdir -p "$c"
+          printf 'format\td77crux-binpkg-extras-channel 1\nseries\t%s\narch\t%s\ntag\t%s\nmanifest_sha256\t%s\npublished\t%s\n' \
+            "$SERIES" "$ARCH" "$TAG" "$(sha256sum "$RUNNER_TEMP/public/manifest.txt" | cut -d' ' -f1)" \
+            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$c/channel.txt"
+          printf '%s\n' "$PASS" | setsid signify -S -s "$key" -m "$c/channel.txt" -x "$c/channel.txt.sig"
+          signify -V -p d77crux-cache/pubkey.signify -m "$c/channel.txt" -x "$c/channel.txt.sig"
+          if ! gh release view "$CHANNEL_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$CHANNEL_TAG" --repo "$GITHUB_REPOSITORY" --latest=false \
+              --title "extras channel: CRUX $SERIES $ARCH" \
+              --notes "Signed pointer (channel.txt) to the current extras release. Read by d77crux-cache."
+          fi
+          gh release upload "$CHANNEL_TAG" --repo "$GITHUB_REPOSITORY" --clobber "$c/channel.txt" "$c/channel.txt.sig"
+          cat "$c/channel.txt" >> "$GITHUB_STEP_SUMMARY"

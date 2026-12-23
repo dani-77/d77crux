@@ -87,6 +87,14 @@ format `d77crux-binpkg-extras-channel 1`). Differences from the snapshot:
 - If the extras are missing, the snapshot is still used. If they are there but
   do not verify, the snapshot is still used and the exit status is 1.
 
+Publishing is a separate workflow, `publish-extras.yml`, run by hand on a
+finished build. It is the only extras job with the signing key, and it only
+checks and copies packages. By default it stops at a signed draft
+(`extras-3.8-x86_64-<date>-<run>`) whose every asset was compared by SHA-256;
+with `publish` it makes the release public and moves `extras-channel-…` to it.
+Running it again for the same build resumes the draft. It never modifies a
+public release and never deletes one.
+
 ## Direction change (2026-11-10): a binary cache for prt-get
 
 The parallel channel described further down, with its own client, planner,
