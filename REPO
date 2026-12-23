@@ -116,7 +116,6 @@ f:7e48935a7598cfd66f50161fa99c6995:mutt-wizard/.md5sum
 f:b740679e255cb5127a4ebc35aa27ee81:mutt-wizard/Pkgfile
 f:504757128b26b65c4fade619b3593f11:mutt-wizard/.signature
 f:bf27192c5fa0e13cfad87d03fcc0922d:nerd-fonts/.footprint
-f:91103028e18e8574504ef2bda00455cc:nerd-fonts/.md5sum
 f:0d1191f978fce9f1f66e69001d843a95:nerd-fonts/Pkgfile
 f:611b55e9f397980b44845eb2de02a096:nerd-fonts/.signature
 f:562ef52b3a50524ac168af9dcc9a6cb7:menu-cache/.footprint
@@ -146,7 +145,6 @@ f:72cdab88e098679f925062b7b37ec2d1:farbfeld/.md5sum
 f:71296e9c3401ff4c411b841fef473c65:farbfeld/Pkgfile
 f:bfa0896ee4db80e10d6f21865083efde:farbfeld/.signature
 f:359d372773dc4856b1b23905d203508f:qt-sudo/.footprint
-f:842cdbcdd34c2154c47a4586b532b0b8:qt-sudo/.md5sum
 f:f5ea80d1079629e4300d4fd2905248c3:qt-sudo/Pkgfile
 f:b9030088ccebeff577ae7c79cbc90497:qt-sudo/.signature
 f:9ab7b1b9a949f27de7f2ed9731c1531c:xorriso/.footprint
@@ -174,7 +172,6 @@ f:96951efc35e7f0bbf5324ba71a300672:moka-icon-theme/.md5sum
 f:3dbaf4f75fe32502f94cfecedbde56ac:moka-icon-theme/Pkgfile
 f:14986f4cd24f031352f1483866a35c0f:moka-icon-theme/.signature
 f:a924d53e0c14a3182c6a738f1ed05f48:xcalc/.footprint
-f:c7f66847409bb5578410dc1b6e75b6e8:xcalc/.md5sum
 f:07d9a7486d93ce3d811cd600cbab7c93:xcalc/Pkgfile
 f:98b9374fa0339151126dc6e759b0886c:xcalc/calculator.svg
 f:1a107ebe061349b9fd2c9e479ec3db60:xcalc/.signature
@@ -189,7 +186,6 @@ f:ee0e74b2ad36c5e37c7767c9dfbc4ff0:cmatrix/Pkgfile
 f:ecbe888dd058c25121a367b663f70ac2:cmatrix/.signature
 f:aa4856022bf28ed9a0f18ac907aaabdd:dmenu/.footprint
 f:f3ad47c56f6114f01f2b1764c57cb9c0:dmenu/dmenu-numbers-20220512-28fb3e2.diff
-f:bd7b39ca5240525c7bd090c30b4157b2:dmenu/.md5sum
 f:f0cd1e18043086fca13a89eba9195e45:dmenu/Pkgfile
 f:1f3a1ed8452571913ea9c5c7f0b6532e:dmenu/.signature
 f:25c3bd6c4cd4d9c13f7b16ddd1201617:ccid/.footprint
@@ -214,11 +210,9 @@ f:f1bff64e89c419a50f8857744ef059e4:vis/.md5sum
 f:d4c3fbe4f2873132f6aaf6f354cc0c1b:vis/Pkgfile
 f:f161f03fd74dd671c51508971956de7d:vis/.signature
 f:e95ba4384e813fd59c95a17c336d93b3:ranger/.footprint
-f:a71d5cf7bf2560b906eb504a1872d493:ranger/.md5sum
 f:a35fcee1a4d45fd0e5549ebfc275dd29:ranger/Pkgfile
 f:ec9b11dc06168bede26f131a443a59b0:ranger/.signature
 f:dca431ffe54a910684ae28a6a5c480de:goodvibes/.footprint
-f:c2b9a27252c41588c948f6186f100d4c:goodvibes/.md5sum
 f:e52a8a18641bcad69850fe889c92584b:goodvibes/Pkgfile
 f:434ad4f3ec53d1d6d55bf94777a928ee:goodvibes/.signature
 f:54fe47634b8a5d0751757585c8c3b856:octocrux/.footprint
@@ -239,7 +233,6 @@ f:b6576abf2f66b9e9f1c5ca6b39318645:atg/.md5sum
 f:dd738ffaf35dd9402d59b54251cc715e:atg/Pkgfile
 f:3aa3a631e443bee1bbeaae5dcc00e599:atg/.signature
 f:e3c43bf87eba8dca0302a9aedbbea089:opensc/.footprint
-f:57909ebf4911193f99e256f1841d86b8:opensc/.md5sum
 f:29de8052b8ac41679a483cb8a486832f:opensc/Pkgfile
 f:ae54ad10f132664327c8a04f7190ff68:opensc/.signature
 f:b02baef32efe0f0cd893f0d02ef55392:gdk-pixbuf/Pkgfile
@@ -266,7 +259,6 @@ f:d6873dffa6bd436183988c62e037eba9:paper-icon-theme/.signature
 f:c84141dde16241655798c94492dd1bc0:sign-all-ports.sh
 f:2e42dd5feb7b0b10aee3d813e9fb3798:logo.png
 f:021884352f89aebfbc8b505cc446e367:lzip/.footprint
-f:0150498868daa7fbc066b18c92525218:lzip/.md5sum
 f:d88e166b3c6016eb16e019040b67b34c:lzip/Pkgfile
 f:20f24f8205f95477acf6a83e5caea04f:lzip/.signature
 f:3f3381603555fb2782e3bab2b54b07d1:usbimager/.footprint
@@ -321,7 +313,6 @@ f:afa9625057d4e1fbc34185547540ab4d:jwm/.md5sum
 f:a6c3b35e26db2ae63054a8a149e8dfab:jwm/Pkgfile
 f:177a9180ac47796816617f2a40f89b78:jwm/.signature
 f:2357a52629cd526da3e4943539e882b2:lf/.footprint
-f:6f625535c5d75710fd4ee20a189ad4a2:lf/.md5sum
 f:50dc85c31d18d8b95a90e74be17b20fe:lf/Pkgfile
 f:776438a549ac17dd93054485bab112b4:lf/.signature
 f:f77867e9db3f66c26559c28804a444bf:abiword/.footprint
@@ -329,7 +320,6 @@ f:90a32ac639e4420b56356431dec93102:abiword/Pkgfile
 f:b9e7d242e7a7cd73e313e172eceeb503:abiword/enchant-2.1.patch
 f:10fe1038a3dabcac1f9959e409233d01:abiword/.signature
 f:5a7423bda03806dd20c0daaefedb0825:ttf-font-awesome7/.footprint
-f:79229d4c587937d94356877764ba45c8:ttf-font-awesome7/.md5sum
 f:dc2f0e0cdf3d96cd88c932d8b29861c4:ttf-font-awesome7/Pkgfile
 f:937e0770e6914dbc8e7079ff098657f6:ttf-font-awesome7/.signature
 f:d811f1f21c7de236a1a2fbef691a4bcb:figlet/.footprint
@@ -359,7 +349,6 @@ f:ee476b904de6c6cbfcf5fae1115ea3dd:ttf-font-awesome-compat/.md5sum
 f:c8ea28ed24a2d613cce81655aacc011a:ttf-font-awesome-compat/Pkgfile
 f:40ac02aea1c9ef2e699afa470e93dc1e:ttf-font-awesome-compat/.signature
 f:ae946072bde17222b497b31c1cc1fdb9:cloud-utils/.footprint
-f:062a9389dbd6e82c882818b5cc44d3ec:cloud-utils/.md5sum
 f:a37cfc3d54918cf725e2d45a8544e5eb:cloud-utils/Pkgfile
 f:40b321d337f4b51cc1343578db542d31:cloud-utils/.signature
 f:0e9f0f2efea8595fac02ed4e73a27d2a:gmrun/.footprint
@@ -441,7 +430,6 @@ f:c3ee27c2c451366c2849a2bd0cfb4d87:gtrash/.md5sum
 f:ac83137acacd18ed6426a43dd1ff79bb:gtrash/Pkgfile
 f:73d6a36b47a4affe88c8bc06ae49c2fd:gtrash/.signature
 f:c28a376990e627a163c2f47a50a40f0d:xarchiver/.footprint
-f:72ceae7ade89dafbfad523bfbb7182c2:xarchiver/.md5sum
 f:fc1baac9b03ea8ca71303148bfc89660:xarchiver/Pkgfile
 f:0bd1b14e8fa683431f8e750fb84eafd5:xarchiver/.signature
 f:101a98160accb4ac5401665efef86840:spice-up/post-install
@@ -500,7 +488,6 @@ f:0b12fbca923afcd6d821b9e4ee5a9fa9:slock/Pkgfile
 f:1fcef031d7a6e9abea93958f9ef57fb9:slock/slock-user-1.5.diff
 f:35da463ac081a9eec9f739f4b3b154e6:slock/.signature
 f:937cf19b3766d2454a8631265add3e6d:scrot/.footprint
-f:8a7523754643c1ca76ca87aa3aaa4d0c:scrot/.md5sum
 f:57ee38265f4c78d35b99787647f62f86:scrot/Pkgfile
 f:2681e1d1a558096f7042a163ab03555f:scrot/.signature
 f:91c9223c91d86188775cb8a8f13eec96:faba-icon-theme/.footprint
@@ -522,11 +509,9 @@ f:5c7e3ef9fdc20d8490a5cfab6b70e203:granite/.md5sum
 f:86c0c75ac6e81903a2f1d2d63036ca07:granite/Pkgfile
 f:2c7fb61290a3a4d1ae6c124f5139159a:granite/.signature
 f:e6048680a65abd0d05d5556598346079:sxhkd/.footprint
-f:c44e38a5d81efc46b6f6512ebb199e5c:sxhkd/.md5sum
 f:3d1cddaf7cd42cb327a6617480c94365:sxhkd/Pkgfile
 f:3366b6e083f8f2e33b7b403ce888c71d:sxhkd/.signature
 f:741c1a116e5019e71222386c940489a8:dwm/.footprint
-f:8eb284693150b9fd1b109a0597f248fe:dwm/.md5sum
 f:fa0f28fe25a7d03a4b5d1cf06229995b:dwm/Pkgfile
 f:19dcb27e8d9e60a6e0385f89f8b42242:dwm/.signature
 f:5a7423bda03806dd20c0daaefedb0825:ttf-font-awesome/.footprint
