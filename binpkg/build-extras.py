@@ -185,6 +185,72 @@ def footprint_missing(directory, package):
     return sorted(promised - set(listed.splitlines()))
 
 
+def owners(root):
+    """Path -> package, for every file of every installed package."""
+    files = {}
+    for block in (root / "var/lib/pkg/db").read_text(errors="replace").split("\n\n"):
+        name, _, *paths = block.strip("\n").split("\n") if block.strip() else ("", "")
+        for path in paths:
+            if not path.endswith("/"):
+                files[path] = name
+    return files
+
+
+def newest_versions(versions):
+    """GLIBC_2.4 and GLIBC_2.38: a library that has the second has the first."""
+    best = {}
+    for v in versions:
+        m = re.fullmatch(r"(.+?)_(\d+(?:\.\d+)*)", v)
+        key, rank = (m[1], tuple(map(int, m[2].split(".")))) if m else (v, ())
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, v)
+    return sorted(v for _, v in best.values())
+
+
+def needs_of(root, name, files, owner):
+    """What a package needs from others to run, as built here: [provider, path,
+    symbol version or ""]. A machine whose libraries moved on (or lag behind)
+    must not get this binary. The python directory is the same kind of tie."""
+    elf, needs = [], set()
+    for path in files:
+        m = re.match(r"usr/lib/python3\.\d+/", path)
+        if m and name != "python3":
+            needs.add(("python3", m[0].rstrip("/"), ""))
+        full = root / path
+        if full.is_file() and not full.is_symlink():
+            with open(full, "rb") as f:
+                if f.read(4) == b"\x7fELF":
+                    elf.append(path)
+    for i in range(0, len(elf), 200):
+        text = subprocess.run(["readelf", "-W", "-d", "-V", "--", *elf[i:i + 200]], cwd=root,
+                              capture_output=True, text=True, errors="replace",
+                              env={**os.environ, "LC_ALL": "C"}).stdout
+        # readelf names each file only when it gets more than one.
+        parts = re.split(r"^File: (.+)$", text, flags=re.M)[1:] or [elf[i], text]
+        for path, body in zip(parts[::2], parts[1::2]):
+            here = str(Path(path).parent)
+            dirs = [d.replace("$ORIGIN", "/" + here).replace("${ORIGIN}", "/" + here)
+                    for run in re.findall(r"\((?:RUNPATH|RPATH)\).*\[(.*)\]", body)
+                    for d in run.split(":")]
+            versions, lib = {}, None
+            for m in re.finditer(r"Version: \d+  File: (\S+)|Name: (\S+)  Flags: \S+", body):
+                if m[1]:
+                    lib = m[1]
+                elif lib:
+                    versions.setdefault(lib, set()).add(m[2])
+            for soname in re.findall(r"\(NEEDED\).*\[(.*)\]", body):
+                for d in (*dirs, "/usr/lib", "/lib"):
+                    lib = os.path.normpath(f"{d}/{soname}").lstrip("/")
+                    if lib in owner:
+                        break
+                else:
+                    continue
+                if owner[lib] != name:
+                    needs |= {(owner[lib], lib, v)
+                              for v in newest_versions(versions.get(soname, ())) or [""]}
+    return sorted(needs)
+
+
 def rebuild_archives(log, distfiles):
     """GitLab keeps one archive per tag and may serve it under any extension:
     a .tar.bz2 address can answer with a gzip file. Make the archive from the
@@ -403,6 +469,17 @@ def main():
                 missing=footprint_missing(port["directory"], packages / file))
             print(f"{tag} BUILT {name} {port['version']} ({entry['seconds']} s)")
         save()
+
+    # Read from the finished system, where every library is in place.
+    owner, have = owners(root), installed(root)
+    files_of = {}
+    for path, name in owner.items():
+        files_of.setdefault(name, []).append(path)
+    for name, entry in status.items():
+        if entry["state"] == "built":
+            entry["pkgfile_sha256"] = sha256(info[name]["directory"] / "Pkgfile")
+            entry["needs"] = [[provider, have[provider], path, version] for provider, path, version
+                              in needs_of(root, name, files_of.get(name, ()), owner)]
     save()
 
     by = {}
