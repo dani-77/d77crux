@@ -1,16 +1,27 @@
 #!/bin/bash
 # d77crux-cache: stock verified binary packages where pkgmk looks for them.
 #
-#   d77crux-cache [-c CONF] [-n]
+#   d77crux-cache [-c CONF] [-n] [PORT...]
 #
-# For every installed port that prt-get would update (prt-get printf %i ==
-# "diff"), if the release manifest has exactly the version-release of the
-# port in the local ports tree, the port is in an official collection
-# (core/opt/xorg) and its Pkgfile still matches the collection's signed
-# .signature, download the archive, check its SHA-256 and place it in the
-# port directory under its CRUX name. pkgmk's own up-to-date check then makes
-# `prt-get update`/`sysup` (and OctoCRUX) install it instead of compiling.
-# Anything that does not match is left alone, and prt-get builds it as usual.
+# Without PORT: for every installed port that prt-get would update (prt-get
+# printf %i == "diff"). With PORT: for the named ports and the dependencies
+# that are not installed yet, so that `prt-get depinst PORT` does not compile.
+#
+# If a signed manifest has exactly the version-release of the port in the
+# local ports tree and the port's Pkgfile still matches its collection's
+# signed .signature, download the archive, check its SHA-256 and place it in
+# the port directory under its CRUX name. pkgmk's own up-to-date check then
+# makes prt-get (and OctoCRUX) install it instead of compiling. Anything that
+# does not match is left alone, and prt-get builds it as usual.
+#
+# There are two manifests, each with its own channel:
+#   snapshot  core, opt and xorg, byte for byte from Jaeger's updated ISO
+#   extras    d77crux, contrib and portastrophe, and the official ports they
+#             need that the ISO lacks, built by d77crux's CI on that ISO
+# The snapshot goes first. Without it nothing is done; without the extras the
+# rest goes on. An extras archive also needs the very Pkgfile it was built
+# from, and the libraries it was linked against ("need" lines): if this
+# system has others, prt-get compiles the port against the ones it has.
 #
 # Run as root after `ports -u`. -n: report only, place nothing.
 # Ports locked with `prt-get lock` get no archive (sysup skips them anyway);
@@ -23,6 +34,9 @@
 #   CHANNEL_TAG  release holding the signed channel.txt that names the
 #                current snapshot, e.g. binpkg-channel-3.8-x86_64
 #   TAG          a fixed snapshot tag instead of following the channel
+#   EXTRAS_CHANNEL_TAG, EXTRAS_TAG  the same two for the extras. Default:
+#                extras-channel-3.8-x86_64, or none when TAG pins a snapshot.
+#                EXTRAS_CHANNEL_TAG= (empty) turns the extras off.
 #   PUBKEY       signify public key (channel.txt.sig and manifest.txt.sig)
 #   ACCEPT_GENERIC  yes: use the binaries even though your CFLAGS differ from
 #                CRUX's default (they are generic x86-64; ports that are not
@@ -37,7 +51,7 @@
 # PKGMK_COMPRESSION_MODE must be xz (Jaeger ships .pkg.tar.xz), CFLAGS must
 # be CRUX's default (what the binaries were built with) unless the
 # configuration sets ACCEPT_GENERIC=yes, and
-# PKGMK_PACKAGE_DIR must be either unset (archives go to each official port's
+# PKGMK_PACKAGE_DIR must be either unset (archives go to each port's own
 # directory) or one fixed directory (archives go there; a value that depends
 # on the port directory, such as one built from $PWD, is refused).
 # In a shared package directory, an archive this tool did not place (one you
@@ -47,20 +61,27 @@ export LC_ALL=C
 
 conf=/etc/d77crux-cache.conf dry=no
 while getopts c:n o; do
-    case $o in c) conf=$OPTARG ;; n) dry=yes ;; *) sed -n '2,4p' "$0" >&2; exit 2 ;; esac
+    case $o in c) conf=$OPTARG ;; n) dry=yes ;; *) sed -n '2,8p' "$0" >&2; exit 2 ;; esac
 done
+shift $((OPTIND - 1))
 # shellcheck source=/dev/null
 source "$conf"
 : "${BASE_URL:?}" "${PUBKEY:?}"
-TAG=${TAG:-} CHANNEL_TAG=${CHANNEL_TAG:-}
+TAG=${TAG:-} CHANNEL_TAG=${CHANNEL_TAG:-} EXTRAS_TAG=${EXTRAS_TAG:-}
+# Installed systems keep their old configuration file, without these settings.
+if [[ -z $TAG ]]; then EXTRAS_CHANNEL_TAG=${EXTRAS_CHANNEL_TAG-extras-channel-3.8-x86_64}
+else EXTRAS_CHANNEL_TAG=${EXTRAS_CHANNEL_TAG:-}; fi
 [[ -n $TAG || -n $CHANNEL_TAG ]] || { echo "set CHANNEL_TAG (or TAG) in $conf" >&2; exit 2; }
 [[ $TAG$CHANNEL_TAG =~ ^[A-Za-z0-9._-]+$ ]] || { echo "invalid TAG/CHANNEL_TAG" >&2; exit 2; }
+[[ $EXTRAS_TAG$EXTRAS_CHANNEL_TAG =~ ^[A-Za-z0-9._-]*$ ]] || { echo "invalid EXTRAS_TAG/EXTRAS_CHANNEL_TAG" >&2; exit 2; }
 die() { echo "d77crux-cache: $*" >&2; exit 1; }
 [[ $EUID == 0 || $dry == yes || -n ${D77CRUX_CACHE_TEST:-} ]] || die "run as root (or -n to report only)"
 
 # Overridable for tests only.
 PORTS=${PORTS:-/usr/ports} PKGMK_CONF=${PKGMK_CONF:-/etc/pkgmk.conf} PORTS_KEYS=${PORTS_KEYS:-/etc/ports}
+ROOT=${ROOT:-}
 official="$PORTS/core $PORTS/opt $PORTS/xorg"
+extras="$official $PORTS/d77crux $PORTS/contrib $PORTS/portastrophe"
 default_cflags='-O2 -march=x86-64 -pipe'
 state=${STATE_DIR:-/var/lib/d77crux-cache}
 
@@ -89,92 +110,177 @@ fi
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$state" 2>/dev/null || true
 
-manifest_sha=
-if [[ -z $TAG ]]; then
-    curl -fsSL --retry 2 -o "$tmp/channel.txt" "$BASE_URL/$CHANNEL_TAG/channel.txt" || die "cannot download channel.txt"
-    curl -fsSL --retry 2 -o "$tmp/channel.txt.sig" "$BASE_URL/$CHANNEL_TAG/channel.txt.sig" || die "cannot download channel.txt.sig"
-    signify -V -q -p "$PUBKEY" -m "$tmp/channel.txt" -x "$tmp/channel.txt.sig" || die "channel signature does not verify"
-    grep -qx $'format\td77crux-binpkg-channel 1' "$tmp/channel.txt" || die "unknown channel format"
-    field() { awk -F'\t' -v k="$1" '$1==k{print $2}' "$tmp/channel.txt"; }
-    TAG=$(field tag) manifest_sha=$(field manifest_sha256) published=$(field published)
-    [[ $TAG =~ ^[A-Za-z0-9._-]+$ && $manifest_sha =~ ^[0-9a-f]{64}$ && $published =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$ ]] \
-        || die "malformed channel.txt"
-    last=$(cat "$state/channel-published" 2>/dev/null || true)
-    [[ -z $last || ! $published < $last ]] || die "channel.txt ($published) is older than one already accepted ($last)"
-fi
-url=$BASE_URL/$TAG
+# Every table is keyed by SOURCE/port, SOURCE being "snapshot" or "extras".
+declare -A url want coll asset cfile size sha pkgfile needs
 
-curl -fsSL --retry 2 -o "$tmp/manifest.txt" "$url/manifest.txt" || die "cannot download the manifest"
-curl -fsSL --retry 2 -o "$tmp/manifest.txt.sig" "$url/manifest.txt.sig" || die "cannot download the signature"
-signify -V -q -p "$PUBKEY" -m "$tmp/manifest.txt" -x "$tmp/manifest.txt.sig" || die "manifest signature does not verify"
-grep -qx $'format\td77crux-binpkg 1' "$tmp/manifest.txt" || die "unknown manifest format"
-grep -qx $'tag\t'"$TAG" "$tmp/manifest.txt" || die "manifest is for another tag"
-if [[ -n $manifest_sha ]]; then
-    printf '%s  %s\n' "$manifest_sha" "$tmp/manifest.txt" | sha256sum -c --status \
-        || die "manifest does not match the channel"
-    [[ $dry == yes ]] || echo "$published" > "$state/channel-published"
-fi
+# load SOURCE FORMAT CHANNEL_TAG TAG: fetch, verify and read one manifest.
+# Status: 0 loaded, 1 not reachable, 2 reached but not to be trusted.
+load() {
+    local src=$1 format=$2 channel=$3 tag=$4 d=$tmp/$1 seen=$state/channel-published
+    local manifest_sha='' published='' last kind n v r c o a f s h p
+    problem=''
+    [[ $src == snapshot ]] || seen+=-$src
+    mkdir -p "$d"
+    get() { curl -fsSL --retry 2 -o "$d/$2" "$BASE_URL/$1/$2" 2>/dev/null || { problem="cannot download $2 of $1"; return 1; }; }
+    bad() { problem=$*; return 2; }
+    if [[ -z $tag ]]; then
+        get "$channel" channel.txt && get "$channel" channel.txt.sig || return 1
+        signify -V -q -p "$PUBKEY" -m "$d/channel.txt" -x "$d/channel.txt.sig" || { bad "channel signature does not verify"; return; }
+        grep -qx "format"$'\t'"$format-channel 1" "$d/channel.txt" || { bad "unknown channel format"; return; }
+        field() { awk -F'\t' -v k="$1" '$1==k{print $2}' "$d/channel.txt"; }
+        tag=$(field tag) manifest_sha=$(field manifest_sha256) published=$(field published)
+        [[ $tag =~ ^[A-Za-z0-9._-]+$ && $manifest_sha =~ ^[0-9a-f]{64}$ && $published =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$ ]] \
+            || { bad "malformed channel.txt"; return; }
+        last=$(cat "$seen" 2>/dev/null || true)
+        [[ -z $last || ! $published < $last ]] || { bad "channel.txt ($published) is older than one already accepted ($last)"; return; }
+    fi
+    get "$tag" manifest.txt && get "$tag" manifest.txt.sig || return 1
+    signify -V -q -p "$PUBKEY" -m "$d/manifest.txt" -x "$d/manifest.txt.sig" || { bad "manifest signature does not verify"; return; }
+    grep -qx "format"$'\t'"$format 1" "$d/manifest.txt" || { bad "unknown manifest format"; return; }
+    grep -qx $'tag\t'"$tag" "$d/manifest.txt" || { bad "manifest is for another tag"; return; }
+    if [[ -n $manifest_sha ]]; then
+        printf '%s  %s\n' "$manifest_sha" "$d/manifest.txt" | sha256sum -c --status \
+            || { bad "manifest does not match the channel"; return; }
+    fi
+    # All of it is checked before any of it is used.
+    while IFS=$'\t' read -r kind n v r c o a f s h p; do
+        [[ $kind == pkg ]] || continue
+        [[ $a =~ ^[A-Za-z0-9._+-]+$ && $f =~ ^[A-Za-z0-9._+#-]+$ && $f == "$n#$v-$r.pkg.tar.xz" ]] \
+            || { bad "bad entry in manifest: $n"; return; }
+        [[ $src == snapshot || $p =~ ^[0-9a-f]{64}$ ]] || { bad "no Pkgfile digest in manifest: $n"; return; }
+    done < "$d/manifest.txt"
+    url[$src]=$BASE_URL/$tag
+    while IFS=$'\t' read -r kind n v r c o a f s h p; do
+        case $kind in
+            pkg) want[$src/$n]=$v-$r coll[$src/$n]=$c asset[$src/$n]=$a cfile[$src/$n]=$f
+                 size[$src/$n]=$s sha[$src/$n]=$h pkgfile[$src/$n]=$p ;;
+            need) needs[$src/$n]+="$v"$'\t'"$r"$'\t'"$c"$'\t'"$o"$'\n' ;;   # provider, its version-release, path, symbols
+        esac
+    done < "$d/manifest.txt"
+    [[ -z $published || $dry == yes ]] || echo "$published" > "$seen"
+}
 
-declare -A want asset cfile size sha
-while IFS=$'\t' read -r kind n v r _coll _origin a c s h; do
-    [[ $kind == pkg ]] || continue
-    [[ $a =~ ^[A-Za-z0-9._+-]+$ && $c =~ ^[A-Za-z0-9._+#-]+$ && $c == "$n#$v-$r.pkg.tar.xz" ]] \
-        || die "bad entry in manifest: $n"
-    want[$n]=$v-$r asset[$n]=$a cfile[$n]=$c size[$n]=$s sha[$n]=$h
-done < "$tmp/manifest.txt"
+load snapshot d77crux-binpkg "$CHANNEL_TAG" "$TAG" || die "$problem"
+status=0
+if [[ -n $EXTRAS_TAG$EXTRAS_CHANNEL_TAG ]]; then
+    load extras d77crux-binpkg-extras "$EXTRAS_CHANNEL_TAG" "$EXTRAS_TAG" && rc=0 || rc=$?
+    if (( rc )); then
+        echo "d77crux-cache: going on without the extras: $problem" >&2
+        (( rc == 1 )) || status=1       # not a missing file: someone should look
+    fi
+fi
 
 placed=$state/placed            # archives this tool put in place (only these are ever removed)
 touch "$placed" 2>/dev/null || true
 declare -A count keep          # keep: archives verified or placed in this run
 note() { count[$1]=$(( ${count[$1]:-0} + 1 )); printf '%-16s %-28s %s\n' "$1" "$2" "$3"; }
 
-# Ports prt-get would update: installed with a different version (%i == diff).
-declare -a locked=()
+# Every port as prt-get sees it, and the ones to look at.
+declare -A pdir ptree pinst plock
+declare -a todo=() locked=()
 while IFS=$'\t' read -r n path v r inst lock; do
-    [[ $inst == diff ]] || continue
-    tree=$v-$r dir=$path/$n
-    if [[ " $official " != *" $path "* ]]; then note skip-collection "$n" "$path is not official"; continue; fi
-    if [[ -z ${want[$n]:-} ]]; then note skip-absent "$n" "$tree: not in the release"; continue; fi
-    if [[ ${want[$n]} != "$tree" ]]; then note skip-version "$n" "tree $tree, release ${want[$n]}"; continue; fi
-    coll=${path##*/}
-    if ! (cd "$dir" && signify -C -q -p "$PORTS_KEYS/$coll.pub" -x .signature Pkgfile) >/dev/null 2>&1; then
+    [[ -z ${pdir[$n]:-} ]] || continue
+    pdir[$n]=$path ptree[$n]=$v-$r pinst[$n]=$inst plock[$n]=$lock
+    [[ $# != 0 || $inst != diff ]] || todo+=("$n")
+done < <(prt-get printf '%n\t%p\t%v\t%r\t%i\t%l\n' 2>/dev/null)
+if (( $# )); then
+    for n; do
+        [[ $n != -* && -n ${pdir[$n]:-} ]] || die "no such port: $n"
+        [[ ${pinst[$n]} != yes ]] || note installed "$n" "${ptree[$n]}"
+    done
+    # depinst leaves installed dependencies as they are, outdated or not.
+    for n in $(prt-get quickdep "$@"); do
+        [[ ${pinst[$n]:-} == no || ( ${pinst[$n]:-} == diff && " $* " == *" $n "* ) ]] && todo+=("$n")
+    done
+fi
+
+# usable KEY: the binary of KEY would find here what it was linked against.
+# Otherwise $why says what is missing. Some binaries use a library their port
+# does not declare, because it was there when they were built. prt-get would
+# not install it, so it only counts when it is here or was asked for as well.
+declare -A undeclared=()
+usable() {
+    local provider version path symbols ok=0
+    while IFS=$'\t' read -r provider version path symbols; do
+        [[ -n $provider ]] || continue
+        # A library names the symbol versions it defines in its string table, where
+        # one may be stored as the tail of another (OMP_1.0 inside GOMP_1.0).
+        if [[ -e $ROOT/$path ]] && { [[ -z $symbols ]] || grep -qaP "\Q$symbols\E\0" "$ROOT/$path"; }; then continue; fi
+        if [[ ${ptree[$provider]:-} == "$version" ]]; then
+            # Not there yet, but prt-get is about to install that same version.
+            [[ " ${todo[*]} " != *" $provider "* || ${plock[$provider]} == yes ]] || continue
+            [[ ${pinst[$provider]} != no ]] || undeclared[$provider]=1
+        fi
+        (( ok )) || why="built with $provider $version (${path##*/}${symbols:+ $symbols}), not what is here"
+        ok=1
+    done <<<"${needs[$1]:-}"
+    return $ok
+}
+
+for n in "${todo[@]}"; do
+    path=${pdir[$n]} tree=${ptree[$n]} lock=${plock[$n]} dir=${pdir[$n]}/$n
+    if [[ " $extras " != *" $path "* ]]; then note skip-collection "$n" "$path is not covered"; continue; fi
+    # The first manifest that has this very version, from this collection.
+    k='' found=''
+    if [[ " $official " == *" $path "* && -n ${want[snapshot/$n]:-} ]]; then
+        found=${want[snapshot/$n]}
+        [[ $found != "$tree" ]] || k=snapshot/$n
+    fi
+    if [[ -z $k && ${coll[extras/$n]:-} == "${path##*/}" ]]; then
+        found=${want[extras/$n]}
+        [[ $found != "$tree" ]] || k=extras/$n
+    fi
+    if [[ -z $found ]]; then note skip-absent "$n" "$tree: not in the release"; continue; fi
+    if [[ -z $k ]]; then note skip-version "$n" "tree $tree, release $found"; continue; fi
+    if ! (cd "$dir" && signify -C -q -p "$PORTS_KEYS/${path##*/}.pub" -x .signature Pkgfile) >/dev/null 2>&1; then
         note skip-modified "$n" "Pkgfile does not match the signed .signature"; continue
     fi
+    if [[ -n ${pkgfile[$k]} ]] && ! printf '%s  %s\n' "${pkgfile[$k]}" "$dir/Pkgfile" | sha256sum -c --status; then
+        note skip-modified "$n" "$tree was built from another Pkgfile"; continue
+    fi
+    if ! usable "$k"; then note skip-libraries "$n" "$why"; continue; fi
     # prt-get lock: respected (sysup would not touch it), but say that a binary
     # exists. Ports are often locked only because they take hours to build.
     if [[ $lock == yes ]]; then
         locked+=("$n"); note locked "$n" "$tree: binary available"; continue
     fi
-    if [[ $pkgdir == - ]]; then target=$dir/${cfile[$n]}; else target=$pkgdir/${cfile[$n]}; fi
-    if [[ -f $target ]] && printf '%s  %s\n' "${sha[$n]}" "$target" | sha256sum -c --status; then
+    if [[ $pkgdir == - ]]; then target=$dir/${cfile[$k]}; else target=$pkgdir/${cfile[$k]}; fi
+    if [[ -f $target ]] && printf '%s  %s\n' "${sha[$k]}" "$target" | sha256sum -c --status; then
         keep[$target]=1; note present "$n" "$tree"; continue
     fi
     if [[ -e $target ]] && ! grep -qxF "$target" "$placed" 2>/dev/null; then
         note skip-foreign "$n" "$target exists and was not placed by d77crux-cache"; continue
     fi
-    if [[ $dry == yes ]]; then note would-cache "$n" "$tree (${size[$n]} bytes)"; continue; fi
-    if ! curl -fsSL --retry 2 -o "$target.part" "$url/${asset[$n]}"; then
+    if [[ $dry == yes ]]; then note would-cache "$n" "$tree (${size[$k]} bytes)"; continue; fi
+    if ! curl -fsSL --retry 2 -o "$target.part" "${url[${k%%/*}]}/${asset[$k]}"; then
         rm -f "$target.part"; note failed "$n" "download"; continue
     fi
-    if [[ $(stat -c %s "$target.part") != "${size[$n]}" ]] ||
-       ! printf '%s  %s\n' "${sha[$n]}" "$target.part" | sha256sum -c --status; then
+    if [[ $(stat -c %s "$target.part") != "${size[$k]}" ]] ||
+       ! printf '%s  %s\n' "${sha[$k]}" "$target.part" | sha256sum -c --status; then
         rm -f "$target.part"; note failed "$n" "size or SHA-256 mismatch"; continue
     fi
     mv -f "$target.part" "$target"
     keep[$target]=1
     grep -qxF "$target" "$placed" || echo "$target" >> "$placed"
     note cached "$n" "$tree"
-done < <(prt-get printf '%n\t%p\t%v\t%r\t%i\t%l\n' 2>/dev/null)
+done
 
 # Remove archives this tool placed earlier that this run did not verify again
 # (installed meanwhile, or superseded by a newer port/release). Only paths
-# recorded in $placed are ever removed.
-if [[ $dry == no && -s $placed ]]; then
+# recorded in $placed are ever removed. With PORT arguments the run looked at
+# those ports only, so it removes nothing.
+if [[ $# == 0 && $dry == no && -s $placed ]]; then
     while read -r f; do
         [[ -n ${keep[$f]:-} ]] && { echo "$f"; continue; }
         if [[ -f $f ]]; then rm -f -- "$f"; note removed "$(basename "${f%/*}")" "${f##*/}" >&2; fi
     done < <(sort -u "$placed") > "$placed.new"
     mv -f "$placed.new" "$placed"
+fi
+
+if (( ${#undeclared[@]} )); then
+    mapfile -t more < <(printf '%s\n' "${!undeclared[@]}" | sort)
+    printf '\nSome binaries also use ports that are not installed and that prt-get does not ask for.\nTo use those binaries instead of compiling, install these too:\n'
+    printf '  d77crux-cache %s && prt-get depinst %s\n' "${more[*]}${*:+ $*}" "${more[*]}${*:+ $*}"
 fi
 
 if (( ${#locked[@]} )); then
@@ -185,3 +291,4 @@ fi
 
 printf '\n'
 for k in "${!count[@]}"; do printf '%s=%s ' "$k" "${count[$k]}"; done; printf '\n'
+exit $status

@@ -24,7 +24,8 @@ commit messages) is in English.
 Read `binpkg/README.md` first. The design, in short:
 
 - prt-get stays the only package authority. `d77crux-cache` only places
-  verified archives in **official** port directories (core/opt/xorg), where
+  verified archives in the port directories (core/opt/xorg from Jaeger's ISO;
+  since 0.2 also d77crux/contrib/portastrophe, built by the CI), where
   pkgmk's own up-to-date check makes prt-get install them. It never runs
   pkgadd, keeps no package state of its own, and never touches other
   collections. If it does nothing, prt-get compiles, as on any CRUX system.

@@ -142,4 +142,106 @@ echo tamper >> "$w/rel/C/channel.txt"
 out=$(run 2>&1) && rc=0 || rc=$?
 check "channel: bad signature refused"      '[[ $rc != 0 ]] && grep -q "channel signature" <<<"$out"'
 
+# --- extras: a second manifest for d77crux, contrib and portastrophe --------
+for c in contrib d77crux; do signify -G -n -p "$w/keys/$c.pub" -s "$w/keys/$c.sec"; done
+newport() { mkdir -p "$w/ports/$1/$2"; port "$@"; }
+newport contrib app 1 1; newport contrib libdep 2 1; newport d77crux tool 1 1
+newport opt extra 1 1; newport d77crux edited 1 1; newport core prov 2 1; newport opt py 3 1
+rm -rf "$w/ports/local" "$w/ports/core/quux" "$w/ports/opt/baz"
+mkdir -p "$w/in/packages" "$w/root/usr/lib"
+xsign() { rm -f "$1.sig"; signify -S -s "$w/keys/rel.sec" -m "$1" -x "$1.sig"; }
+# The manifest comes from make-extras-release.py, so both ends are tested.
+python3 -I - "$w" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+w = Path(sys.argv[1])
+sha = lambda b: hashlib.sha256(b).hexdigest()
+needs = {"app": [["libdep", "2-1", "usr/lib/libdep.so.2", ""], ["prov", "2-1", "usr/lib/libprov.so.1", "PROV_1.2"]],
+         "tool": [["py", "3-1", "usr/lib/python3.12", ""]]}
+out = {}
+for coll, n, v in (("contrib", "app", "1-1"), ("contrib", "libdep", "2-1"), ("d77crux", "tool", "1-1"),
+                   ("opt", "extra", "1-1"), ("d77crux", "edited", "1-1"), ("contrib", "hidden", "1-1")):
+    file, data = f"{n}#{v}.pkg.tar.xz", f"extras {n}\n".encode()
+    (w / "in/packages" / file).write_bytes(data)
+    pkgfile = w / "ports" / coll / n / "Pkgfile"
+    out[n] = {"state": "built", "offer": n != "hidden", "version": v, "collection": coll, "file": file,
+              "sha256": sha(data), "needs": needs.get(n, []),
+              "pkgfile_sha256": sha(pkgfile.read_bytes() if pkgfile.exists() else b"")}
+(w / "in/packages.json").write_text(json.dumps({"format": "d77crux-extras 1", "iso_sha256": "0" * 64, "packages": out}))
+PY
+python3 -I "$here/../make-extras-release.py" --in "$w/in" --out "$w/rel" --tag X > /dev/null
+xsign "$w/rel/X/manifest.txt"
+xchan() {  # xchan PUBLISHED [FORMAT]
+    mkdir -p "$w/rel/XC"
+    printf 'format\t%s 1\ntag\tX\nmanifest_sha256\t%s\npublished\t%s\n' "${2:-d77crux-binpkg-extras-channel}" \
+        "$(sha256sum "$w/rel/X/manifest.txt" | cut -d' ' -f1)" "$1" > "$w/rel/XC/channel.txt"
+    xsign "$w/rel/XC/channel.txt"
+}
+# Same version-release, signed again after the binary was built.
+echo '# changed without a bump' >> "$w/ports/d77crux/edited/Pkgfile"
+(cd "$w/ports/d77crux/edited" && rm .signature && sha256sum --tag Pkgfile > .sha &&
+    signify -S -e -s "$w/keys/d77crux.sec" -m .sha -x .signature && rm .sha)
+sed -i '1a [[ $1 != quickdep ]] || { shift; for n; do [[ $n != app ]] || echo -n "libdep prov "; echo "$n"; done; exit 0; }' "$w/bin/prt-get"
+export ROOT=$w/root
+placed() { ls "$w"/ports/*/*/*.pkg.tar.xz 2>/dev/null | sed 's#.*/##' | sort | tr '\n' ' '; }
+lib() { printf 'x\0%s\0y' "$2" > "$w/root/usr/lib/$1"; }
+chan 2026-11-12T08:00:00Z
+rm -f "$w"/ports/*/*/*.pkg.tar.xz "$w/state/placed"
+
+printf 'foo diff\ntool diff\n' > "$w/inst"
+out=$(run 2>&1) && rc=0 || rc=$?
+check "extras: not published, the snapshot still works" '[[ $rc == 0 && "$(placed)" == "foo#2-1.pkg.tar.xz " ]] && grep -q "going on without the extras" <<<"$out"'
+
+echo "EXTRAS_CHANNEL_TAG=XC" >> "$w/conf"; xchan 2026-11-12T08:00:00Z
+printf 'app diff\nlibdep yes\nprov yes\ntool diff\npy yes\nextra diff\nedited diff\nfoo diff\n' > "$w/inst"
+lib libdep.so.2 ''; lib libprov.so.1 PROV_1.2; mkdir -p "$w/root/usr/lib/python3.12"
+out=$(run -n 2>&1) && rc=0 || rc=$?
+check "extras: -n places nothing" '[[ $rc == 0 && "$(placed)" == "foo#2-1.pkg.tar.xz " && ! -e $w/state/channel-published-extras ]] && grep -q "^would-cache .*app" <<<"$out"'
+out=$(run 2>&1) && rc=0 || rc=$?
+check "extras: contrib, d77crux and opt placed" '[[ $rc == 0 && "$(placed)" == "app#1-1.pkg.tar.xz extra#1-1.pkg.tar.xz foo#2-1.pkg.tar.xz tool#1-1.pkg.tar.xz " ]]'
+check "extras: signed again without a bump, refused" 'grep -q "^skip-modified .*edited .*another Pkgfile" <<<"$out"'
+check "extras: build-only package not offered" '! grep -q hidden "$w/rel/X/manifest.txt" && [[ ! -e $w/rel/X/hidden-1-1.pkg.tar.xz ]]'
+
+lib libprov.so.1 PROV_1.20; rm -r "$w/root/usr/lib/python3.12"
+out=$(run 2>&1) && rc=0 || rc=$?
+check "libraries: missing symbol version refused" 'grep -q "^skip-libraries .*app .*PROV_1.2)" <<<"$out" && [[ "$(placed)" != *app* ]]'
+check "libraries: another python refused"         'grep -q "^skip-libraries .*tool .*python3.12" <<<"$out"'
+sed -i 's/^prov yes/prov diff/' "$w/inst"
+out=$(run 2>&1) && rc=0 || rc=$?
+check "libraries: provider updated in the same sysup" 'grep -q "^cached .*app" <<<"$out"'
+sed -i 's/^prov diff/prov diff yes/' "$w/inst"
+out=$(run 2>&1) && rc=0 || rc=$?
+check "libraries: provider locked at the old version" 'grep -q "^skip-libraries .*app" <<<"$out"'
+
+rm -f "$w"/ports/*/*/*.pkg.tar.xz "$w/root/usr/lib/libdep.so.2"; lib libprov.so.1 PROV_1.2
+printf 'app no\nlibdep no\nprov yes\nfoo diff\n' > "$w/inst"
+out=$(run app 2>&1) && rc=0 || rc=$?
+check "named port: placed with its missing dependency" '[[ $rc == 0 && "$(placed)" == "app#1-1.pkg.tar.xz libdep#2-1.pkg.tar.xz " ]]'
+out=$(run tool 2>&1) && rc=0 || rc=$?
+check "named port: earlier archives stay" '[[ "$(placed)" == *app#1-1*libdep#2-1* ]]'
+lib libprov.so.1 OLD; printf 'app no\nlibdep yes\nprov diff\n' > "$w/inst"
+out=$(run app 2>&1) && rc=0 || rc=$?
+check "named port: outdated provider that depinst keeps" 'grep -q "^skip-libraries .*app" <<<"$out"'
+printf 'app no\nlibdep yes\nprov no\n' > "$w/inst"; rm "$w/root/usr/lib/libprov.so.1"; lib libdep.so.2 ''
+sed -i 's/libdep prov /libdep /' "$w/bin/prt-get"; rm -f "$w"/ports/*/*/*.pkg.tar.xz
+out=$(run app 2>&1) && rc=0 || rc=$?
+check "named port: undeclared library refused, with the way out" '[[ "$(placed)" == "" ]] && grep -q "^skip-libraries .*app" <<<"$out" && grep -qF "d77crux-cache prov app && prt-get depinst prov app" <<<"$out"'
+out=$(run prov app 2>&1) && rc=0 || rc=$?
+check "named port: undeclared library asked for as well" '[[ "$(placed)" == *app#1-1* ]] && ! grep -q "Some binaries" <<<"$out"'
+out=$(run nosuch 2>&1) && rc=0 || rc=$?
+check "named port: unknown name refused" '[[ $rc != 0 ]] && grep -q "no such port: nosuch" <<<"$out"'
+
+rm -f "$w"/ports/*/*/*.pkg.tar.xz; printf 'foo diff\nextra diff\n' > "$w/inst"
+only_foo='[[ $rc != 0 && "$(placed)" == "foo#2-1.pkg.tar.xz " ]]'
+xchan 2026-11-11T08:00:00Z; out=$(run 2>&1) && rc=0 || rc=$?
+check "extras: older pointer refused, snapshot kept" "$only_foo"' && grep -q "older than" <<<"$out"'
+xchan 2026-11-13T08:00:00Z d77crux-binpkg-channel; out=$(run 2>&1) && rc=0 || rc=$?
+check "extras: the snapshot channel is not accepted" "$only_foo"' && grep -q "unknown channel format" <<<"$out"'
+xchan 2026-11-13T08:00:00Z; echo tamper >> "$w/rel/X/manifest.txt"; out=$(run 2>&1) && rc=0 || rc=$?
+check "extras: altered manifest refused" "$only_foo"' && grep -q "manifest signature" <<<"$out"'
+sed -i 's/^EXTRAS_CHANNEL_TAG=.*/EXTRAS_CHANNEL_TAG=/' "$w/conf"; out=$(run 2>&1) && rc=0 || rc=$?
+check "extras: turned off in the configuration" '[[ $rc == 0 ]] && ! grep -q "without the extras" <<<"$out"'
+echo x >> "$w/in/packages/app#1-1.pkg.tar.xz"
+check "release: altered package refused" '! python3 -I "$here/../make-extras-release.py" --in "$w/in" --out "$w/rel" --tag Y >/dev/null 2>&1'
+
 exit $fail

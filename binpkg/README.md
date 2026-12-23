@@ -62,8 +62,30 @@ It needs no key and publishes nothing. Its rules:
 - `packages.json` records each package's SHA-256 and the files its footprint
   promises but the build did not produce.
 
+- For each package it also records the SHA-256 of its Pkgfile and what the
+  package needs from others: the library files and symbol versions it was
+  linked against, and the python directory it installs to.
+
 Building runs other people's code as root, so it must never share a job with
 the signing key.
+
+`make-extras-release.py` turns that output into a release directory with its
+own manifest (`d77crux-binpkg-extras 1`): `pkg` lines as in the snapshot plus
+the Pkgfile's SHA-256, and `need` lines (`need name provider version-release
+path [symbol-version]`). It runs no port code.
+
+`d77crux-cache` 0.2 reads it through a second channel (`extras-channel-…`,
+format `d77crux-binpkg-extras-channel 1`). Differences from the snapshot:
+
+- The Pkgfile must be the very one that was built. These collections may sign
+  a port again without raising its release.
+- Every `need` must hold on this system, or its provider must be about to be
+  installed at the version the binary was built with. Otherwise the port is
+  left to compile (`skip-libraries`). The snapshot has no such check.
+  Ports built with an optional library they do not declare (poppler with nss)
+  are the common case: the client names the ports to install along with them.
+- If the extras are missing, the snapshot is still used. If they are there but
+  do not verify, the snapshot is still used and the exit status is 1.
 
 ## Direction change (2026-11-10): a binary cache for prt-get
 
