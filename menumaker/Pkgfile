@@ -17,7 +17,8 @@ build() {
   ./configure --prefix=/usr PYTHON_BIN=python3
 
   make
-  make DESTDIR=$PKG install
+  # mmaker is written to usr/bin before the directory exists with parallel make.
+  make -j1 DESTDIR=$PKG install
 
   rm -rf $PKG/usr/local/ $PKG/usr/share/info/
 }
