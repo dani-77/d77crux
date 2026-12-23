@@ -1,0 +1,5 @@
+untrusted comment: verify with /etc/ports/d77crux.pub
+RWRGO1IdDlbga2ACTynnwr5Jt6yJhLaMSU5jOBBv5oWe5WZTk+Hf6XMuVXhpfVtnk8kj8Z8KkXTDRq3iUBJB7GdeLsKf6vJ/6wU=
+SHA256 (Pkgfile) = 7fc0aab486bbad0063a814c30d7d7357376518e2e0db1934f637bace01866ec7
+SHA256 (.footprint) = a372b397a597300212c655d49b52fd7062088abacaf3dbc4f2c4eb670be43aa6
+SHA256 (guzzinit-0.1.0.tar.gz) = 74dab2fd8393528cb299f6feedadd369bb14ff7975a4492d73eb39318401cb66

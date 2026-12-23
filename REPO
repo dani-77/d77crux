@@ -84,6 +84,7 @@ d:pidgin
 d:kantele
 d:wv
 d:gnumeric-gtk2
+d:guzzinit
 d:udiskie
 d:xautolock
 d:slock
@@ -477,6 +478,10 @@ f:644f3d47d24d6b5d8af8ef10525d2a8d:gnumeric-gtk2/.md5sum
 f:dbb1f34fea1c034ee69adfc21ab22823:gnumeric-gtk2/Pkgfile
 f:0989d3302204f225f99318b612d8770b:gnumeric-gtk2/README
 f:d11ca487c0206289dd008a1921bd4399:gnumeric-gtk2/.signature
+f:4b813a50bcfbeb07614742f7ff7897e2:guzzinit/.footprint
+f:5ef587b2d6b765d1cf1c6c787c79fa07:guzzinit/.md5sum
+f:90a3a55d7b57d739ee8073069322652a:guzzinit/Pkgfile
+f:930b66c9d23dfbdc6969f5c59f031d2b:guzzinit/.signature
 f:0631ae23e1c7e8b84477440474dc6ce0:udiskie/.footprint
 f:bf131d18fee07d81babebe186c0589f9:udiskie/.md5sum
 f:9b4203eca88b96434f88af2aebf0b9f1:udiskie/Pkgfile
