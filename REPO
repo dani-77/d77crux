@@ -50,6 +50,7 @@ d:inxi
 d:jwm
 d:lf
 d:abiword
+d:karchive
 d:ttf-font-awesome7
 d:figlet
 d:rofi
@@ -319,6 +320,10 @@ f:f77867e9db3f66c26559c28804a444bf:abiword/.footprint
 f:90a32ac639e4420b56356431dec93102:abiword/Pkgfile
 f:b9e7d242e7a7cd73e313e172eceeb503:abiword/enchant-2.1.patch
 f:10fe1038a3dabcac1f9959e409233d01:abiword/.signature
+f:91fadb5ec02b0bb2e07f49c6a07d76f2:karchive/.footprint
+f:db0e9baa541b58506ff777895f666911:karchive/.md5sum
+f:fd1556303c75f54a1245b614b5fc2efd:karchive/Pkgfile
+f:d3873b81006c7b88cc44bb93a60f61ec:karchive/.signature
 f:5a7423bda03806dd20c0daaefedb0825:ttf-font-awesome7/.footprint
 f:dc2f0e0cdf3d96cd88c932d8b29861c4:ttf-font-awesome7/Pkgfile
 f:937e0770e6914dbc8e7079ff098657f6:ttf-font-awesome7/.signature

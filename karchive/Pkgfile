@@ -1,0 +1,26 @@
+# Description: Reading, creating, and manipulating file archives
+# URL: https://community.kde.org/Frameworks
+# Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
+# Depends on: extra-cmake-modules qt6-base
+
+name=karchive
+version=6.33.0
+release=1
+source=(https://download.kde.org/stable/frameworks/${version%.*}/$name-$version.tar.xz)
+
+build() {
+    cmake -S $name-$version -B build -G Ninja \
+        -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib \
+        -D CMAKE_BUILD_TYPE=Release \
+        -D CMAKE_CXX_FLAGS_RELEASE="$CXXFLAGS" \
+        -D CMAKE_C_FLAGS_RELEASE="$CFLAGS" \
+        -D BUILD_TESTING=OFF \
+        -Wno-dev
+    cmake --build build
+    DESTDIR=$PKG cmake --install build
+
+    rm -r $PKG/usr/share/locale
+}
+
+# vim: set ts=4 et:

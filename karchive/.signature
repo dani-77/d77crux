@@ -1,0 +1,5 @@
+untrusted comment: verify with /etc/ports/d77crux.pub
+RWRGO1IdDlbga/FS+X/3p165ZDKrRFLLjIlD+Q4jVDvwujukvoQCLcG+9xo7wMdJlgmUJU+Z1uKdG8K0LH1Uja3KQdJsjhDtrQg=
+SHA256 (Pkgfile) = d9b071c9085a66069620fbc9cdbe6eee6d45bf89bd31be8c66282b661713ac50
+SHA256 (.footprint) = 593ab32d903c916cf09120e6eea37fda0a546b5cfe545e42540ae0cb4af789a5
+SHA256 (karchive-6.33.0.tar.xz) = 0d084f20f3977f3cb94aa2cceb49204178fe65bd273ac0339e784b66cec5ef59
