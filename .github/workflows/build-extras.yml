@@ -64,14 +64,22 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$WORK/ports"
-          # rsync is not encrypted: build-extras.py checks every port's signature.
-          for c in core opt xorg contrib; do
-            for try in 1 2 3; do
-              rsync -rlptz --timeout=120 "rsync://crux.nu/ports/crux-3.8/$c/" "$WORK/ports/$c/" && break
-              [[ $try != 3 ]] || { echo "::error::Could not fetch $c"; exit 1; }
-              sleep 30
+          # crux.nu sometimes does not answer a runner. Try git, then rsync, and
+          # wait longer each time. build-extras.py checks every port's signature,
+          # whichever way it came.
+          fetch() {
+            local dir=$WORK/ports/$1 try
+            for try in 1 2 3 4 5; do
+              rm -rf "$dir"
+              timeout 120 git clone -q --depth 1 --branch 3.8 "https://git.crux.nu/ports/$1.git" "$dir" && return 0
+              rm -rf "$dir"
+              timeout 300 rsync -rlptz --contimeout=30 --timeout=60 "rsync://crux.nu/ports/crux-3.8/$1/" "$dir/" && return 0
+              [[ $try == 5 ]] || sleep $((try * 60))
             done
-          done
+            echo "::error::Could not fetch $1 from crux.nu"
+            return 1
+          }
+          for c in core opt xorg contrib; do fetch "$c"; done
           git clone -q --depth 1 --branch 3.8 https://codeberg.org/jlngn/portastrophe "$WORK/ports/portastrophe"
 
       - name: Restore what earlier runs built
