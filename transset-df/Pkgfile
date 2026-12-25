@@ -1,7 +1,7 @@
 # Description: This is a patched version of xorg's transset.
 # URL: https://forchheimer.se/transset-df/
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: xorg
+# Depends on: xorg-libxcomposite xorg-libxdamage
 
 name=transset-df
 version=6

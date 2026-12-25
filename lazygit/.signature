@@ -1,5 +1,5 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbga0iEUafUrwaBqCRfRGtfS6PriQtGsdEDRWbA+eN6Jy68QFXRMQarZ9OL2bbFKMDwEVJONGyrWgO563qK35Osaws=
-SHA256 (Pkgfile) = e6cbaf8cdafa4bf51d70c2b6b2eca6f0996bf0f02d04da8a6dd9deb1feafbc16
-SHA256 (.footprint) = 05bcaad7c157b6319c43b3e9da136b8fe28592ab6e4bb05e9c7735031bc37463
+RWRGO1IdDlbgaxPQbKAdgynGPRxWq6GJVsMuwHx4WM1P6OlFiVXVl5HropoUc+YxRxoKeEro6dhvuCrJVlKnu3SceNOhs8OHygw=
+SHA256 (Pkgfile) = 909eb575e10571f1ebe55067ad98170b9bdfd049f9929acee7b5d937f6cb2bff
+SHA256 (.footprint) = 9bb080e757549331a15a316a24d0493c2ded34c49c6fb7d8e9c67495941563f3
 SHA256 (v0.69.0.tar.gz) = d937c3029bdfd26f2d9612ea978c29d035393f7b43298bdbdf136b92f4ab24c0

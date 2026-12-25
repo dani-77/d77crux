@@ -1,7 +1,7 @@
 # Description: simple terminal from suckless
 # URL: https://st.suckless.org
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: xorg-libxft xorg-libxrender
+# Depends on: xorg-libxft
 
 name=st
 version=0.9.3

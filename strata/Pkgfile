@@ -1,12 +1,12 @@
 # Description: Fast, keyboard-first file manager for Linux
 # URL: https://github.com/lgse/strata
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: rust pkgconf glib cairo pango poppler gdk-pixbuf librsvg libxkbcommon wayland wayland-protocols mesa pulseaudio alsa-lib xorg-libx11 xorg-libxcursor xorg-libxi xorg-libxrandr xorg-libxcb bubblewrap util-linux oniguruma xdg-utils dbus
+# Depends on: gdk-pixbuf cairo libxkbcommon mesa pulseaudio wayland xdg-utils xorg-libxcursor xorg-libxi
 # Optional: ffmpeg gvfs imagemagick squashfs-tools
 
 name=strata
 version=1.5.1
-release=1
+release=2
 source=(https://github.com/lgse/$name/archive/refs/tags/v$version.tar.gz)
 
 build() {
@@ -14,7 +14,6 @@ build() {
 
 	export STRATA_UPDATER=disabled
 	export STRATA_INTEGRATIONS=package
-	export RUSTONIG_SYSTEM_LIBONIG=1
 
 	cargo build --locked --release --no-default-features
 
@@ -33,9 +32,4 @@ build() {
 		$PKG/usr/share/$name/org.freedesktop.impl.portal.desktop.strata.service
 	install -Dm644 data/portal/strata.portal \
 		$PKG/usr/share/$name/strata.portal
-
-	install -Dm644 LICENSE \
-		$PKG/usr/share/licenses/$name/LICENSE
-	install -Dm644 THIRD_PARTY_LICENSES.md \
-		$PKG/usr/share/licenses/$name/THIRD_PARTY_LICENSES.md
 }

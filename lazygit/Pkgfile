@@ -5,7 +5,7 @@
 
 name=lazygit
 version=0.69.0
-release=1
+release=2
 source=(https://github.com/jesseduffield/$name/archive/refs/tags/v$version.tar.gz)
 
 build() {
@@ -32,5 +32,4 @@ build() {
 	.
 
 	install -vDm755 -t $PKG/usr/bin build/$name
-	install -vDm644 -t $PKG/usr/share/licenses/$name LICENSE
 }

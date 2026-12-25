@@ -6,7 +6,7 @@
 
 name=qsd77
 version=1.5.1
-release=1
+release=2
 source=(https://github.com/dani-77/$name/archive/refs/tags/$version.tar.gz)
 renames=($name-$version.tar.gz)
 
@@ -17,5 +17,4 @@ build() {
 	go build -trimpath -modcacherw -ldflags "-s -w" -o $name .
 
 	install -Dm755 $name $PKG/usr/bin/$name
-	install -Dm644 LICENSE $PKG/usr/share/licenses/$name/LICENSE
 }

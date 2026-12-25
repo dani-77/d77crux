@@ -1,7 +1,7 @@
 # Description: Small, modular, platform-aware live-system installer (work in progress)
 # URL: https://github.com/dani-77/mocinha
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: python3 python3-gobject gtk3
+# Depends on: python3-gobject gtk3
 
 # Experimental: it partitions and formats disks; test it on a disposable disk
 # first. A live image ships it together with its own manifest

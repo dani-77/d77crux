@@ -1,7 +1,7 @@
 # Description: Qt 6 package manager for CRUX ports, with a tray update notifier
 # URL: https://github.com/dani-77/octoCRUX
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: qt-sudo qt6-base
+# Depends on: qt-sudo
 # Optional: polkit consolekit
 
 name=octocrux

@@ -1,11 +1,11 @@
 # Description: Standalone widget system made in Rust (X11 build)
 # URL: https://github.com/elkowar/eww
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: rust gtk3 libdbusmenu-gtk3
+# Depends on: libdbusmenu-gtk3
 
 name=eww
 version=0.6.0_48f5aa8
-release=1
+release=2
 _commit=48f5aa8b379adf29da0b0bb9ca04164f65d8bdaa
 source=(https://github.com/elkowar/$name/archive/$_commit.tar.gz)
 renames=($name-$version.tar.gz)
@@ -19,5 +19,4 @@ build() {
 	cargo build --locked --release --no-default-features --features x11
 
 	install -Dm755 target/release/$name $PKG/usr/bin/$name
-	install -Dm644 LICENSE $PKG/usr/share/licenses/$name/LICENSE
 }

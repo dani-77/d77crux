@@ -1,5 +1,5 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbga7YgfYHIdqungYFf09PyQ5cL4zvaYii7xZ4NQ0oJYotQ6HwrMqg8dxhlmTwhdx4iTHLUpXMzTdhZ8/OceEGFlw0=
-SHA256 (Pkgfile) = a1bc1d7f3896de71c7e786891ac51c63c3891429afed2b3b621821a2c6da678f
-SHA256 (.footprint) = f984c7053d1ffb7abc058d120780d8abf9eef52d9e22f6b1ee63c0e6e748e305
+RWRGO1IdDlbga8vij8/FT/R77NvhRSibceTUFzrO+EhxNHzAgyCVg1B3Dq6UZ/CRIWY0iet2Lq+ihR+rfCFGcbsVnT/MO8GJeQs=
+SHA256 (Pkgfile) = 3b7faddb1d6976e777a41b0f8989ebc1a1bdb2ddb3291ea53a451ebdc4b939e3
+SHA256 (.footprint) = b41a2bfdf07ad3923469e39eeb4d3a2d89dab2eb7317aeaeec95f5285b34cc52
 SHA256 (wmd77-0.5.3.tar.gz) = ba8012d803489b752a45574df4fb27e19f01718487adb2bca63c734f0623955b

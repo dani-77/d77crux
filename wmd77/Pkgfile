@@ -1,12 +1,12 @@
 # Description: Tiling window manager for X11 written with the Penrose library
 # URL: https://github.com/dani-77/wmd77
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: rust xorg-libx11 xorg-libxft xorg-xmodmap
+# Depends on: xorg-libxft xorg-xmodmap rust
 # Optional: dmenu st slock jetbrains feh dunst sxhkd
 
 name=wmd77
 version=0.5.3
-release=1
+release=2
 source=(https://github.com/dani-77/$name/archive/refs/tags/$version.tar.gz)
 renames=($name-$version.tar.gz)
 
@@ -22,5 +22,4 @@ build() {
 		$PKG/usr/share/$name/config.toml.example
 	install -d $PKG/etc/xdg/$name
 	install -m755 etc/xdg/$name/*.sh $PKG/etc/xdg/$name/
-	install -Dm644 LICENSE $PKG/usr/share/licenses/$name/LICENSE
 }

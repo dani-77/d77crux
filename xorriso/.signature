@@ -1,5 +1,5 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbga9J68tGzMLI2Ri4x69CDglFcM6Js1maHcZ0J99l0fVuQjxFvSbkX4Uo8HRFLryOOqm46vsNglEVmVnUXLV/HvgU=
-SHA256 (Pkgfile) = 08a2d554a4ac97af6608550620ca32da36d01d6948ab80af65205c0ccfdf909e
-SHA256 (.footprint) = 9a5d54ede0a06fe945d8607ad4197540ce4cb19ec3c91a2acaa0204d411ccedc
+RWRGO1IdDlbga9Zw82+jNilZcX1+jLl3ySAogS3VC/xEiugBSpIePXBW67286dvhYMiDYOe7RnFRGLdJP38Cce9OnYhPUgCR9gw=
+SHA256 (Pkgfile) = 5d09ec971795cec1f85f2a92fdbe2b8dab56207c7ea32f460b471fe1fd8266ff
+SHA256 (.footprint) = 87562ea0a4cd701828ed74debd94d75b622d64243a2721cb797be0ca1fbb73b3
 SHA256 (xorriso-1.5.8.tar.gz) = 319e3675cd7d986bf71d36596ca7b03dac172a758462bedcbbd298a7f86f36cc

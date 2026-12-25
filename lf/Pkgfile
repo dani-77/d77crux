@@ -5,7 +5,7 @@
 
 name=lf
 version=r42
-release=1
+release=2
 source=(https://github.com/gokcehan/$name/archive/refs/tags/$version.tar.gz)
 
 build() {
@@ -32,7 +32,7 @@ build() {
 
   	install -vDm755 -t $PKG/usr/bin build/lf
   	install -vDm644 -t $PKG/usr/share/man/man1 lf.1
-  	install -vDm644 -t $PKG/usr/share/doc/$pkgname README.md etc/lfrc.example
+  	install -vDm644 -t $PKG/usr/share/$name etc/lfrc.example
   	install -vDm644 -t $PKG/usr/share/applications lf.desktop
   	install -vDm644 -t $PKG/usr/share/vim/vimfiles/syntax etc/lf.vim
   	install -vDm644 -t $PKG/usr/share/vim/vimfiles/ftdetect etc/lf.vim
@@ -41,7 +41,4 @@ build() {
   	install -vDm644 etc/lf.bash $PKG/usr/share/bash-completion/completions/lf
   	install -vDm644 etc/lf.fish $PKG/usr/share/fish/vendor_completions.d/lf.fish
   	install -vDm644 etc/lf.zsh $PKG/usr/share/zsh/site-functions/_lf
-  	install -vDm644 -t $PKG/usr/share/licenses/$name LICENSE
-
-	rm -rf $PKG/usr/share/doc/README.md
 }
