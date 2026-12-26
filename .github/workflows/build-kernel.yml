@@ -146,6 +146,20 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           sha256sum "$ASSET" > "$ASSET.sha256"
 
+      # The one file out-of-tree modules (nvidia-580) need that only this
+      # build has. The d77crux-kernel-devel port prepares the rest of the tree
+      # on the installed system: host tools built here (modpost, objtool) link
+      # against a newer glibc than CRUX has.
+      - name: Keep Module.symvers
+        run: |
+          symvers="linux-${VER}/Module.symvers"
+          # vmlinux alone is not enough: the DRM symbols come from modules.
+          for sym in _printk drm_gem_object_free; do
+            grep -qP "\t$sym\t" "$symvers" ||
+              { echo "::error::$sym is missing from Module.symvers"; exit 1; }
+          done
+          cp "$symvers" "Module.symvers-${VER}"
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -158,4 +172,4 @@ jobs:
           gh release create "$TAG" \
             --title "$TAG" \
             --notes "d77crux-kernel ${VER}-${REL} — see the run summary for the olddefconfig diff." \
-            "$ASSET" "$ASSET.sha256" "config-${VER}"
+            "$ASSET" "$ASSET.sha256" "config-${VER}" "Module.symvers-${VER}"

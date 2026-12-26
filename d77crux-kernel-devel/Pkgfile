@@ -1,0 +1,44 @@
+# Description: Source tree of d77crux-kernel, prepared to build out-of-tree modules
+# URL: https://www.kernel.org/
+# Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
+# Depends on: d77crux-kernel elfutils openssl
+
+# Keep version and release equal to d77crux-kernel. config-* and
+# Module.symvers-* come from the same CI build as that kernel; the host tools
+# are built here because the CI ones need a newer glibc.
+
+name=d77crux-kernel-devel
+version=6.12.123
+release=2
+_url=https://github.com/dani-77/d77crux/releases/download/d77crux-kernel-$version-$release
+source=(https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-$version.tar.xz
+	$_url/config-$version $_url/Module.symvers-$version)
+
+build() {
+	cd linux-$version
+	cp $SRC/config-$version .config
+	make olddefconfig
+	make modules_prepare
+	[ "$(make -s kernelrelease)" = "$version" ]
+	cp $SRC/Module.symvers-$version Module.symvers
+
+	# keep what a module build reads: headers, makefiles, scripts and tools
+	rm -r Documentation LICENSES samples
+	rm COPYING CREDITS MAINTAINERS
+	rm -r tools/build/tests
+	find . -name README -delete
+	rm -r drivers/gpu/drm/amd	# 470 MB of register headers
+	find arch -mindepth 1 -maxdepth 1 -type d ! -name x86 -exec rm -r {} +
+	find arch block certs crypto drivers fs init io_uring ipc kernel lib mm \
+		net rust security sound usr virt -type f ! -name '*.h' \
+		! -name 'Makefile*' ! -name 'Kconfig*' ! -name 'Kbuild*' -delete
+	find tools -mindepth 1 -maxdepth 1 ! -name objtool ! -name include \
+		! -name build ! -name scripts ! -name lib ! -name arch -exec rm -r {} +
+	find . \( -name '*.o' -o -name '.*.cmd' \) -delete
+	find . -type d -empty -delete
+
+	install -d $PKG/usr/src $PKG/lib/modules/$version
+	cp -a . $PKG/usr/src/linux-$version
+	ln -s /usr/src/linux-$version $PKG/lib/modules/$version/build
+	ln -s /usr/src/linux-$version $PKG/lib/modules/$version/source
+}
