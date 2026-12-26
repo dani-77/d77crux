@@ -227,8 +227,8 @@ f:a55f6a8251b586e9e533eaa416751147:tint2/Pkgfile
 f:40f419cac41a7a09f17e63fddef4dbe3:tint2/.signature
 f:2f101ee8161fdf7b2a631496943a5300:volumeicon/.footprint
 f:2322339afffd11aad9435014a3d9f869:volumeicon/.md5sum
-f:4b1cdbe568216c70c83c0cf5c8f399ef:volumeicon/Pkgfile
-f:362b2fbbf94108bb447ea20aa60fcdf9:volumeicon/.signature
+f:d8a03d10bc347f78cdd4337c158f5f54:volumeicon/Pkgfile
+f:83d6181918bee63585dab4e6bfcd9712:volumeicon/.signature
 f:dfa8a274a906a524c7b84e9347309204:atg/.footprint
 f:b6576abf2f66b9e9f1c5ca6b39318645:atg/.md5sum
 f:cc20f4bbcdee0ac5aa042a223eb42162:atg/Pkgfile
@@ -291,8 +291,8 @@ f:a68ef49c255305f6bf3db753fbc4cbec:hypocrisy/Pkgfile
 f:394ac323585dc388ebc4ec323b5bdecc:hypocrisy/.signature
 f:05b52fafb0ff5410135b79037d695d07:hsetroot/.footprint
 f:d1cc0c25e4eb30f447e439e6166f7512:hsetroot/.md5sum
-f:3af70358b62365344c270ac23c2ee58e:hsetroot/Pkgfile
-f:ab64dd052e2e8804f9011773a4d047ed:hsetroot/.signature
+f:a04d2bc0ee454f72a35d0a259a2f28e6:hsetroot/Pkgfile
+f:305da346348a0884ba70af3157a52256:hsetroot/.signature
 f:5bd4d86a33fbc434fa12c67ea3f88565:mocinha/.footprint
 f:38c0a0810b6f1d2e27fe3dfc29e44686:mocinha/.md5sum
 f:6ee29275a470bdf751f5baa0d82b96bd:mocinha/Pkgfile
@@ -525,8 +525,8 @@ f:84a456534f79cb1486ab7fc55e52f2dd:ttf-font-awesome/Pkgfile
 f:cd584eb77e51474ea511c4902c5ddb74:ttf-font-awesome/.signature
 f:338de7dd9e860ab12ba3c528ba77cc79:transset-df/.footprint
 f:892dd2de12bb1ca95d27258e2ddb0565:transset-df/.md5sum
-f:a3a0ff152c754c7a6b0b9aba097f9d08:transset-df/Pkgfile
-f:c598a13146b0879659ffc1ee7bd0491e:transset-df/.signature
+f:ce19954c15ea4fdffd360b2fc7fe1992:transset-df/Pkgfile
+f:75f2cfafd68f148118c809f486df1417:transset-df/.signature
 f:6e88732c3fa18b7347973e4393da6ab1:pcmanfm/.footprint
 f:fe30463a1c7508e7d38fa3e8a12dc964:pcmanfm/.md5sum
 f:221c131912c4ff1be6d6900d23ee2b72:pcmanfm/Pkgfile

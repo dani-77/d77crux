@@ -1,7 +1,7 @@
 # Description: Set the X11 root window wallpaper (maintained fork).
 # URL: https://github.com/himdel/hsetroot
 # Maintainer: Daniel Azevedo, daniazevedo77 at posteo dot net
-# Depends on: imlib2 xorg-libxinerama
+# Depends on: imlib2 xorg-libxinerama xorg-libxrandr
 
 name=hsetroot
 version=1.1.0
