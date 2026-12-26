@@ -309,6 +309,9 @@ def main():
     distfiles = root / "var/cache/d77/distfiles"
     distfiles.mkdir(parents=True, exist_ok=True)
     (root / "var/tmp/d77-work").mkdir(parents=True, exist_ok=True)
+    # CRUX's glib has no gettext files and glib-gettextize stops without this
+    # directory. libdbusmenu-glib installs it, empty, but needs it to build.
+    (root / "usr/share/glib-2.0/gettext").mkdir(parents=True, exist_ok=True)
     sh("mount", "-t", "proc", "proc", root / "proc")
     sh("mount", "--rbind", "/dev", root / "dev")
     sh("mount", "--rbind", "/sys", root / "sys")
