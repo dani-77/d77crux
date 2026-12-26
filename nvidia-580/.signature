@@ -1,0 +1,10 @@
+untrusted comment: verify with /etc/ports/d77crux.pub
+RWRGO1IdDlbgazEpGWVcxk6VKdxh9poqkxvDnHMpPz3bgU+viP/9Iz8mP9z5udKRJflPJzUtYcH+YKR03p1jLWhijF5u56i4cwQ=
+SHA256 (Pkgfile) = 2acd8d82c429f77e14f8b82507844822f8ae84867032caabaa172184a9bdb962
+SHA256 (.footprint) = 5f474b0183432168f1e4e5cecd60926bb8dd43eaef00d8eab87fc5a7d6b53405
+SHA256 (NVIDIA-Linux-x86_64-580.196.07.run) = 0aab0518db53cf73c412dc7f32bbc850ca95e839d8923d0de4bff42c1c9169ce
+SHA256 (90-nvidia-uvm.rules) = c35c61cebf5bf9a112ac06539bdc670a388afa4b50a7f8223a114fbeafedb140
+SHA256 (10-nvidia-drm-outputclass.conf) = 4a72c70d7e348102f8c159b3f58973218bc740de1d86830f7cbee1c40744929c
+SHA256 (nvidia-powerd.rc) = 93aa2a176eba74041c8f39363da303eadb611c62a5f12f3cdb1725a3e329b022
+SHA256 (nvidia-580.modprobe) = fcc99193b0c941c86e7949c0c31f41ef328d79b9f8daba55fb90d11500d016b3
+SHA256 (prime-run) = 565fff2e9256ad85e18d77e75b7e6937c8f7b3d2d76ac2facd8de306ab684f0c

@@ -1,0 +1,5 @@
+untrusted comment: verify with /etc/ports/d77crux.pub
+RWRGO1IdDlbgazTaM0WstDtPJ1+mvN+I2QBw0z2Fd2Rk+U2oLp8jEj0c1fXTQ6NBSrt1uw5d1H8V5QITQXmf2QigLJzwJR0nswY=
+SHA256 (Pkgfile) = 461c831b3fe3b743f6fe967ac454ab2467d3699bfe8360c2547d4f897d7e955e
+SHA256 (.footprint) = e1f02f3aeb1752fb2d4cc304a73a5937225fbbec660b1aa95b2a6e25b412ba7c
+SHA256 (NVIDIA-Linux-x86_64-580.196.07.run) = 0aab0518db53cf73c412dc7f32bbc850ca95e839d8923d0de4bff42c1c9169ce
