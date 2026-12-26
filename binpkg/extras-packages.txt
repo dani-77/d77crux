@@ -64,9 +64,15 @@ transset-df
 mocinha
 
 # Command-line client only (nextcloudcmd): the port leaves the GUI out unless
-# kdbusaddons and kguiaddons are installed. Last, so that the Qt modules it
+# kdbusaddons and kguiaddons are installed. This late, so that the Qt modules it
 # brings do not change the builds above.
 nextcloud-client
+
+# More applications. After everything else, so that the libraries eww brings
+# (libdbusmenu and its build tools) do not change the builds above.
+lazygit
+lf
+eww
 
 # strata only runs these as external programs, when present
 -ffmpeg
