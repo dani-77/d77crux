@@ -1,0 +1,6 @@
+untrusted comment: verify with /etc/ports/d77crux.pub
+RWRGO1IdDlbga2blI53MwJ/MX7xxzumLfmVM49+jScYwCKBmshYuixusYQPVKo+YDMbjPpSRwydQAcR1cegfuMghVShZkEd5LAk=
+SHA256 (Pkgfile) = f45e06365fef2f175d29338a189765e3fb60b12c73a3eaaa29699c504fb2f4e2
+SHA256 (linux-6.12.123.tar.xz) = 392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5
+SHA256 (config-6.12.123) = 95d1a555337ca35893980b0627965a9de65e4d9e985a3a2eae8ea5bf28a0e015
+SHA256 (Module.symvers-6.12.123) = 95a32885de67ff6929ac21422c60c4d2d38c127e2351f6af37d7d93f5ef819c8

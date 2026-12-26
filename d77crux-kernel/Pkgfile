@@ -15,7 +15,7 @@
 
 name=d77crux-kernel
 version=6.12.123
-release=1
+release=2
 source=(https://github.com/dani-77/d77crux/releases/download/$name-$version-$release/$name-$version-$release.pkg.tar.xz)
 
 build() {
