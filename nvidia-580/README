@@ -1,0 +1,28 @@
+NVIDIA 580 is the last branch for Maxwell, Pascal and Volta cards. Newer
+cards should use opt/nvidia.
+
+KERNEL MODULES
+The modules are built for the running kernel and need its prepared source in
+/lib/modules/<version>/build; with d77crux-kernel, d77crux-kernel-devel
+provides it. After a kernel upgrade, and before rebooting into it:
+
+  prt-get update d77crux-kernel-devel
+  env KVER=<new version> prt-get update -fr -if nvidia-580
+
+-if because the footprint only matches a build for the running kernel.
+
+The package holds modules for one kernel only. An older kernel kept as a GRUB
+fallback then boots without them (and without nouveau, which is blacklisted).
+
+HYBRID LAPTOPS
+The integrated GPU keeps driving the display. Run a program on the NVIDIA one
+with "prime-run program"; in Steam, set the launch options of a game to
+"prime-run %command%".
+
+XORG-SERVER 26
+Its video driver ABI (28) is newer than this driver supports, so Xorg refuses
+nvidia_drv.so and uses modesetting for the card. OpenGL and Vulkan work through
+prime-run all the same; nvidia-settings has little to configure.
+
+PERMISSIONS
+Users need to be in the "video" group.

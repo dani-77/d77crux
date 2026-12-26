@@ -1,0 +1,4 @@
+blacklist nouveau
+blacklist nvidiafb
+options nvidia-drm modeset=1
+softdep nvidia post: nvidia-modeset nvidia-drm

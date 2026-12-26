@@ -25,6 +25,9 @@ granite         # spice-up dependency
 ttf-font-awesome-compat  # locked to Font Awesome 4.x for icon-name compat; must not track ttf-font-awesome's upstream releases
 ttf-font-awesome  # locked to Font Awesome 6.x for icon-name compat; must not track ttf-font-awesome's upstream releases
 d77crux-kernel  # pinned to 6.12 LTS; a version bump needs a reviewed olddefconfig diff (build via .github/workflows/build-kernel.yml)
+d77crux-kernel-devel  # always the version and release of d77crux-kernel
+nvidia-580     # last driver branch for Maxwell, Pascal and Volta; must not track newer branches
+nvidia-580-32  # always the version of nvidia-580
 tint2  # 17.1.3 carries a glib patch + config.c sed + gcc14 CFLAGS that must be re-verified before any bump
 
 onlykey         # 6.0.1 has no linux .deb (404)
