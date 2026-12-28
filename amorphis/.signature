@@ -1,6 +1,6 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbga4/LERnVAZfLEpSE1hWkNXqhlkp673eOp0jo31y3FOYRi22NhtIGnf23bandtNgBu2w1z1HV6sr4EBdhEc0kMws=
-SHA256 (Pkgfile) = 3a0934d9962bbaba190f85394e5329b8fd571e82c0d2279f467d785bba137ac3
+RWRGO1IdDlbga+xzvCVPislO3SOtcXl8oHIHyVruNzbfCVTecWuSdIHjcYMrtCff9g7o0Pu+6Dq17mPBu0diA3cGoh8JhOkregI=
+SHA256 (Pkgfile) = d7ea0464f5b83067394454c5e6e344a90895a57bb4f3e8f2b42adefacb854e3b
 SHA256 (.footprint) = c4b548f79bae3dbc2c93973cea34662ec01220e4b8044ec803203c2d0386ec94
-SHA256 (amorphis-0.3.0.tar.gz) = 2b795ea4a1ef23b81f911cfe7a318a7e0ef64f05aedd0e024cd45f13e75b4010
+SHA256 (amorphis-0.4.0.tar.gz) = 265dec4b0b12ffefe3e78926b6341b7229a6f5e1063fb74bca5523d6d39d4b96
 SHA256 (amorphis.pam) = 7de16fc724b7424f544b0fe3c1c8327a281244458126188e3289ccc0ec567f34
