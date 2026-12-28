@@ -1,5 +1,5 @@
 untrusted comment: verify with /etc/ports/d77crux.pub
-RWRGO1IdDlbgawGw6eQIdeYDdeY+8kNeQH4TNMwFJTlXRnmdxvQFlkkVA2rG4D5PemalS3RVXvAqt1Bki9nOaA4x7iKF5E3xDAQ=
-SHA256 (Pkgfile) = adee61057f66a0058f424797b11aed2560624314de201aaeba33d10ae924bf51
+RWRGO1IdDlbga2AiOJ38kUtCayi9sT38MXdigLNt7zXgJoPxRIwoTM3041yK9kTDGAj59hlBp9qdaXmkHlV8k7874mIpHVNgRg0=
+SHA256 (Pkgfile) = ea706abaa07fb72d28f2809af39ce23a3b1808848715cc660fd7acdfe59098d1
 SHA256 (.footprint) = 8535c0ea8ebd1ed787bd11557e8c869e8540905c12a7d4ae9abf9075cc038e39
-SHA256 (hypocrisy-0.6.0.tar.gz) = 7ae7668c4bf9d68c8a57f8640eda17336873c63a47e1f0055089fc9a23cc127d
+SHA256 (hypocrisy-0.7.0.tar.gz) = f7ac3ef08e4059eff9539fb829f1d53cc7a350095e0a505b499202ab8a387809

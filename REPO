@@ -299,9 +299,9 @@ f:4a24ec02f3ac3f8bc05fd2974ef6fb50:icewm/.md5sum
 f:6cf44be5ed1e761af875816d953b9787:icewm/Pkgfile
 f:c0e3289694aefe0730e1e6bb1a7155fa:icewm/.signature
 f:c3b717236eb5346292ecd0a357958565:hypocrisy/.footprint
-f:5b2808bc07cbff503dd5872e7d2a0686:hypocrisy/.md5sum
-f:c9a9ac9568bf57b329c00f46e507e968:hypocrisy/Pkgfile
-f:1e466abdf5a157a770a13bb1800541cf:hypocrisy/.signature
+f:6d44775e27c6510b01b59a496ff1deb4:hypocrisy/.md5sum
+f:68cbbe33bbf603eb3acb6afd9df48f8f:hypocrisy/Pkgfile
+f:dace8db9c1b73bd56995e9801ac16cdb:hypocrisy/.signature
 f:05b52fafb0ff5410135b79037d695d07:hsetroot/.footprint
 f:d1cc0c25e4eb30f447e439e6166f7512:hsetroot/.md5sum
 f:a04d2bc0ee454f72a35d0a259a2f28e6:hsetroot/Pkgfile
@@ -582,9 +582,9 @@ f:73770d75bf833143598593abb7c27fb0:gvfs/.md5sum
 f:2e01cc1132b7d5a277394d8cccb01dba:gvfs/Pkgfile
 f:c94220d93e5b285434e984cde3975d27:gvfs/.signature
 f:4733c7b1a86c62521063f911f1fbec16:wmd77/.footprint
-f:0b15d7c8ae4f24fce681412d4d813d9c:wmd77/.md5sum
-f:4a9bd3270552f4f44d48e8d5defc0c9a:wmd77/Pkgfile
-f:94220b77e31b57e4ddf7ccd3ebc22c03:wmd77/.signature
+f:947ec845927e0a94563facc496c2136a:wmd77/.md5sum
+f:a82cbf59366aaeb5a1e56d3b3ea8f457:wmd77/Pkgfile
+f:f6ddea9d5f75e1502a15f40dbe4f987b:wmd77/.signature
 f:71ad7ce744a1794babc60607238bfc17:bitwarden-bin/.footprint
 f:b7c1b0e12b674842f503af87b454199e:bitwarden-bin/.md5sum
 f:f59c6b900aa1a593b4ecbc824df78d13:bitwarden-bin/Pkgfile
