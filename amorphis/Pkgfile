@@ -4,8 +4,8 @@
 # Depends on: rust libxkbcommon linux-pam wayland xorg-libxcb
 
 name=amorphis
-version=0.3.0
-release=2
+version=0.4.0
+release=1
 source=(https://github.com/dani-77/$name/archive/refs/tags/v$version.tar.gz
 	amorphis.pam)
 renames=($name-$version.tar.gz SKIP)

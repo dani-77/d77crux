@@ -5,7 +5,7 @@
 # Optional: amorphis brightnessctl cmus ffmpeg jetbrains matugen networkmanager power-profiles-daemon pulseaudio upower wmd77
 
 name=hypocrisy
-version=0.3.0
+version=0.4.0
 release=1
 source=(https://github.com/dani-77/$name/archive/refs/tags/$version.tar.gz)
 renames=($name-$version.tar.gz)
