@@ -4,20 +4,20 @@
 
 | Package | Old version | New version | Source |
 |---|---|---|---|
-| `lazygit` | 0.68.0 | **0.69.0** | github |
-| `strata` | 1.5.0 | **1.5.1** | github |
-| `telegram-desktop-bin` | 7.5.3 | **7.5.4** | github |
+| `amorphis` | 0.3.0 | **0.4.0** | github |
+| `hypocrisy` | 0.3.0 | **0.4.0** | github |
+| `mocinha` | 0.1.11 | **0.1.12** | github |
+| `wmd77` | 0.5.3 | **0.5.4** | github |
 
-## Excluded from checks (15)
+## Excluded from checks (18)
 
-`abiword`, `d77crux-kernel`, `gconf`, `gnumeric-gtk2`, `goffice08`, `granite`, `libgsf`, `libxml210`, `onlykey`, `spice-up`, `tint2`, `ttf-font-awesome`, `ttf-font-awesome-compat`, `wv`, `yubico-authenticator-bin`
+`abiword`, `d77crux-kernel`, `d77crux-kernel-devel`, `gconf`, `gnumeric-gtk2`, `goffice08`, `granite`, `libgsf`, `libxml210`, `nvidia-580`, `nvidia-580-32`, `onlykey`, `spice-up`, `tint2`, `ttf-font-awesome`, `ttf-font-awesome-compat`, `wv`, `yubico-authenticator-bin`
 
-## Skipped / needs manual check (92)
+## Skipped / needs manual check (91)
 
 | Package | Reason |
 |---|---|
 | `abook` | no confident newer version found (strategy: sourceforge) |
-| `amorphis` | no confident newer version found (strategy: github) |
 | `aria2` | no confident newer version found (strategy: github) |
 | `atg` | no confident newer version found (strategy: github) |
 | `bitwarden-bin` | no confident newer version found (strategy: github) |
@@ -50,7 +50,6 @@
 | `gvfs` | no confident newer version found (strategy: directory-listing) |
 | `hack-ttf` | no confident newer version found (strategy: github) |
 | `hsetroot` | no confident newer version found (strategy: github) |
-| `hypocrisy` | no confident newer version found (strategy: github) |
 | `icewm` | no confident newer version found (strategy: github) |
 | `inxi` | no confident newer version found (strategy: github) |
 | `jetbrains` | no confident newer version found (strategy: github) |
@@ -60,6 +59,7 @@
 | `karchive` | no confident newer version found (strategy: directory-listing) |
 | `keybinder` | no confident newer version found (strategy: github) |
 | `layer-shell-qt` | no confident newer version found (strategy: directory-listing) |
+| `lazygit` | no confident newer version found (strategy: github) |
 | `lf` | no confident newer version found (strategy: github) |
 | `libcupsfilters` | no confident newer version found (strategy: github) |
 | `liberation-mono` | no confident newer version found (strategy: github) |
@@ -69,7 +69,6 @@
 | `lzip` | no confident newer version found (strategy: directory-listing) |
 | `menu-cache` | no confident newer version found (strategy: github) |
 | `menumaker` | no confident newer version found (strategy: sourceforge) |
-| `mocinha` | no confident newer version found (strategy: github) |
 | `moka-icon-theme` | no confident newer version found (strategy: github) |
 | `musl-cross` | no confident newer version found (strategy: directory-listing) |
 | `mutt-wizard` | no confident newer version found (strategy: github) |
@@ -93,7 +92,9 @@
 | `sent` | no confident newer version found (strategy: directory-listing) |
 | `slock` | no confident newer version found (strategy: directory-listing) |
 | `st` | no confident newer version found (strategy: directory-listing) |
+| `strata` | no confident newer version found (strategy: github) |
 | `sxhkd` | no confident newer version found (strategy: github) |
+| `telegram-desktop-bin` | no confident newer version found (strategy: github) |
 | `transset-df` | no confident newer version found (strategy: directory-listing) |
 | `ttf-font-awesome` | no confident newer version found (strategy: github) |
 | `udiskie` | no confident newer version found (strategy: github) |
@@ -102,7 +103,6 @@
 | `vifm` | no confident newer version found (strategy: github) |
 | `vis` | no confident newer version found (strategy: github) |
 | `volumeicon` | no confident newer version found (strategy: github) |
-| `wmd77` | no confident newer version found (strategy: github) |
 | `xarchiver` | no confident newer version found (strategy: github) |
 | `xautolock` | no confident newer version found (strategy: directory-listing) |
 | `xcalc` | no confident newer version found (strategy: gitlab) |
