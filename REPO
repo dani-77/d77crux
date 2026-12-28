@@ -299,9 +299,9 @@ f:4a24ec02f3ac3f8bc05fd2974ef6fb50:icewm/.md5sum
 f:6cf44be5ed1e761af875816d953b9787:icewm/Pkgfile
 f:c0e3289694aefe0730e1e6bb1a7155fa:icewm/.signature
 f:c3b717236eb5346292ecd0a357958565:hypocrisy/.footprint
-f:c5ce3302f46481bffa39893f00492071:hypocrisy/.md5sum
-f:d5f4df3e40fd2ed8e5af154f9d629ccd:hypocrisy/Pkgfile
-f:42519ff49d71e3461ba7c2f7108d5fc1:hypocrisy/.signature
+f:ac71d897a50495e8c1c814821644244e:hypocrisy/.md5sum
+f:3d28cd7971d68d2614239dc85bf17008:hypocrisy/Pkgfile
+f:1e3c339250250bbc1d281495106e72c4:hypocrisy/.signature
 f:05b52fafb0ff5410135b79037d695d07:hsetroot/.footprint
 f:d1cc0c25e4eb30f447e439e6166f7512:hsetroot/.md5sum
 f:a04d2bc0ee454f72a35d0a259a2f28e6:hsetroot/Pkgfile
